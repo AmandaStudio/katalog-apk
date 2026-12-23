@@ -1024,9 +1024,29 @@
     ];
     let activeCategory = 'all';
 
-    const crownIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        const crownIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
       <path d="M2 19h20v2H2v-2zm1.15-11.95L7 11l5-7 5 7 3.85-3.95A1 1 0 0 1 22.5 8l-2 9H3.5l-2-9a1 1 0 0 1 1.65-.95z"/>
     </svg>`;
+
+    // Pengaturan ikon & warna lencana sesuai kategori
+    function getCategoryBadge(category) {
+      const styles = {
+        "Bisnis":  { icon: "&#127978;", bg: "#e0f2fe", color: "#0369a1", border: "#bae6fd" },
+        "Edukasi": { icon: "&#127891;", bg: "#dcfce7", color: "#15803d", border: "#bbf7d0" },
+        "Kuliner": { icon: "&#127856;", bg: "#ffedd5", color: "#c2410c", border: "#fed7aa" },
+        "Religi":  { icon: "&#128332;", bg: "#ccfbf1", color: "#0f766e", border: "#99f6e4" },
+        "Tools":   { icon: "&#129302;", bg: "#f3e8ff", color: "#7e22ce", border: "#e9d5ff" },
+        "Game":    { icon: "&#127918;", bg: "#ffe4e6", color: "#be123c", border: "#fecdd3" }
+      };
+      const st = styles[category] || { icon: "&#128241;", bg: "#eef2ff", color: "#4338ca", border: "#c7d2fe" };
+      return `<span class="tag-cat" style="background:${st.bg}; color:${st.color}; border:1px solid ${st.border};">${st.icon} ${category}</span>`;
+    }
+
+    function getDownloadCount(app) {
+      const extra = parseInt(localStorage.getItem('dl_' + app.id) || '0', 10);
+      return (app.baseDownloads + extra).toLocaleString('id-ID');
+    }
+
 
     function getDownloadCount(app) {
       const extra = parseInt(localStorage.getItem('dl_' + app.id) || '0', 10);
