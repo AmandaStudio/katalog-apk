@@ -786,7 +786,8 @@
     const WA_NUMBER = "6289602682476"; // <-- Ganti dengan nomor WA Anda (awali 62)
     const BASE_DL = "https://github.com" + "/AmandaStudio/katalog-apk/releases/download/v1.0/";
 
-    const appList = [
+        const appList = [
+      // --- 5 APLIKASI SEBELUMNYA ---
       {
         id: "resep-kue",
         name: "100 Resep Kue Nusantara",
@@ -796,14 +797,11 @@
         rating: "4.9",
         baseDownloads: 890,
         isPremium: false,
-                icon: "100 Resep-Kue-Nusantara/icon.png",
+        icon: "100 Resep-Kue-Nusantara/icon.png",
         initials: "RK",
         desc: "Kumpulan 100 resep kue tradisional Nusantara lengkap dengan panduan bahan, langkah pembuatan, dan fitur simpan resep favorit.",
         apkUrl: BASE_DL + "100.Resep-Kue-Nusantara.apk",
-        screenshots: [
-          "100 Resep-Kue-Nusantara/splash.png"
-        ]
-
+        screenshots: ["100 Resep-Kue-Nusantara/splash.png"]
       },
       {
         id: "pai-kls5sd",
@@ -818,9 +816,7 @@
         initials: "PAI",
         desc: "Media pembelajaran Pendidikan Agama Islam (PAI) untuk siswa kelas 5 Sekolah Dasar lengkap dengan rangkuman materi dan latihan soal interaktif.",
         apkUrl: BASE_DL + "Aplikasi-PAI-Kls5sd.apk",
-        screenshots: [
-          "Aplikasi-PAI-Kls5sd/splash-Aplikasi-PAI-Kls5sd.png"
-        ]
+        screenshots: ["Aplikasi-PAI-Kls5sd/splash-Aplikasi-PAI-Kls5sd.png"]
       },
       {
         id: "jadwal-sholat",
@@ -835,9 +831,7 @@
         initials: "JS",
         desc: "Aplikasi jadwal waktu sholat 5 waktu akurat untuk seluruh wilayah Indonesia dilengkapi pengingat adzan dan penunjuk arah kiblat.",
         apkUrl: BASE_DL + "Jadwal-Sholat.apk",
-        screenshots: [
-          "Jadwal-Sholat/splash-Jadwal-Sholat.png"
-        ]
+        screenshots: ["Jadwal-Sholat/splash-Jadwal-Sholat.png"]
       },
       {
         id: "psikotes-kerja",
@@ -852,9 +846,7 @@
         initials: "PK",
         desc: "Latihan lengkap soal psikotes kerja (tes logika, numerik, verbal, dan kepribadian) beserta pembahasan untuk persiapan melamar kerja.",
         apkUrl: "#",
-        screenshots: [
-          "KumpulanSoal-Psikotes-Kerja/splash-KumpulanSoal-Psikotes-Kerja.png"
-        ]
+        screenshots: ["KumpulanSoal-Psikotes-Kerja/splash-KumpulanSoal-Psikotes-Kerja.png"]
       },
       {
         id: "mtk-sma12",
@@ -869,9 +861,144 @@
         initials: "M12",
         desc: "Modul belajar matematika SMA kelas 12 lengkap dengan rangkuman rumus, contoh soal, dan pembahasan yang dapat diakses offline.",
         apkUrl: BASE_DL + "Matematika-SMA-Kls12.apk",
-        screenshots: [
-          "Matematika-SMA-Kls12/splash-Matematika-SMA-Kls12.png"
-        ]
+        screenshots: ["Matematika-SMA-Kls12/splash-Matematika-SMA-Kls12.png"]
+      },
+
+      // --- 9 APLIKASI BARU (1-7 PREMIUM, 8-9 GRATIS) ---
+      {
+        id: "aplikasi-laundry",
+        name: "Aplikasi Kasir Laundry",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.5 MB",
+        rating: "4.9",
+        baseDownloads: 640,
+        isPremium: true,
+        icon: "Aplikasi-Laundry/icon.png",
+        initials: "AL",
+        desc: "Aplikasi kasir laundry kiloan & satuan. Kelola status cucian (proses/selesai), kirim nota otomatis ke WhatsApp pelanggan, dan cetak struk.",
+        apkUrl: "#",
+        screenshots: ["Aplikasi-Laundry/splash.png"]
+      },
+      {
+        id: "kasir-toko-sembako",
+        name: "Kasir Toko Sembako",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.8 MB",
+        rating: "4.9",
+        baseDownloads: 920,
+        isPremium: true,
+        icon: "kasir-toko-sembako/icon.png",
+        initials: "KS",
+        desc: "Aplikasi kasir offline untuk warung & toko kelontong. Mendukung scan barcode kamera, manajemen stok barang, catatan kasbon, dan laporan laba.",
+        apkUrl: "#",
+        screenshots: ["kasir-toko-sembako/splash.png"]
+      },
+      {
+        id: "kasir-bengkelmotor",
+        name: "Kasir Bengkel Motor",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.6 MB",
+        rating: "4.8",
+        baseDownloads: 580,
+        isPremium: true,
+        icon: "kasir_bengkelmotor/icon.png",
+        initials: "KB",
+        desc: "Sistem kasir bengkel motor untuk pencatatan jasa servis, stok sparepart, riwayat servis nomor polisi kendaraan, dan cetak nota.",
+        apkUrl: "#",
+        screenshots: ["kasir_bengkelmotor/splash.png"]
+      },
+      {
+        id: "absensi-karyawan",
+        name: "Absensi Karyawan",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.1 MB",
+        rating: "4.9",
+        baseDownloads: 710,
+        isPremium: true,
+        icon: "Absensi_Karyawan/icon.png",
+        initials: "AK",
+        desc: "Aplikasi pencatat kehadiran karyawan harian praktis untuk UMKM dan toko lengkap dengan rekap keterlambatan dan ekspor laporan.",
+        apkUrl: "#",
+        screenshots: ["Absensi_Karyawan/splash.png"]
+      },
+      {
+        id: "kas-absen-kantor",
+        name: "Kas & Absen Kantor",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "5.2 MB",
+        rating: "4.9",
+        baseDownloads: 530,
+        isPremium: true,
+        icon: "kas-absen-kantor/icon.png",
+        initials: "KA",
+        desc: "Aplikasi terpadu administrasi kantor untuk pencatatan arus kas masuk-keluar, uang operasional, sekaligus rekap absensi pegawai.",
+        apkUrl: "#",
+        screenshots: ["kas-absen-kantor/splash.png"]
+      },
+      {
+        id: "kasir-fotocopy",
+        name: "Kasir Fotocopy & ATK",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.4 MB",
+        rating: "4.9",
+        baseDownloads: 690,
+        isPremium: true,
+        icon: "Kasir-Fotocopy/icon.png",
+        initials: "KF",
+        desc: "Aplikasi kasir khusus usaha fotocopy, percetakan, dan alat tulis kantor (ATK) dengan harga bertingkat per lembar dan cetak struk.",
+        apkUrl: "#",
+        screenshots: ["Kasir-Fotocopy/splash.png"]
+      },
+      {
+        id: "kasir-mokas",
+        name: "Kasir Mokas (Motor Bekas)",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.7 MB",
+        rating: "4.8",
+        baseDownloads: 490,
+        isPremium: true,
+        icon: "Kasir-Mokas/icon.png",
+        initials: "KM",
+        desc: "Aplikasi pembukuan showroom motor bekas: catat stok unit, modal perbaikan, harga jual, perhitungan profit per unit, dan kwitansi.",
+        apkUrl: "#",
+        screenshots: ["Kasir-Mokas/splash.png"]
+      },
+      {
+        id: "editor-foto-ai",
+        name: "Editor Foto AI",
+        category: "Tools",
+        version: "v1.0.0",
+        size: "5.8 MB",
+        rating: "4.9",
+        baseDownloads: 1050,
+        isPremium: false,
+        icon: "Editor-Foto-AI/icon.png",
+        initials: "AI",
+        desc: "Aplikasi edit foto praktis dengan filter otomatis, peningkatan kualitas gambar, dan efek estetis langsung dari HP Android Anda.",
+        apkUrl: BASE_DL + "Editor-Foto-AI.apk",
+        screenshots: ["Editor-Foto-AI/splash.png"]
+      },
+      {
+        id: "tebak-gambar",
+        name: "Game Tebak Gambar",
+        category: "Game",
+        version: "v1.0.0",
+        size: "4.9 MB",
+        rating: "4.9",
+        baseDownloads: 1340,
+        isPremium: false,
+        icon: "tebak-gambar/icon.png",
+        initials: "TG",
+        desc: "Game asah otak seru menebak rangkaian gambar menjadi kosakata unik. Cocok dimainkan bersama keluarga saat waktu santai.",
+        apkUrl: BASE_DL + "tebak-gambar.apk",
+        screenshots: ["tebak-gambar/splash.png"]
       }
     ];
     let activeCategory = 'all';
