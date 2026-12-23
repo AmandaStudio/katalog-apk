@@ -803,12 +803,11 @@
   <footer>
     &copy; 2026 <strong style="color:#fff;">AmandaStudio - Bekasi</strong>. Katalog Aplikasi Android.
   </footer>
-  <script>
-    const WA_NUMBER = "6289602682476"; // <-- Ganti dengan nomor WA Anda (awali 62)
+    <script>
+    const WA_NUMBER = "6289602682476";
     const BASE_DL = "https://github.com" + "/AmandaStudio/katalog-apk/releases/download/v1.0/";
 
-        const appList = [
-      // --- 5 APLIKASI SEBELUMNYA ---
+    const appList = [
       {
         id: "resep-kue",
         name: "100 Resep Kue Nusantara",
@@ -884,8 +883,6 @@
         apkUrl: BASE_DL + "Matematika-SMA-Kls12.apk",
         screenshots: ["Matematika-SMA-Kls12/splash-Matematika-SMA-Kls12.png"]
       },
-
-      // --- 9 APLIKASI BARU (1-7 PREMIUM, 8-9 GRATIS) ---
       {
         id: "aplikasi-laundry",
         name: "Aplikasi Kasir Laundry",
@@ -1022,13 +1019,22 @@
         screenshots: ["tebak-gambar/splash.png"]
       }
     ];
+
+    function shuffleApps(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    shuffleApps(appList);
+
     let activeCategory = 'all';
 
-        const crownIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    const crownIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
       <path d="M2 19h20v2H2v-2zm1.15-11.95L7 11l5-7 5 7 3.85-3.95A1 1 0 0 1 22.5 8l-2 9H3.5l-2-9a1 1 0 0 1 1.65-.95z"/>
     </svg>`;
 
-    // Pengaturan ikon & warna lencana sesuai kategori
     function getCategoryBadge(category) {
       const styles = {
         "Bisnis":  { icon: "&#127978;", bg: "#e0f2fe", color: "#0369a1", border: "#bae6fd" },
@@ -1041,58 +1047,6 @@
       const st = styles[category] || { icon: "&#128241;", bg: "#eef2ff", color: "#4338ca", border: "#c7d2fe" };
       return `<span class="tag-cat" style="background:${st.bg}; color:${st.color}; border:1px solid ${st.border};">${st.icon} ${category}</span>`;
     }
-
-    function getDownloadCount(app) {
-      const extra = parseInt(localStorage.getItem('dl_' + app.id) || '0', 10);
-      return (app.baseDownloads + extra).toLocaleString('id-ID');
-    }
-
-
-    function getDownloadCount(app) {
-      const extra = parseInt(localStorage.getItem('dl_' + app.id) || '0', 10);
-      return (app.baseDownloads + extra).toLocaleString('id-ID');
-    }
-
-    function trackDownload(appId) {
-      const key = 'dl_' + appId;
-      const current = parseInt(localStorage.getItem(key) || '0', 10);
-      localStorage.setItem(key, current + 1);
-      setTimeout(renderApps, 400);
-    }
-
-    function openPremiumModal(index) {
-  const app = appList[index];
-  document.getElementById('premiumAppName').textContent = app.name + " (" + app.version + ")";
-  const pesanWa = encodeURIComponent("Halo AmandaStudio, saya ingin membeli APK Premium: " + app.name);
-  document.getElementById('premiumWaLink').href = "https://wa.me/" + WA_NUMBER + "?text=" + pesanWa;
-  document.getElementById('premiumModal').classList.add('show');
-}
-
-    function closePremiumModal() {
-      document.getElementById('premiumModal').classList.remove('show');
-    }
-
-    function closePremiumOnBg(e) {
-      if (e.target.id === 'premiumModal') closePremiumModal();
-    }
-
-            // Fungsi mengacak urutan kartu setiap kali halaman dibuka/di-refresh
-    function shuffleApps(array) {
-      for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-      }
-    }
-
-    // Jalankan pengacakan urutan aplikasi saat halaman dimuat
-    shuffleApps(appList);
-
-    let activeCategory = 'all';
-
-    const crownIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M2 19h20v2H2v-2zm1.15-11.95L7 11l5-7 5 7 3.85-3.95A1 1 0 0 1 22.5 8l-2 9H3.5l-2-9a1 1 0 0 1 1.65-.95z"/>
-    </svg>`;
-
     function getDownloadCount(app) {
       const extra = parseInt(localStorage.getItem('dl_' + app.id) || '0', 10);
       return (app.baseDownloads + extra).toLocaleString('id-ID');
@@ -1166,7 +1120,7 @@
               <div class="app-info">
                 <h3>${app.name}</h3>
                 <div class="tag-row" style="flex-wrap:wrap; gap:5px;">
-                  <span class="tag-cat">${app.category}</span>
+                  ${getCategoryBadge(app.category)}
                   <span style="font-size:0.75rem; font-weight:700; color:#d97706; background:#fef3c7; padding:2px 7px; border-radius:7px;">&#9733; ${app.rating}</span>
                   ${statusBadge}
                 </div>
@@ -1196,7 +1150,7 @@
         <img src="${app.icon}" class="app-icon" style="width:54px;height:54px;" onerror="this.outerHTML='<div class=\\'app-icon\\' style=\\'width:54px;height:54px;\\'>${app.initials}</div>'">
         <div>
           <h3 style="font-size:1.2rem; color:#0f172a;">${app.name}</h3>
-          <span class="tag-cat">${app.category}</span> &bull;
+          ${getCategoryBadge(app.category)} &bull;
           <span style="font-size:0.82rem; color:#d97706; font-weight:700;">&#9733; ${app.rating}</span> &bull;
           <span style="font-size:0.82rem; color:#64748b;">${dlCount} unduhan &bull; ${app.size}</span>
         </div>
@@ -1251,4 +1205,5 @@
   </script>
 </body>
 </html>
+
 
