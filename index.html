@@ -60,16 +60,24 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-       .hero h1 {
+         .hero h1 {
       font-size: 2.35rem;
       font-weight: 800;
-      margin-bottom: 12px;
+      line-height: 1.25;
+      margin-bottom: 14px;
       color: #ffffff;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
+    }
+
+    .hero-main-title {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub-title {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #e0e7ff;
     }
 
     /* Teks AmandaStudio: Gradasi CMYK + Efek Kilatan Cahaya */
@@ -91,8 +99,6 @@
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
     }
 
-  
-
     @keyframes textShimmer {
       0% {
         background-position: 200% center;
@@ -102,14 +108,34 @@
       }
     }
 
-
     .hero p {
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto;
-      color: #e0e7ff;
-      font-size: 0.98rem;
-      line-height: 1.6;
+      color: #dbeafe;
+      font-size: 0.96rem;
+      line-height: 1.65;
     }
+
+    /* Penyesuaian Khusus Layar HP agar Rapi */
+    @media (max-width: 600px) {
+      .hero {
+        padding: 42px 16px 56px;
+        border-bottom-left-radius: 26px;
+        border-bottom-right-radius: 26px;
+      }
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+      .hero-sub-title {
+        font-size: 1.12rem;
+        margin-top: 2px;
+      }
+      .hero p {
+        font-size: 0.88rem;
+        line-height: 1.6;
+      }
+    }
+
     .search-wrapper {
       max-width: 680px;
       margin: -28px auto 24px;
@@ -674,14 +700,18 @@
 
 <body>
 
-      <header class="hero">
+       <header class="hero">
     <div class="hero-badge">OFFICIAL ANDROID APK REPOSITORY</div>
     <h1>
-      <span class="text-cmyk">AmandaStudio</span>
-      <span>App Store – Download Aplikasi Android Gratis &amp; Siap Pakai</span>
+      <span class="hero-main-title">
+        <span class="text-cmyk">AmandaStudio</span> App Store
+      </span>
+      <span class="hero-sub-title">
+        Download Aplikasi Android Gratis &amp; Siap Pakai
+      </span>
     </h1>
     <p>
-      Temukan dan unduh kumpulan aplikasi Android ringan buatan AmandaStudio untuk menunjang bisnis UMKM, kasir toko offline, kuliner, hingga media belajar sekolah. Tersedia juga pilihan aplikasi <strong class="text-cmyk" style="font-size: 1.12rem; letter-spacing: 0.5px;">PREMIUM</strong> berfitur lengkap dan eksklusif dengan harga terjangkau untuk memaksimalkan produktivitas usaha Anda!
+      Temukan dan unduh kumpulan aplikasi Android ringan buatan AmandaStudio untuk menunjang bisnis UMKM, kasir toko offline, kuliner, hingga media belajar sekolah. Tersedia juga pilihan aplikasi <strong class="text-cmyk" style="font-size: 1.05rem; letter-spacing: 0.5px;">PREMIUM</strong> berfitur lengkap dan eksklusif dengan harga terjangkau untuk memaksimalkan produktivitas usaha Anda!
     </p>
   </header>
 
