@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>100 Resep Kue Tradisional Nusantara - AmandaStudio</title>
+    <style>
+        :root {
+            --primary: #9A3412;
+            --primary-light: #EA580C;
+            --secondary: #15803D;
+            --accent: #D97706;
+            --bg-cream: #FFFBEB;
+            --card-bg: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --border-gold: #FDE68A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Bingkai Layar HP saat dibuka di Laptop / Komputer */
+        @media (min-width: 520px) {
+            body {
+                padding: 20px 0;
+            }
+            .phone-mockup {
+                width: 430px;
+                height: 860px;
+                max-height: 94vh;
+                background: #111827;
+                border-radius: 46px;
+                padding: 14px;
+                box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 0 2px #374151;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+            }
+            .phone-mockup::before {
+                content: '';
+                position: absolute;
+                top: 14px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 135px;
+                height: 22px;
+                background: #111827;
+                border-bottom-left-radius: 14px;
+                border-bottom-right-radius: 14px;
+                z-index: 80;
+            }
+            .phone-mockup::after {
+                content: '';
+                position: absolute;
+                top: 21px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 48px;
+                height: 4px;
+                background: #374151;
+                border-radius: 4px;
+                z-index: 81;
+            }
+            .app-frame {
+                width: 100%;
+                height: 100%;
+                border-radius: 34px;
+                overflow-y: auto;
+                overflow-x: hidden;
+                position: relative;
+                scrollbar-width: none;
+            }
+            .app-frame::-webkit-scrollbar {
+                display: none;
+            }
+            .running-footer {
+                position: sticky !important;
+                bottom: 0;
+                border-bottom-left-radius: 32px;
+                border-bottom-right-radius: 32px;
+            }
+            .floating-wa {
+                position: sticky !important;
+                bottom: 50px;
+                margin-left: auto;
+                margin-right: 14px;
+                width: fit-content;
+            }
+        }
+
+        /* Tampilan Penuh di HP Asli */
+        @media (max-width: 519px) {
+            body {
+                background: var(--bg-cream);
+            }
+            .phone-mockup {
+                width: 100%;
+                min-height: 100vh;
+            }
+            .app-frame {
+                width: 100%;
+                min-height: 100vh;
+                padding-bottom: 105px;
+            }
+        }
+
+        .app-frame {
+            background: var(--bg-cream);
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #7C2D12 0%, #C2410C 60%, #D97706 100%);
+            color: white;
+            padding: 26px 16px 20px;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
+            box-shadow: 0 6px 18px rgba(154, 52, 18, 0.25);
+            border-bottom: 4px solid #FBBF24;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 8px;
+        }
+
+        .app-title h1 {
+            font-size: 1.14rem;
+            font-weight: 800;
+        }
+
+        .app-title p {
+            font-size: 0.72rem;
+            color: #FEF3C7;
+            margin-top: 2px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 5px 10px 5px 6px;
+            border-radius: 30px;
+            border: 1.5px solid rgba(254, 243, 199, 0.65);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #FDE047;
+            background: #FFF;
+        }
+
+        .user-name {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #FFF;
+            max-width: 72px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-edit-hint {
+            font-size: 0.6rem;
+            color: #FDE68A;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px 10px 36px;
+            border-radius: 14px;
+            border: 2px solid #FDE68A;
+            background: #FFFFFF;
+            font-size: 0.84rem;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.92rem;
+        }
+
+        .main-tabs {
+            display: flex;
+            gap: 6px;
+            padding: 12px 14px 4px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 9px 6px;
+            border-radius: 12px;
+            border: 2px solid #E2E8F0;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: #FFFFFF;
+            color: var(--text-muted);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: #FBBF24;
+        }
+
+        .tab-btn-add {
+            background: #15803D;
+            color: #FFFFFF;
+            border-color: #166534;
+        }
+
+        .fav-badge {
+            background: #EF4444;
+            color: white;
+            font-size: 0.66rem;
+            padding: 1px 6px;
+            border-radius: 10px;
+            font-weight: 800;
+        }
+
+        .region-filter {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            padding: 10px 14px;
+            scrollbar-width: none;
+        }
+
+        .region-filter::-webkit-scrollbar {
+            display: none;
+        }
+
+        .region-chip {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            border: 1.5px solid #CBD5E1;
+            background: #FFFFFF;
+            color: var(--text-dark);
+        }
+
+        .region-chip.active {
+            background: var(--secondary);
+            color: white;
+            border-color: #166534;
+        }
+
+        .count-bar {
+            padding: 0 16px 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #78350F;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 4px 14px 16px;
+        }
+
+        .recipe-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 2.5px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* 10 Warna Kartu Berdasarkan Daerah */
+        .c-jabar { border-color: #10B981; background: linear-gradient(180deg, #ECFDF5 0%, #FFF 45%); }
+        .c-jabar .region-tag { background: #059669; }
+
+        .c-betawi { border-color: #F97316; background: linear-gradient(180deg, #FFF7ED 0%, #FFF 45%); }
+        .c-betawi .region-tag { background: #EA580C; }
+
+        .c-jateng { border-color: #F59E0B; background: linear-gradient(180deg, #FFFBEB 0%, #FFF 45%); }
+        .c-jateng .region-tag { background: #D97706; }
+
+        .c-jatim { border-color: #EF4444; background: linear-gradient(180deg, #FEF2F2 0%, #FFF 45%); }
+        .c-jatim .region-tag { background: #DC2626; }
+
+        .c-sumatera { border-color: #8B5CF6; background: linear-gradient(180deg, #F5F3FF 0%, #FFF 45%); }
+        .c-sumatera .region-tag { background: #7C3AED; }
+
+        .c-kalimantan { border-color: #EC4899; background: linear-gradient(180deg, #FDF2F8 0%, #FFF 45%); }
+        .c-kalimantan .region-tag { background: #DB2777; }
+
+        .c-sulawesi { border-color: #0EA5E9; background: linear-gradient(180deg, #F0F9FF 0%, #FFF 45%); }
+        .c-sulawesi .region-tag { background: #0284C7; }
+
+        .c-bali { border-color: #EAB308; background: linear-gradient(180deg, #FEFCE8 0%, #FFF 45%); }
+        .c-bali .region-tag { background: #CA8A04; }
+
+        .c-maluku { border-color: #14B8A6; background: linear-gradient(180deg, #F0FDFA 0%, #FFF 45%); }
+        .c-maluku .region-tag { background: #0D9488; }
+
+        .c-papua { border-color: #6366F1; background: linear-gradient(180deg, #EEF2FF 0%, #FFF 45%); }
+        .c-papua .region-tag { background: #4F46E5; }
+
+        .card-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 112px;
+            overflow: hidden;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn-bookmark {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1.5px solid #FDE68A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .custom-badge {
+            position: absolute;
+            top: 7px;
+            left: 7px;
+            background: #15803D;
+            color: #FFFFFF;
+            font-size: 0.58rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 6px;
+            border: 1px solid #FDE047;
+        }
+
+        .region-tag {
+            position: absolute;
+            bottom: 7px;
+            left: 7px;
+            color: #FFF;
+            font-size: 0.62rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 7px;
+        }
+
+        .card-body {
+            padding: 9px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            line-height: 1.25;
+        }
+
+        .card-meta {
+            font-size: 0.67rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .btn-detail {
+            width: 100%;
+            padding: 6px;
+            border-radius: 9px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Banner Rating Play Store */
+        .playstore-card {
+            margin: 4px 14px 20px;
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid #F59E0B;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .btn-rate {
+            display: inline-block;
+            margin-top: 8px;
+            background: #15803D;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            box-shadow: 0 3px 8px rgba(21, 128, 61, 0.3);
+        }
+
+        .floating-wa {
+            position: fixed;
+            bottom: 48px;
+            right: 16px;
+            background: #25D366;
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+            border-radius: 50px;
+            padding: 7px 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            font-size: 0.74rem;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.45);
+            z-index: 60;
+        }
+
+        .floating-wa svg {
+            width: 16px;
+            height: 16px;
+            fill: #FFFFFF;
+        }
+
+        .running-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #7C2D12, #B45309, #7C2D12);
+            color: #FEF3C7;
+            padding: 8px 0;
+            border-top: 3px solid #FBBF24;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding-left: 100%;
+            animation: marqueeAnim 24s linear infinite;
+        }
+
+        @keyframes marqueeAnim {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .empty-state {
+            grid-column: span 2;
+            text-align: center;
+            padding: 32px 16px;
+            background: #FFFFFF;
+            border-radius: 16px;
+            border: 2px dashed #FCD34D;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.68);
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 120;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 430px;
+            max-height: 88vh;
+            background: #FFFFFF;
+            border-top-left-radius: 26px;
+            border-top-right-radius: 26px;
+            border-top: 4px solid #F59E0B;
+            overflow-y: auto;
+            padding: 18px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .btn-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #F1F5F9;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .modal-hero-img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid #FDE68A;
+            margin-bottom: 12px;
+        }
+
+        .recipe-section-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 12px 0 6px;
+        }
+
+        .recipe-list {
+            padding-left: 18px;
+            font-size: 0.83rem;
+            line-height: 1.55;
+            color: #334155;
+        }
+
+        .recipe-list li {
+            margin-bottom: 5px;
+        }
+
+        .closing-box {
+            margin-top: 16px;
+            background: #FFFBEB;
+            border: 1.5px solid #F59E0B;
+            border-radius: 14px;
+            padding: 12px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: #78350F;
+        }
+
+        .avatar-preview-wrap { text-align: center; margin: 8px 0 14px; }
+        .avatar-preview { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 4px solid #F59E0B; }
+        .avatar-presets { display: flex; justify-content: center; gap: 10px; margin: 10px 0; }
+        .preset-opt { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #CBD5E1; cursor: pointer; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 5px; }
+        .form-control { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1.5px solid #CBD5E1; font-size: 0.84rem; font-family: inherit; }
+        .btn-save-profile { width: 100%; padding: 11px; background: var(--secondary); color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    </style>
+</head>
+
+<body>
+<div class="phone-mockup">
+    <div class="app-frame">
+        <header class="header">
+            <div class="header-top">
+                <div class="app-title">
+                    <h1>🍮 100 Kue Nusantara</h1>
+                    <p>10 Daerah • Resep Lengkap & Praktis</p>
+                </div>
+                <div class="user-profile" onclick="openProfileModal()" title="Ganti Avatar & Nama">
+                    <img id="headerAvatar" class="user-avatar" src="" alt="Avatar">
+                    <div>
+                        <div id="headerName" class="user-name">Chef Tamu</div>
+                        <div class="user-edit-hint">✏️ Ganti Foto</div>
+                    </div>
+                </div>
+            </div>
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Cari dari 100 resep kue tradisional..." oninput="renderRecipes()">
+            </div>
+        </header>
+
+        <div class="main-tabs">
+            <button class="tab-btn active" id="tabAll" onclick="switchMainTab('all')">🍽️ Semua</button>
+            <button class="tab-btn" id="tabFav" onclick="switchMainTab('fav')">❤️ Favorit <span class="fav-badge" id="favCount">0</span></button>
+            <button class="tab-btn tab-btn-add" onclick="openAddRecipeModal()">➕ Resepku</button>
+        </div>
+
+        <div class="region-filter" id="regionFilter">
+            <button class="region-chip active" onclick="selectRegion('Semua', this)">Semua</button>
+            <button class="region-chip" onclick="selectRegion('Jawa Barat', this)">🟢 Jawa Barat</button>
+            <button class="region-chip" onclick="selectRegion('Betawi', this)">🟠 Betawi</button>
+            <button class="region-chip" onclick="selectRegion('Jawa Tengah & DIY', this)">🟡 Jawa Tengah & DIY</button>
+            <button class="region-chip" onclick="selectRegion('Jawa Timur', this)">🔴 Jawa Timur</button>
+            <button class="region-chip" onclick="selectRegion('Sumatera', this)">🟣 Sumatera</button>
+            <button class="region-chip" onclick="selectRegion('Kalimantan', this)">🩷 Kalimantan</button>
+            <button class="region-chip" onclick="selectRegion('Sulawesi', this)">🔵 Sulawesi</button>
+            <button class="region-chip" onclick="selectRegion('Bali', this)">🟨 Bali</button>
+            <button class="region-chip" onclick="selectRegion('Maluku', this)">🩵 Maluku</button>
+            <button class="region-chip" onclick="selectRegion('Papua', this)">🟪 Papua</button>
+        </div>
+
+        <div class="count-bar">
+            <span id="activeRegionLabel">Daerah: Semua Nusantara</span>
+            <span id="recipeTotalLabel">100 Resep</span>
+        </div>
+
+        <main class="recipe-grid" id="recipeGrid"></main>
+
+        <!-- Kotak Ajakan Rating & Ulasan Play Store -->
+        <section class="playstore-card">
+            <div style="font-size:1.25rem; margin-bottom:4px;">⭐⭐⭐⭐⭐</div>
+            <h3 style="font-size:0.9rem; font-weight:800; color:#78350F;">Suka Dengan Aplikasi Resep Ini?</h3>
+            <p style="font-size:0.75rem; color:#92400E; margin-top:4px; line-height:1.45;">
+                Dukung terus karya <strong>AmandaStudio - Bekasi</strong> dengan memberikan <strong>Rating Bintang 5 dan Ulasan positif di Google Play Store</strong> agar kami terus semangat memperbarui koleksi resep Nusantara!
+            </p>
+            <a id="playStoreLink" href="#" target="_blank" rel="noopener" class="btn-rate">⭐ Beri Rating & Ulasan di Play Store</a>
+        </section>
+
+        <!-- Tombol WA Melayang -->
+        <a id="floatingWaBtn" class="floating-wa" href="#" target="_blank" rel="noopener" title="Hubungi AmandaStudio via WhatsApp">
+            <svg viewBox="0 0 32 32"><path d="M16 2.6c-7.4 0-13.4 6-13.4 13.4 0 2.4.6 4.7 1.8 6.7L2.5 29.5l7-1.8c1.9 1.1 4.2 1.7 6.5 1.7 7.4 0 13.4-6 13.4-13.4S23.4 2.6 16 2.6zm0 24.4c-2 0-4-.5-5.7-1.6l-.4-.2-4.2 1.1 1.1-4.1-.3-.4c-1.1-1.8-1.7-3.8-1.7-5.8 0-6.2 5-11.2 11.2-11.2s11.2 5 11.2 11.2-5 11.2-11.2 11.2zm6.1-8.4c-.3-.2-2-.9-2.3-1.1-.3-.1-.5-.2-.7.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>
+            <span>Chat WA</span>
+        </a>
+
+        <!-- Running Text Bawah -->
+        <footer class="running-footer">
+            <div class="marquee-text">
+                ✨ Aplikasi ini dikembangkan oleh AmandaStudio - Bekasi &nbsp;•&nbsp; Jika ingin buat aplikasi khusus untuk bisnis dll hubungi WA. &nbsp;•&nbsp; Jangan lupa berikan rating bintang 5 & ulasan di Play Store ya! ✨
+            </div>
+        </footer>
+    </div>
+</div>
+
+<!-- Modal Detail Resep -->
+<div class="modal-overlay" id="recipeModal" onclick="closeModalOnBg(event, 'recipeModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div>
+                <span id="modalRegionBadge" style="font-size:0.7rem; font-weight:800; color:#9A3412;">Daerah</span>
+                <h2 id="modalTitle" style="font-size:1.15rem; font-weight:800;">Nama Kue</h2>
+            </div>
+            <button class="btn-close" onclick="closeModal('recipeModal')">✕</button>
+        </div>
+        <img id="modalImg" class="modal-hero-img" src="" alt="Foto Kue">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; background:#FFFBEB; padding:9px 12px; border-radius:12px; border:1px solid #FDE68A;">
+            <span id="modalMeta" style="font-size:0.78rem; font-weight:700; color:#78350F;">⏱️ 45 Menit</span>
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                <button id="modalShareWaBtn" style="border:none; background:#25D366; color:white; padding:6px 10px; border-radius:20px; font-size:0.72rem; font-weight:700; cursor:pointer;">📤 Bagikan WA</button>
+                <button id="modalFavBtn" style="border:none; background:#EF4444; color:white; padding:6px 10px; border-radius:20px; font-size:0.72rem; font-weight:700; cursor:pointer;">❤️ Favoritkan</button>
+                <button id="modalDeleteCustomBtn" style="display:none; border:none; background:#475569; color:white; padding:6px 10px; border-radius:20px; font-size:0.72rem; font-weight:700; cursor:pointer;">🗑️ Hapus</button>
+            </div>
+        </div>
+        <div class="recipe-section-title">🥣 Bahan-Bahan:</div>
+        <ul class="recipe-list" id="modalIngredients"></ul>
+        <div class="recipe-section-title">👩‍🍳 Cara Membuat:</div>
+        <ol class="recipe-list" id="modalSteps"></ol>
+
+        <!-- Kata Penutup & Ajakan Ulasan Play Store -->
+        <div class="closing-box">
+            <strong>🙏 Kata Penutup:</strong><br>
+            Demikian resep tradisional <span id="closingCakeName" style="font-weight:800;">kue ini</span> khas <span id="closingRegionName" style="font-weight:800;">Nusantara</span>. Semoga berhasil dan menjadi sajian istimewa yang menghangatkan suasana bersama keluarga tercinta.<br><br>
+            ⭐ <strong>Dukung Kami:</strong> Jika resep ini bermanfaat, jangan lupa berikan <strong>rating bintang 5 & ulasan terbaik Anda di Google Play Store</strong> untuk <em>AmandaStudio - Bekasi</em>!
+            <div style="margin-top:8px;">
+                <a id="modalPlayStoreBtn" href="#" target="_blank" rel="noopener" class="btn-rate" style="font-size:0.72rem; padding:6px 12px;">⭐ Beri Ulasan di Play Store</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Tambah Resep Pribadi -->
+<div class="modal-overlay" id="addRecipeModal" onclick="closeModalOnBg(event, 'addRecipeModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 style="font-size:1.08rem; font-weight:800;">📝 Catat Resep Kue Pribadi</h2>
+            <button class="btn-close" onclick="closeModal('addRecipeModal')">✕</button>
+        </div>
+        <div class="form-group">
+            <label>Nama Kue Tradisional:</label>
+            <input type="text" id="customName" class="form-control" placeholder="Contoh: Bolu Kukus Gula Merah Nenek">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="form-group">
+                <label>Asal Daerah:</label>
+                <select id="customRegion" class="form-control">
+                    <option value="Jawa Barat">Jawa Barat</option>
+                    <option value="Betawi">Betawi</option>
+                    <option value="Jawa Tengah & DIY">Jawa Tengah & DIY</option>
+                    <option value="Jawa Timur">Jawa Timur</option>
+                    <option value="Sumatera">Sumatera</option>
+                    <option value="Kalimantan">Kalimantan</option>
+                    <option value="Sulawesi">Sulawesi</option>
+                    <option value="Bali">Bali</option>
+                    <option value="Maluku">Maluku</option>
+                    <option value="Papua">Papua</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Waktu & Porsi:</label>
+                <input type="text" id="customMeta" class="form-control" placeholder="45 Menit • 12 Potong">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Foto Kue (Opsional - otomatis dibuatkan jika kosong):</label>
+            <input type="file" id="customPhotoInput" accept="image/*" class="form-control" onchange="handleCustomPhoto(event)">
+        </div>
+        <div class="form-group">
+            <label>Bahan-Bahan (pisahkan dengan koma):</label>
+            <textarea id="customIngredients" class="form-control" rows="3" placeholder="250 gr tepung terigu, 150 gr gula merah, 200 ml santan..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>Cara Membuat (pisahkan tiap langkah dengan tanda titik):</label>
+            <textarea id="customSteps" class="form-control" rows="4" placeholder="Campur semua bahan hingga rata. Kukus selama 25 menit hingga matang."></textarea>
+        </div>
+        <button class="btn-save-profile" onclick="saveCustomRecipe()">💾 Simpan Resep Pribadi</button>
+    </div>
+</div>
+
+<!-- Modal Ganti Avatar & Profil -->
+<div class="modal-overlay" id="profileModal" onclick="closeModalOnBg(event, 'profileModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 style="font-size:1.1rem; font-weight:800;">👤 Profil & Ganti Avatar</h2>
+            <button class="btn-close" onclick="closeModal('profileModal')">✕</button>
+        </div>
+        <div class="avatar-preview-wrap">
+            <img id="previewAvatarImg" class="avatar-preview" src="" alt="Preview Avatar">
+            <p style="font-size:0.72rem; color:#64748B; margin-top:5px;">Pilih ikon atau unggah foto Anda sendiri</p>
+            <div class="avatar-presets" id="avatarPresets"></div>
+        </div>
+        <div class="form-group">
+            <label>Unggah Foto dari Galeri / Komputer:</label>
+            <input type="file" accept="image/*" class="form-control" onchange="handleAvatarUpload(event)">
+        </div>
+        <div class="form-group">
+            <label>Nama Pengguna:</label>
+            <input type="text" id="inputUserName" class="form-control" placeholder="Masukkan nama Anda...">
+        </div>
+        <button class="btn-save-profile" onclick="saveProfile()">💾 Simpan Profil</button>
+    </div>
+</div>
+
+<script>
+    // Konfigurasi Link WA & Play Store AmandaStudio - Bekasi
+    const WA_NUMBER = "6281234567890";
+    const WA_MSG = "Halo AmandaStudio Bekasi, saya ingin konsultasi pembuatan aplikasi khusus untuk bisnis saya.";
+    const PLAYSTORE_URL = "https://google.com";
+
+    document.getElementById("floatingWaBtn").href = "https://wa.me" + WA_NUMBER + "?text=" + encodeURIComponent(WA_MSG);
+    document.getElementById("playStoreLink").href = PLAYSTORE_URL;
+    document.getElementById("modalPlayStoreBtn").href = PLAYSTORE_URL;
+
+    function createCakeIllustration(bg1, bg2, emoji, label) {
+        const svg = `<svg xmlns="http://w3.org" width="400" height="240" viewBox="0 0 400 240">
+            <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="${bg1}"/>
+                    <stop offset="100%" stop-color="${bg2}"/>
+                </linearGradient>
+            </defs>
+            <rect width="400" height="240" fill="url(#g)"/>
+            <circle cx="345" cy="35" r="60" fill="rgba(255,255,255,0.14)"/>
+            <circle cx="50" cy="210" r="70" fill="rgba(255,255,255,0.12)"/>
+            <text x="200" y="118" font-size="82" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+            ${label ? `<rect x="55" y="182" width="290" height="30" rx="15" fill="rgba(0,0,0,0.34)"/>
+            <text x="200" y="202" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">${label.toUpperCase()}</text>` : ''}
+        </svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const presetAvatars = [
+        createCakeIllustration("#EA580C", "#F59E0B", "👩‍🍳", ""),
+        createCakeIllustration("#059669", "#10B981", "👨‍🍳", ""),
+        createCakeIllustration("#7C3AED", "#EC4899", "🧕", ""),
+        createCakeIllustration("#0284C7", "#38BDF8", "😊", "")
+    ];
+
+    // Data 100 Kue Tradisional (10 Daerah x 10 Resep per Daerah)
+    const regionCatalog = [
+        {
+            region: "Jawa Barat", cls: "c-jabar", bg1: "#059669", bg2: "#34D399", emoji: "🥞",
+            items: [
+                ["Surabi Kinca Bandung", "35 Menit", "10 Buah", "250 gr tepung beras, 50 gr terigu, 100 gr kelapa parut, 500 ml santan, 150 gr gula merah kinca", "Campur tepung dan kelapa parut, tuang santan hangat lalu diamkan 30 menit. Panggang di cetakan tanah liat hingga berpori, sajikan dengan saus kinca gula merah."],
+                ["Kue Awug Gula Merah", "45 Menit", "12 Potong", "300 gr tepung beras basah, 150 gr kelapa parut, 150 gr gula merah sisir, 1/2 sdt garam, daun pandan", "Aduk tepung beras, kelapa, dan garam. Susun berlapis dengan gula merah sisir dalam kukusan kerucut, kukus 30 menit hingga matang harum."],
+                ["Peuyeum Colenak", "25 Menit", "6 Porsi", "500 gr peuyeum (tape singkong) Bandung, 150 gr gula merah, 100 gr kelapa parut, 100 ml santan, margarin", "Bakar peuyeum di atas teflon beroles margarin hingga kecokelatan. Masak gula merah, santan, dan kelapa parut hingga mengental, siram di atas peuyeum."],
+                ["Kue Ali Agrem (Cincin)", "40 Menit", "20 Buah", "250 gr tepung beras, 150 gr gula merah sisir, 50 gr gula pasir, 100 ml air, minyak goreng", "Rebus gula merah, gula pasir, dan air hingga larut. Tuang ke tepung beras, uleni kalis, bentuk bulat berlubang tengah seperti cincin, lalu goreng kecokelatan."],
+                ["Misro (Amis di Jero)", "30 Menit", "15 Buah", "500 gr singkong parut peras airnya, 100 gr kelapa parut, 150 gr gula merah sisir, 1/2 sdt garam", "Campur singkong parut, kelapa, dan garam. Ambil adonan, pipihkan, isi gula merah sisir, bentuk lonjong rapat lalu goreng hingga kuning keemasan."],
+                ["Bandros Gurih Kelapa", "30 Menit", "16 Buah", "200 gr tepung beras, 200 gr kelapa parut setengah tua, 450 ml santan sedang, 1/2 sdt garam", "Campur semua bahan hingga rata dan agak encer. Panaskan cetakan pukis/bandros beroles minyak, tuang adonan hingga penuh, panggang sampai bagian bawah garing."],
+                ["Kue Balok Lumer", "35 Menit", "12 Buah", "250 gr terigu, 150 gr gula pasir, 3 butir telur, 100 ml susu cair, 100 gr cokelat batang leleh, 1/2 sdt baking powder", "Kocok telur dan gula hingga mengembang, masukkan terigu, susu, dan cokelat leleh. Tuang ke cetakan kue balok, panggang setengah matang agar bagian dalamnya lumer."],
+                ["Dodol Garut Wijen", "90 Menit", "25 Potong", "250 gr tepung ketan, 400 gr gula merah, 500 ml santan kental, 50 gr wijen sangrai, daun pandan", "Rebus santan, gula merah, dan pandan hingga mendidih. Masukkan larutan tepung ketan, aduk terus di atas api kecil hingga kalis berminyak, taburi wijen."],
+                ["Putri Noong Singkong", "45 Menit", "15 Potong", "500 gr singkong parut, 100 gr gula pasir, 6 buah pisang raja matang, pewarna hijau/merah, kelapa parut kukus", "Campur singkong parut, gula, dan pewarna. Pipihkan di atas daun pisang, letakkan pisang raja utuh di tengahnya, gulung lalu kukus 30 menit. Potong dan balur kelapa."],
+                ["Kue Burayot Garut", "40 Menit", "18 Buah", "250 gr tepung beras, 200 gr gula aren, 100 ml air, 1/4 sdt garam, minyak goreng", "Masak gula aren dan air hingga kental berambut, masukkan tepung beras sedikit demi sedikit sambil diaduk. Bentuk bulat pipih, goreng lalu angkat dengan tusuk bambu hingga berkerut."]
+            ]
+        },
+
+        {
+            region: "Betawi", cls: "c-betawi", bg1: "#EA580C", bg2: "#FB923C", emoji: "🥥",
+            items: [
+                ["Kue Rangi Gula Merah", "30 Menit", "16 Potong", "200 gr tepung sagu tani, 200 gr kelapa parut agak tua, 1/2 sdt garam, Saus: 150 gr gula merah, 150 ml air, 1 sdm maizena", "Aduk sagu, kelapa parut, dan garam hingga berbutir. Panggang di cetakan kue rangi hingga matang kering, olesi saus gula merah kental di atasnya."],
+                ["Kue Cucur Gula Aren", "40 Menit", "15 Buah", "125 gr tepung beras, 100 gr terigu, 150 gr gula aren, 250 ml air, 2 lembar daun pandan", "Rebus gula aren, air, dan pandan hingga larut lalu dinginkan. Tuang ke campuran tepung, kocok manual 15 menit, diamkan 1 jam, lalu goreng satu per satu hingga berserat."],
+                ["Kue Pancong Betawi", "30 Menit", "16 Buah", "250 gr tepung beras, 250 gr kelapa parut kasar, 500 ml santan sedang, 1 sdt garam, gula pasir taburan", "Campur tepung beras, kelapa parut, santan, dan garam. Tuang ke cetakan pancong panas beroles minyak, tutup hingga matang pinggirannya renyah, sajikan dengan taburan gula pasir."],
+                ["Kue Pepe Lapis Betawi", "60 Menit", "20 Potong", "250 gr tepung sagu, 50 gr tepung beras, 250 gr gula pasir, 600 ml santan kental, daun pandan, pewarna makanan", "Masak santan, gula, dan pandan hingga larut, dinginkan. Campur dengan tepung, bagi menjadi 3 warna, kukus selapis demi selapis tiap 5 menit hingga habis dan matang."],
+                ["Kue Dongkal Betawi", "45 Menit", "12 Potong", "300 gr tepung beras, 150 gr kelapa parut, 150 gr gula merah sisir, 1/2 sdt garam, daun pandan", "Aduk tepung beras, kelapa parut, dan garam hingga lembab. Susun selang-seling dengan gula merah sisir dalam kukusan, kukus 30 menit, potong-potong selagi hangat."],
+                ["Kue Talam Ebi Gurih", "45 Menit", "18 Buah", "200 gr tepung beras, 50 gr tapioka, 600 ml santan, 50 gr ebi sangrai halus, bawang goreng, cabai merah iris", "Campur tepung, santan, dan garam, tuang ke cetakan kecil lalu kukus 15 menit. Angkat dan beri taburan ebi sangrai, bawang goreng, serta irisan cabai merah."],
+                ["Sengkulun Ketan", "40 Menit", "16 Potong", "250 gr tepung ketan, 200 gr kelapa parut setengah tua, 150 gr gula pasir, 1/2 sdt garam, vanili", "Campur tepung ketan, kelapa parut, gula pasir, dan garam hingga berbutir kasar (jangan ditekan). Tuang ke loyang beralas daun pisang, kukus 30 menit hingga kenyal."],
+                ["Kue Akar Kelapa", "45 Menit", "1 Toples", "250 gr tepung ketan, 50 gr tepung beras, 75 gr gula halus, 1 butir telur, 50 gr margarin, 50 ml santan", "Kocok telur, gula, dan margarin, masukkan tepung ketan, tepung beras, dan santan hingga kalis. Masukkan ke cetakan spuit bintang, semprot langsung ke minyak panas dan goreng renyah."],
+                ["Kue Kembang Goyang", "45 Menit", "35 Buah", "200 gr tepung beras, 50 gr tepung sagu, 60 gr gula halus, 1 butir telur, 250 ml santan, 1 sdm wijen", "Aduk semua bahan hingga licin tanpa gumpalan. Panaskan cetakan kembang goyang di dalam minyak panas, celupkan ke adonan (jangan tenggelam), lalu goyang di minyak hingga terlepas."],
+                ["Kue Gemblong Ketan", "40 Menit", "15 Buah", "250 gr tepung ketan putih, 150 gr kelapa parut, 150 ml santan hangat, Besengek: 100 gr gula merah, 50 gr gula pasir, 50 ml air", "Uleni tepung ketan, kelapa, dan santan hangat, bentuk lonjong pipih lalu goreng matang. Masak gula merah, gula pasir, dan air hingga berambut, masukkan gemblong dan aduk hingga terbalut gula kering."]
+            ]
+        },
+
+        {
+            region: "Jawa Tengah & DIY", cls: "c-jateng", bg1: "#D97706", bg2: "#FBBF24", emoji: "🧁",
+            items: [
+                ["Putu Ayu Pandan", "40 Menit", "18 Buah", "200 gr terigu, 150 gr gula pasir, 2 telur, 1 sdt SP, 200 ml santan pandan, 150 gr kelapa parut kukus", "Padatkan kelapa parut di dasar cetakan. Kocok telur, gula, dan SP hingga mengembang, masukkan terigu dan santan pandan bergantian. Tuang ke cetakan, kukus 15 menit."],
+                ["Serabi Solo Notosuman", "45 Menit", "12 Gulung", "200 gr tepung beras, 25 gr tapioka, 450 ml santan sedang, 100 ml santan kental (areh), 75 gr gula, 1 telur, 1/2 sdt ragi", "Campur semua bahan kecuali santan kental, diamkan 30 menit. Tuang ke wajan cekung kecil, tekan tengahnya agar berpinggiran tipis, beri areh dan topping pisang/nangka, lalu gulung."],
+                ["Wingko Babat Semarang", "45 Menit", "16 Buah", "250 gr tepung ketan, 300 gr kelapa parut setengah tua, 175 gr gula pasir, 150 ml santan hangat, 1/2 sdt garam", "Aduk kelapa parut, gula, dan garam hingga gula larut. Masukkan tepung ketan dan santan hangat, aduk rata. Panggang di teflon atau cetakan bulat hingga kedua sisi kecokelatan."],
+                ["Getuk Lindri Pelangi", "45 Menit", "16 Potong", "500 gr singkong kukus hangat, 120 gr gula pasir, 50 gr margarin, pewarna makanan, kelapa parut kukus", "Haluskan singkong selagi panas bersama gula dan margarin. Bagi 3 warna, giling menggunakan penggiling daging/getuk, potong-potong dan sajikan dengan kelapa parut gurih."],
+                ["Yangko Ketan Jogja", "50 Menit", "20 Potong", "250 gr tepung ketan, 150 gr gula pasir, 250 ml santan, Isian: 100 gr kacang tanah sangrai cincang + 2 sdm gula pasir", "Masak tepung ketan, gula, dan santan sambil diaduk hingga kalis dan bening. Gilas adonan di atas tepung maizena sangrai, isi kacang cincang, lipat dan potong kotak."],
+                ["Kue Apem Jawa", "50 Menit", "15 Buah", "250 gr tepung beras, 100 gr tape singkong halus, 125 gr gula pasir, 350 ml santan hangat, 1 sdt ragi instan", "Campur tape halus, gula, tepung beras, ragi, dan santan hangat, aduk rata lalu diamkan 1 jam hingga mengembang. Panggang di cetakan apem hingga matang kecokelatan."],
+                ["Kipo Kotagede Jogja", "40 Menit", "20 Buah", "200 gr tepung ketan, 150 ml santan pandan hangat, Isian Enten: 100 gr kelapa parut dimasak dengan 80 gr gula merah", "Uleni tepung ketan dan santan pandan hingga kalis. Ambil sedikit adonan, isi enten kelapa, bentuk lonjong pipih, lalu panggang di atas wajan beralas daun pisang hingga harum."],
+                ["Cenil Warna-Warni", "35 Menit", "6 Porsi", "250 gr tepung tapioka, 150 ml air mendidih, pewarna merah & hijau, kelapa parut kukus, saus gula merah kental", "Siram sebagian tapioka dengan air mendidih, aduk lalu campur sisa tapioka hingga kalis. Bagi warna, bentuk lonjong kecil, rebus hingga mengapung, sajikan dengan kelapa dan gula merah."],
+                ["Ganjel Rel Semarang", "55 Menit", "14 Potong", "250 gr terigu, 150 gr gula merah sisir, 100 ml air, 1 butir telur, 1 sdt bumbu spekuk, 1/2 sdt soda kue, wijen", "Rebus gula merah dan air hingga larut, dinginkan. Campur dengan telur, terigu, bumbu spekuk, dan soda kue. Bentuk balok, taburi wijen, panggang suhu 170°C selama 35 menit."],
+                ["Klepon Muntilan", "30 Menit", "24 Butir", "250 gr tepung ketan, 50 gr tepung beras, 200 ml air daun suji pandan, 150 gr gula aren sisir, kelapa parut kukus", "Uleni tepung dan air pandan hingga kalis. Bentuk bulat berisi gula aren sisir di dalamnya, rebus di air mendidih hingga mengapung, angkat dan gulingkan di kelapa parut."]
+            ]
+        },
+
+        {
+            region: "Jawa Timur", cls: "c-jatim", bg1: "#DC2626", bg2: "#F87171", emoji: "🟢",
+            items: [
+                ["Klepon Pasuruan", "30 Menit", "25 Butir", "250 gr tepung ketan putih, 50 gr tepung beras, 200 ml air pandan hangat, 150 gr gula merah sisir, kelapa parut kukus", "Uleni tepung ketan, tepung beras, dan air pandan hingga kalis. Isi bulatan adonan dengan gula merah sisir, rebus hingga mengapung, lalu balurkan ke kelapa parut kukus."],
+                ["Lapis Surabaya Spikoe", "75 Menit", "1 Loyang", "15 butir kuning telur, 150 gr gula halus, 75 gr terigu, 15 gr maizena, 150 gr mentega kocok, 1 sdm cokelat bubuk, selai stroberi", "Kocok kuning telur dan gula hingga mengembang kental, masukkan terigu dan mentega kocok. Bagi adonan kuning dan cokelat, panggang terpisah, lalu tumpuk dengan olesan selai stroberi."],
+                ["Pukis Banyuwangi", "45 Menit", "18 Buah", "250 gr terigu, 150 gr gula pasir, 3 butir telur, 300 ml santan matang hangat, 1 sdt ragi instan, 50 gr margarin leleh", "Kocok telur dan gula hingga mengembang, masukkan terigu, ragi, dan santan bergantian. Masukkan margarin cair, diamkan 45 menit, lalu panggang di cetakan pukis dengan topping keju/meses."],
+                ["Kue Bikang Mawar", "45 Menit", "16 Buah", "200 gr tepung beras, 50 gr terigu, 150 gr gula pasir, 500 ml santan sedang, pewarna merah muda & hijau", "Masak santan dan gula hingga larut hangat. Tuang ke campuran tepung beras dan terigu, keplok-keplok 15 menit. Tuang ke cetakan bikang panas, angkat dan rekahkan menyerupai bunga mawar."],
+                ["Onde-Onde Mojokerto", "45 Menit", "18 Buah", "250 gr tepung ketan, 50 gr kentang kukus halus, 100 gr gula pasir, 150 ml air hangat, wijen putih, 150 gr kacang hijau kupas manis", "Uleni tepung ketan, kentang halus, gula, dan air hangat. Pipihkan, isi pasta kacang hijau manis, bulatkan, celup air dan gulingkan di wijen, lalu goreng api sedang hingga mengembang."],
+                ["Jongkong Surabaya", "40 Menit", "8 Cup", "Lapisan Hijau: 100 gr tepung beras, 500 ml santan pandan, 50 gr gula merah sisir di dasar cup; Lapisan Putih: 50 gr tepung beras, 300 ml santan, garam", "Letakkan gula merah sisir di dasar cup, siram adonan hijau yang sudah dimasak kental, lalu timpa adonan putih gurih di atasnya. Kukus 15 menit dan sajikan dingin."],
+                ["Kue Lumpur Sidoarjo", "40 Menit", "15 Buah", "250 gr kentang kukus halus, 125 gr terigu, 125 gr gula pasir, 2 butir telur, 250 ml santan, 50 gr margarin cair, kismis", "Kocok telur dan gula hingga larut, masukkan kentang halus, terigu, santan, dan margarin cair hingga lembut. Tuang ke cetakan kue lumpur panas, beri kismis di tengah, panggang hingga matang."],
+                ["Ledre Pisang Bojonegoro", "35 Menit", "15 Gulung", "150 gr tepung beras, 50 gr tapioka, 75 gr gula pasir, 1 telur, 250 ml santan, 4 buah pisang raja matang iris tipis", "Campur tepung, gula, telur, dan santan hingga encer licin. Dadar tipis-tipis di atas teflon anti lengket, tata irisan pisang raja di atasnya, tunggu kering lalu gulung renyah."],
+                ["Kue Mendut Ketan", "45 Menit", "15 Bungkus", "250 gr tepung ketan, 200 ml santan hangat, pewarna hijau, Isian: unti kelapa gula merah, Saus santan kental (areh)", "Uleni tepung ketan dan santan hijau hingga kalis, isi dengan unti kelapa manis dan bulatkan. Bungkus daun pisang berbentuk piramida bersama 1 sdm santan kental, kukus 20 menit."],
+                ["Madumongso Ketan Hitam", "60 Menit", "25 Bungkus", "500 gr tape ketan hitam matang, 200 gr gula merah, 300 ml santan kental, 2 lembar daun pandan, kertas minyak warna-warni", "Masak santan, gula merah, dan pandan hingga mendidih. Masukkan tape ketan hitam, aduk terus di atas api kecil hingga kering berminyak dan kalis. Dinginkan lalu bungkus kertas warna-warni."]
+            ]
+        },
+
+        {
+            region: "Sumatera", cls: "c-sumatera", bg1: "#7C3AED", bg2: "#A78BFA", emoji: "🍯",
+            items: [
+                ["Bika Ambon Medan", "90 Menit", "1 Loyang", "100 gr tapioka, 50 gr terigu, 200 ml santan rempah daun jeruk serai, 150 gr gula, 4 kuning telur, 1 sdt ragi biang", "Campur semua bahan dengan biang ragi aktif, diamkan 1 jam hingga bergelembung. Panggang di loyang panas beroles minyak dengan pintu oven sedikit terbuka agar bersarang."],
+                ["Lapis Legit Palembang", "90 Menit", "1 Loyang", "15 butir kuning telur, 200 gr mentega kocok lembut, 150 gr gula halus, 60 gr terigu, 1 sdt bumbu spekuk, 2 sdm susu kental manis", "Kocok kuning telur dan gula hingga mengembang, campur dengan mentega kocok dan terigu. Panggang selapis demi selapis menggunakan api atas hingga 12-15 lapisan."],
+                ["Kue Maksuba Palembang", "80 Menit", "1 Loyang", "12 butir telur bebek/ayam, 250 gr gula pasir, 1 kaleng susu kental manis putih, 150 gr mentega cair, vanili", "Kocok telur dan gula hingga larut (tidak perlu mengembang), masukkan susu kental manis dan mentega cair. Tuang 1 sendok sayur per lapis, panggang bertahap hingga kecokelatan."],
+                ["Kue Timphan Aceh", "50 Menit", "16 Bungkus", "250 gr tepung ketan, 200 gr pisang raja kukus halus, 100 ml santan kental, Isian: srikaya telur atau kelapa manis, daun pisang muda", "Uleni tepung ketan, pisang halus, dan santan hingga kalis. Pipihkan di atas daun pisang beroles minyak, beri isian srikaya/kelapa, gulung rapat lalu kukus 25 menit."],
+                ["Lamang Tapai Minang", "75 Menit", "8 Porsi", "500 gr beras ketan putih rendam 2 jam, 400 ml santan kental, 1 sdt garam, daun pisang, Pelengkap: tapai ketan hitam manis", "Alasi cetakan bambu/loyang dengan daun pisang, masukkan ketan dan santan garam, kukus atau bakar hingga tanak legit. Sajikan dengan kuah tapai ketan hitam."],
+                ["Kue Lompong Sagu", "45 Menit", "14 Bungkus", "250 gr tepung sagu, 150 gr gula aren sisir, 150 gr kelapa parut, 2 buah pisang kepok potong kecil, 100 ml santan", "Campur sagu, gula aren, kelapa parut, potongan pisang, dan santan hingga rata. Bungkus adonan menggunakan daun pisang, lalu kukus atau panggang di atas bara hingga harum."],
+                ["Kue Bangkit Santan Riau", "50 Menit", "1 Toples", "300 gr tepung tapioka sangrai daun pandan, 125 gr gula halus, 2 kuning telur, 100 ml santan kental rebus dingin", "Kocok kuning telur dan gula halus, tuang santan kental, masukkan tapioka sangrai sedikit demi sedikit hingga bisa dicetak. Panggang suhu 150°C selama 25 menit hingga lumer di mulut."],
+                ["Kue Padamaran Jambi", "40 Menit", "12 Takir", "150 gr tepung beras, 600 ml santan sedang, 100 ml air daun pandan suji, 150 gr gula merah sisir untuk dasar takir daun pandan", "Buat takir dari daun pandan, isi dasar takir dengan gula merah sisir. Tuang adonan tepung beras pandan santan di atasnya, kukus 20 menit hingga lembut manis."],
+                ["Engkak Ketan Lampung", "80 Menit", "1 Loyang", "250 gr tepung ketan, 5 butir telur, 250 gr gula pasir, 600 ml santan kental, 100 gr mentega cair, 1/2 kaleng susu kental manis", "Kocok telur dan gula hingga larut, masukkan tepung ketan, santan, susu kental manis, dan mentega cair. Panggang selapis demi selapis dengan api atas hingga matang legit."],
+                ["Bolu Kojo Pandan", "50 Menit", "1 Loyang", "250 gr terigu, 200 gr gula pasir, 3 butir telur, 400 ml santan pandan suji kental, 50 gr margarin cair, 1/2 sdt garam", "Kocok telur dan gula hingga larut, masukkan terigu dan santan pandan bergantian, tambahkan margarin cair. Tuang ke loyang kemboja beroles margarin, panggang 40 menit."]
+            ]
+        },
+
+        {
+            region: "Kalimantan", cls: "c-kalimantan", bg1: "#DB2777", bg2: "#F472B6", emoji: "🌼",
+            items: [
+                ["Bingka Kentang Banjar", "60 Menit", "1 Loyang", "250 gr kentang kukus halus, 3 butir telur, 150 gr gula pasir, 200 ml santan kental, 50 gr terigu, 2 sdm margarin cair", "Kocok telur dan gula hingga larut, masukkan kentang halus, terigu, santan kental, dan margarin cair. Tuang ke cetakan bunga bingka, panggang 45 menit hingga permukaan kecokelatan."],
+                ["Kue Wadai Rangai", "35 Menit", "16 Potong", "250 gr tepung sagu/tapioka, 200 gr kelapa parut setengah tua, 120 gr gula merah sisir, 1/2 sdt garam", "Aduk tepung sagu, kelapa parut, dan garam hingga berbutir. Sangrai atau panggang di wajan ceper sambil ditaburi gula merah sisir di atasnya hingga gula meleleh dan bagian bawah renyah."],
+                ["Amparan Tatak Pisang", "55 Menit", "16 Potong", "Lapisan Bawah: 150 gr tepung beras, 500 ml santan, 120 gr gula, 5 pisang raja potong; Lapisan Atas: 50 gr tepung beras, 300 ml santan kental, garam", "Masak adonan lapisan bawah hingga mengental, campur potongan pisang lalu kukus 20 menit. Tuang adonan santan kental gurih di atasnya, kukus kembali 15 menit hingga set."],
+                ["Kue Cincin Kalimantan", "45 Menit", "20 Buah", "250 gr tepung beras, 150 gr gula merah sisir, 50 gr gula pasir, 120 ml air, minyak goreng", "Rebus gula merah, gula pasir, dan air hingga mengental, tuang ke tepung beras lalu uleni dan diamkan semalaman/2 jam. Bentuk bulat pipih, lubangi 4 titik seperti kancing/cincin, goreng."],
+                ["Kue Ipau Banjarmasin", "60 Menit", "12 Potong", "Kulit dadar tipis terigu telur; Isian: 200 gr daging ayam/sapi cincang bumbu kari, kentang dadu, wortel; Saus santan kental gurih", "Tumis isian daging berbumbu kari hingga matang. Susun berlapis kulit dadar dan isian daging di loyang bulat, siram saus santan kental di atasnya, lalu kukus 20 menit."],
+                ["Kue Lam Barabai", "75 Menit", "1 Loyang", "250 gr terigu, 200 gr gula pasir, 6 butir telur bebek, 400 ml santan kental, 100 gr mentega cair, 1/2 kaleng susu kental manis", "Kocok telur dan gula hingga rata, masukkan terigu, santan kental, susu kental manis, dan mentega cair. Kukus atau panggang berlapis tiap 1 sendok sayur hingga padat lembut."],
+                ["Untuk-Untuk (Roti Goreng)", "50 Menit", "14 Buah", "250 gr terigu, 40 gr gula pasir, 1 sdt ragi instan, 1 kuning telur, 120 ml air hangat, 35 gr margarin, Isian: unti kelapa manis", "Uleni terigu, gula, ragi, telur, air, dan margarin hingga kalis elastis, diamkan 30 menit. Pipihkan, isi unti kelapa gula merah, bulatkan lalu goreng api sedang hingga kecokelatan."],
+                ["Kue Lupis Banjar", "50 Menit", "12 Potong", "300 gr beras ketan rendam 1 jam, daun pisang untuk membungkus segitiga, kelapa parut kukus, saus gula merah kental", "Bungkus beras ketan dalam daun pisang membentuk segitiga padat, semat lidi. Rebus dalam air mendidih selama 45 menit hingga matang pulen, sajikan dengan kelapa dan gula merah."],
+                ["Kue Gaguduh Pisang", "30 Menit", "12 Buah", "6 buah pisang kepok matang belah dua, 150 gr terigu, 50 gr tepung beras, 2 sdm gula pasir, 1/2 sdt garam, 180 ml air, wijen", "Campur terigu, tepung beras, gula, garam, wijen, dan air hingga kental. Celupkan pisang kepok ke dalam adonan tepung, goreng dalam minyak panas hingga garing keemasan."],
+                ["Kue Sari Muka Pandan", "50 Menit", "16 Potong", "Lapisan Bawah: 250 gr ketan kukus santan; Lapisan Atas: 4 telur, 150 gr gula, 300 ml santan pandan, 50 gr terigu, 2 sdm maizena", "Padatkan ketan kukus gurih di dasar loyang. Kocok telur, gula, santan pandan, terigu, dan maizena hingga rata, tuang di atas ketan lalu kukus 30 menit hingga matang lembut."]
+            ]
+        },
+
+        {
+            region: "Sulawesi", cls: "c-sulawesi", bg1: "#0284C7", bg2: "#38BDF8", emoji: "🍌",
+            items: [
+                ["Es Pisang Ijo Makassar", "50 Menit", "6 Porsi", "6 pisang raja kukus, 150 gr tepung beras, 50 gr terigu, 350 ml santan pandan, Bubur sumsum santan, sirup cocopandan merah", "Masak adonan tepung santan pandan hingga kalis, balutkan menyelimuti pisang raja lalu kukus 15 menit. Sajikan potongannya bersama bubur sumsum lembut, es batu, dan sirup merah."],
+                ["Barongko Pisang Bugis", "45 Menit", "12 Bungkus", "8 buah pisang kepok matang kupas buang tengahnya, 3 butir telur, 150 gr gula pasir, 250 ml santan kental, daun pisang", "Haluskan pisang kepok bersama telur, gula pasir, dan santan kental hingga lembut. Bungkus adonan dalam daun pisang berbentuk tum, kukus 25 menit, nikmati hangat atau dingin."],
+                ["Kue Jalangkote Makassar", "55 Menit", "18 Buah", "Kulit: 250 gr terigu, 50 gr margarin leleh, 100 ml air; Isian: bihun, wortel, kentang, tauge, telur rebus, saus sambal cuka pedas", "Tumis isian sayuran dan bihun berbumbu bawang merica. Gilas kulit tipis, isi tumisan dan potongan telur rebus, pilin pinggirannya seperti pastel, goreng renyah."],
+                ["Kue Cucuru Bayao", "40 Menit", "15 Buah", "6 butir kuning telur bebek/ayam, 200 gr gula pasir, 100 gr kacang kenari cincang, 150 ml air untuk sirup gula kental", "Rebus gula dan air hingga mengental seperti sirup. Kocok kuning telur hingga mengembang, tuang sirup gula hangat sedikit demi sedikit sambil terus dikocok, kukus di cetakan kecil dengan taburan kenari."],
+                ["Klappertaart Manado", "55 Menit", "8 Cup", "300 gr daging kelapa muda, 500 ml susu cair, 100 gr gula, 50 gr terigu, 40 gr maizena, 3 kuning telur, 75 gr mentega, kenari & kismis", "Masak susu, gula, terigu, maizena, mentega, dan kuning telur hingga mengental lembut, masukkan kelapa muda. Tuang ke cup, beri kocokan putih telur di atasnya, taburi kenari dan panggang."],
+                ["Kue Panada Manado", "60 Menit", "16 Buah", "Roti: 300 gr terigu, 1 sdt ragi, 40 gr gula, 1 telur, 120 ml santan, 40 gr margarin; Isian: ikan cakalang suwir pedas kemangi", "Uleni adonan roti hingga kalis, diamkan 30 menit. Pipihkan bulat, isi suwiran ikan cakalang bumbu rica kemangi, lipat dan pilin tepinya, lalu goreng hingga kuning keemasan."],
+                ["Kue Balapis Manado", "60 Menit", "20 Potong", "200 gr terigu, 50 gr tepung beras, 250 gr gula pasir, 750 ml santan kental, 2 sdm cokelat bubuk, pasta pandan", "Masak santan dan gula hingga larut hangat, campur dengan tepung hingga licin. Bagi adonan menjadi hijau pandan dan cokelat, kukus selapis demi selapis tiap 5 menit hingga matang."],
+                ["Kue Sikaporo Bugis", "50 Menit", "14 Potong", "8 butir kuning telur, 200 gr gula pasir, 400 ml santan kental, 100 ml air daun pandan suji, 1 sdm tepung beras, pewarna kuning & hijau", "Kocok kuning telur dan gula hingga larut, campur santan kental dan tepung beras. Bagi dua bagian (hijau pandan dan kuning), kukus bergantian membentuk dua lapisan cantik."],
+                ["Kue Apangi Gula Merah", "45 Menit", "16 Buah", "250 gr tepung beras, 150 gr gula merah sisir, 350 ml santan hangat, 1 sdt ragi instan, 1/2 sdt garam, daun pandan", "Rebus gula merah dan santan hingga larut hangat. Tuang ke campuran tepung beras dan ragi, diamkan 45 menit hingga berbuih, lalu kukus atau panggang di cetakan hingga merekah."],
+                ["Kue Biji Nangka Makassar", "50 Menit", "20 Buah", "250 gr kentang kukus halus, 100 gr gula halus, 150 gr kenari sangrai cincang halus, 2 kuning telur untuk olesan", "Campur kentang halus, gula halus, dan kenari cincang hingga bisa dibentuk. Pulung adonan menyerupai biji nangka, olesi kuning telur di atasnya, panggang suhu 160°C selama 25 menit."]
+            ]
+        },
+        {
+            region: "Bali", cls: "c-bali", bg1: "#CA8A04", bg2: "#FACC15", emoji: "🌺",
+            items: [
+                ["Kue Laklak Bali", "40 Menit", "18 Buah", "250 gr tepung beras, 400 ml santan hangat + air daun suji pandan, 1/2 sdt garam, kelapa parut kukus, sirup gula merah", "Campur tepung beras, santan pandan hangat, dan garam, keplok 10 menit. Tuang ke cetakan tanah liat kecil hingga berpori matang, sajikan dengan kelapa parut dan gula merah cair."],
+                ["Jaja Batun Bedil", "45 Menit", "6 Porsi", "250 gr tepung ketan, 200 ml air hangat, Kuah: 200 gr gula merah, 600 ml air, 2 sdm tepung beras pengental, Saus santan kental", "Uleni tepung ketan dan air hangat, bentuk bulat pipih kecil. Rebus bola ketan di dalam kuah gula merah hingga mengapung, kentalkan kuah, sajikan dengan siraman santan gurih."],
+                ["Kue Pisang Rai Bali", "40 Menit", "15 Potong", "6 buah pisang raja matang, 150 gr tepung beras, 2 sdm tapioka, 200 ml air daun suji pandan, kelapa parut kukus garam", "Balut pisang raja kupas dengan adonan kental tepung beras pandan, rebus dalam air mendidih hingga lapisan tepung matang mengapung. Angkat, gulingkan di kelapa parut dan potong-potong."],
+                ["Jaja Bendu Ketan", "45 Menit", "12 Gulung", "200 gr tepung ketan, 200 ml santan encer, pewarna pandan, Isian Unti: 150 gr kelapa parut dimasak dengan 100 gr gula merah", "Buat dadar tipis dari adonan tepung ketan dan santan pandan di atas wajan datar. Isi bagian tengahnya dengan unti kelapa manis, lalu gulung rapi dan potong-potong."],
+                ["Kue Klepon Gianyar", "35 Menit", "24 Butir", "250 gr tepung ketan, 200 ml air daun pandan suji, 150 gr gula aren Bali cair/sisir, 150 gr kelapa parut setengah tua kukus", "Uleni tepung ketan dan air pandan hingga kalis, isi bagian tengah dengan gula aren, bulatkan rapat lalu rebus hingga mengapung. Gulingkan di atas kelapa parut gurih."],
+                ["Jaja Wajik Ketan Bali", "55 Menit", "20 Potong", "400 gr beras ketan kukus setengah matang, 250 gr gula merah sisir, 300 ml santan kental, 2 lembar daun pandan, 1/2 sdt garam", "Masak santan, gula merah, pandan, dan garam hingga kental berminyak. Masukkan ketan kukus, aduk terus hingga meresap kering, padatkan di loyang dan potong belah ketupat."],
+                ["Jaja Bantal Pisang", "60 Menit", "14 Bungkus", "300 gr beras ketan rendam 1 jam, 150 gr kelapa parut, 4 buah pisang raja potong, 1/2 sdt garam, janur/daun pisang, tali bambu", "Aduk beras ketan, kelapa parut, dan garam. Bungkus memanjang dengan isian potongan pisang di tengah menggunakan daun pisang, ikat kuat seperti bantal, rebus 45 menit."],
+                ["Kue Sumping Waluh (Labu)", "45 Menit", "15 Bungkus", "250 gr labu kuning kukus halus, 150 gr tepung beras, 100 gr gula merah sisir, 100 gr kelapa parut, 200 ml santan, daun pisang", "Campur labu halus, tepung beras, gula merah, kelapa parut, dan santan hingga rata. Bungkus adonan per 2 sendok makan dengan daun pisang, lipat dan kukus 25 menit."],
+                ["Jaja Giling Ketan", "40 Menit", "15 Potong", "250 gr tepung ketan, 200 ml air hangat, 150 gr kelapa parut kukus, 150 gr gula merah sisir halus untuk taburan", "Uleni tepung ketan dan air hangat hingga kalis, pilin memanjang seukuran jari lalu potong 4 cm. Rebus hingga mengapung, angkat dan sajikan dengan kelapa parut serta gula merah sisir."],
+                ["Kue Pie Susu Bali", "50 Menit", "16 Buah", "Kulit: 250 gr terigu, 125 gr margarin, 2 sdm gula halus, 1 kuning telur; Vla: 200 ml susu kental manis, 100 ml air, 3 kuning telur, 1 sdm maizena", "Uleni bahan kulit, cetak tipis di cetakan pie kecil dan tusuk garpu dasarnya. Tuang bahan vla susu yang sudah disaring, panggang api kecil suhu 150°C selama 35 menit hingga set."]
+            ]
+        },
+        {
+            region: "Maluku", cls: "c-maluku", bg1: "#0D9488", bg2: "#2DD4BF", emoji: "🌰",
+            items: [
+                ["Kue Bagea Kenari", "45 Menit", "1 Toples", "250 gr tepung sagu ambon sangrai, 100 gr gula halus, 2 butir telur, 75 ml minyak sayur, 100 gr kenari cincang, 1/2 sdt kayu manis bubuk", "Kocok telur dan gula halus hingga larut, tuang minyak sayur, masukkan tepung sagu, kenari cincang, dan bubuk kayu manis. Bentuk bulat pipih, panggang 25 menit hingga renyah."],
+                ["Kue Asida Ambon", "45 Menit", "10 Potong", "200 gr terigu, 200 gr gula merah sisir, 400 ml air, 3 sdm mentega cair, 1/2 sdt kayu manis bubuk, 3 butir kapulaga & cengkeh", "Rebus air, gula merah, kayu manis, kapulaga, dan cengkeh hingga mendidih lalu saring. Masukkan terigu sedikit demi sedikit sambil diaduk cepat hingga kalis, tuang mentega cair."],
+                ["Kue Sanole Sagu", "30 Menit", "10 Gulung", "250 gr tepung sagu basah/lembab, 150 gr kelapa parut, 120 gr gula merah sisir halus, 1/2 sdt garam", "Aduk tepung sagu, kelapa parut, dan garam hingga berbulir. Sangrai di wajan datar hingga sagu matang kenyal, taburi gula merah sisir di atasnya, tunggu meleleh lalu gulung."],
+                ["Gogos Ikan Cakalang", "60 Menit", "12 Bungkus", "400 gr beras ketan kukus santan gurih, Isian: 200 gr ikan cakalang suwir masak bumbu santan pedas kemangi, daun pisang", "Pipihkan ketan kukus di atas daun pisang, beri isian ikan cakalang suwir pedas di tengahnya, gulung padat dan semat lidi. Bakar di atas bara api/teflon hingga daun pisang harum."],
+                ["Kue Talam Sagu Bakar", "55 Menit", "16 Potong", "200 gr tepung sagu, 150 gr gula merah sisir, 400 ml santan kental, 100 gr kenari cincang, 2 butir telur, 1/2 sdt kayu manis", "Rebus gula merah dan santan hingga larut dingin. Campur dengan telur, tepung sagu, dan kayu manis hingga licin, tuang ke loyang, taburi kenari dan panggang 40 menit."],
+                ["Kue Sagu Tumbu", "35 Menit", "15 Potong", "250 gr sagu lempeng kering haluskan, 150 gr kacang kenari sangrai, 150 gr gula merah sisir, 1/2 sdt garam", "Tumbuk bersama sagu halus, kacang kenari sangrai, dan gula merah hingga tercampur rata dan mengeluarkan minyak alami kenari. Padatkan di cetakan kotak dan potong-potong."],
+                ["Bolu Kenari Ambon", "50 Menit", "1 Loyang", "200 gr terigu, 180 gr gula pasir, 5 butir telur, 150 gr margarin leleh, 100 gr kacang kenari cincang sangrai, 1 sdt SP", "Kocok telur, gula, dan SP hingga mengembang kental. Masukkan terigu, sebagian kenari cincang, dan margarin leleh, aduk balik rata. Taburi sisa kenari di atasnya, panggang 35 menit."],
+                ["Kue Sarut Sagu", "45 Menit", "1 Toples", "300 gr tepung sagu sangrai daun pandan, 150 gr gula merah sisir halus, 100 ml santan kental rebus dingin, 1 kuning telur", "Kocok kuning telur dan gula merah hingga lembut, masukkan santan kental dan tepung sagu sedikit demi sedikit hingga kalis. Cetak menggunakan spuit gerigi, panggang 25 menit."],
+                ["Kue Lapis Palaro Ambon", "60 Menit", "18 Potong", "200 gr terigu, 50 gr tapioka, 200 gr gula pasir, 600 ml santan kental, 1 sdt bumbu spekuk, 2 sdm cokelat bubuk", "Campur tepung, gula, dan santan hingga licin. Bagi adonan putih rempah dan cokelat, kukus selapis demi selapis di loyang persegi tiap 5 menit hingga lapisan habis."],
+                ["Kue Bobengka Kelapa", "55 Menit", "14 Potong", "250 gr terigu, 200 gr gula merah sisir, 250 ml santan kental, 100 gr kelapa parut sangrai, 2 butir telur, 50 gr kenari", "Masak gula merah dan santan hingga larut dingin. Kocok telur lepas, campur dengan larutan gula merah, terigu, dan kelapa sangrai. Tuang ke loyang, taburi kenari dan panggang 40 menit."]
+            ]
+        },
+        {
+            region: "Papua", cls: "c-papua", bg1: "#4F46E5", bg2: "#818CF8", emoji: "🍠",
+            items: [
+                ["Kue Lontar Papua", "60 Menit", "1 Loyang", "Kulit: 200 gr terigu, 100 gr margarin, 1 kuning telur; Vla: 1 kaleng susu kental manis, 8 kuning telur, 250 ml air panas, vanili", "Cetak adonan kulit di piring keramik lontar tahan panas. Kocok kuning telur, susu kental manis, air panas, dan vanili, saring ke atas kulit, panggang api kecil 45 menit."],
+                ["Sagu Lempeng Papua", "40 Menit", "12 Keping", "300 gr tepung sagu Papua asli, 150 gr kelapa parut setengah tua, 100 gr gula merah sisir (opsional), 1/2 sdt garam", "Campur tepung sagu kering, kelapa parut, dan garam hingga berbutir rata. Masukkan ke cetakan forna tanah liat atau teflon panas, tekan padat dan panggang bolak-balik hingga matang."],
+                ["Kue Bagea Sagu Papua", "45 Menit", "1 Toples", "250 gr tepung sagu sangrai, 100 gr gula merah halus, 2 butir telur, 80 ml minyak kelapa, 100 gr kacang tanah cincang", "Kocok telur dan gula hingga larut, masukkan minyak kelapa, tepung sagu, dan kacang tanah cincang hingga dapat dipulung. Bentuk bulat pipih, panggang 25 menit hingga renyah."],
+                ["Kue Ubi Ungu Kelapa", "45 Menit", "15 Potong", "300 gr ubi ungu kukus halus, 100 gr tepung tapioka, 100 gr gula pasir, 200 ml santan, kelapa parut kukus untuk baluran", "Campur ubi ungu halus, tapioka, gula pasir, dan santan hingga rata. Tuang ke loyang beroles minyak, kukus 25 menit hingga matang kenyal, potong kotak dan balur kelapa parut."],
+                ["Kue Papeda Gulung Manis", "35 Menit", "12 Gulung", "200 gr tepung sagu Papua, 400 ml air pandan, Isian Unti: 150 gr kelapa parut masak dengan 100 gr gula merah dan kayu manis", "Masak tepung sagu dan air pandan sambil diaduk hingga bening kental seperti lem. Ambil selembar adonan di atas plastik/daun, isi unti kelapa manis, lalu gulung rapi."],
+                ["Kue Sinole Kelapa Gula", "30 Menit", "10 Porsi", "250 gr tepung sagu basah, 150 gr kelapa parut setengah tua, 120 gr gula merah sisir halus, 1/2 sdt garam", "Aduk tepung sagu, kelapa parut, dan garam hingga berbulir. Masak di atas wajan panas tanpa minyak sambil diaduk hingga matang, taburi gula merah sisir dan lipat hangat."],
+                ["Kue Petatas (Ubi) Goreng", "35 Menit", "14 Buah", "350 gr ubi jalar kuning/ungu kukus halus, 50 gr terigu, 2 sdm gula pasir, 1/2 sdt garam, bahan pencelup tepung renyah", "Campur ubi halus, terigu, gula, dan garam, bentuk bulat pipih. Celupkan ke adonan pencelup encer, goreng dalam minyak panas hingga garing keemasan."],
+                ["Kue Pisang Bakar Sagu", "35 Menit", "10 Porsi", "6 buah pisang tanduk/kepok matang, 150 gr tepung sagu sangrai, 150 gr kelapa parut, 120 gr gula merah sisir", "Bakar pisang hingga harum kecokelatan lalu pipihkan. Sajikan hangat dengan taburan campuran tepung sagu sangrai, kelapa parut gurih, dan gula merah sisir."],
+                ["Bolu Sarang Semut Papua", "55 Menit", "1 Loyang", "250 gr gula pasir (karamel), 250 ml air panas, 4 butir telur, 100 gr terigu, 100 gr tapioka, 100 ml susu kental manis, 100 gr margarin leleh, 1/2 sdt soda kue", "Buat karamel gula dengan air panas lalu dinginkan. Kocok telur dan susu kental manis, masukkan tepung, soda kue, karamel, dan margarin leleh, panggang 40 menit hingga bersarang."],
+                ["Kue Keladi Tumbuk Manis", "45 Menit", "12 Potong", "400 gr keladi (talas) kukus halus, 150 gr kelapa parut, 120 gr gula merah sisir, 1/2 sdt garam, daun pisang", "Tumbuk keladi kukus selagi hangat bersama kelapa parut, gula merah sisir, dan garam hingga menyatu lembut. Padatkan di loyang beralas daun pisang, potong kotak dan sajikan."]
+            ]
+        }
+    ];
+    // Bangun Array 100 Resep Bawaan dari Katalog Daerah
+    const recipes = [];
+    let autoId = 1;
+    regionCatalog.forEach(group => {
+        group.items.forEach(item => {
+            recipes.push({
+                id: autoId++,
+                isCustom: false,
+                name: item[0],
+                region: group.region,
+                cardClass: group.cls,
+                time: item[1],
+                portion: item[2],
+                image: createCakeIllustration(group.bg1, group.bg2, group.emoji, item[0]),
+                ingredients: item[3].split(", ").map(s => s.trim()),
+                steps: item[4].split(". ").map(s => s.endsWith(".") ? s : s + ".")
+            });
+        });
+    });
+
+    // Muat Resep Pribadi Pengguna dari LocalStorage
+    let customRecipes = JSON.parse(localStorage.getItem('amanda_kue100_custom')) || [];
+    let tempCustomPhoto = "";
+
+    function loadCustomRecipesIntoMain() {
+        for (let i = customRecipes.length - 1; i >= 0; i--) {
+            const item = customRecipes[i];
+            if (!recipes.some(r => r.id === item.id)) {
+                recipes.unshift(item);
+            }
+        }
+    }
+    loadCustomRecipesIntoMain();
+
+    let currentTab = 'all';
+    let currentRegion = 'Semua';
+    let favorites = JSON.parse(localStorage.getItem('amanda_kue100_favs')) || [];
+    let userProfile = JSON.parse(localStorage.getItem('amanda_kue100_profile')) || {
+        name: "Chef Nusantara",
+        avatar: presetAvatars[0]
+    };
+    let tempAvatar = userProfile.avatar;
+
+    function initApp() {
+        updateProfileUI();
+        updateFavCount();
+        renderRecipes();
+        renderAvatarPresets();
+    }
+
+    function updateProfileUI() {
+        document.getElementById('headerAvatar').src = userProfile.avatar;
+        document.getElementById('headerName').textContent = userProfile.name;
+    }
+
+    function updateFavCount() {
+        document.getElementById('favCount').textContent = favorites.length;
+    }
+
+    function toggleFavorite(id, event) {
+        if (event) event.stopPropagation();
+        const index = favorites.indexOf(id);
+        if (index === -1) favorites.push(id);
+        else favorites.splice(index, 1);
+        localStorage.setItem('amanda_kue100_favs', JSON.stringify(favorites));
+        updateFavCount();
+        renderRecipes();
+    }
+
+    function switchMainTab(tab) {
+        currentTab = tab;
+        document.getElementById('tabAll').classList.toggle('active', tab === 'all');
+        document.getElementById('tabFav').classList.toggle('active', tab === 'fav');
+        renderRecipes();
+    }
+
+    function selectRegion(region, el) {
+        currentRegion = region;
+        document.querySelectorAll('.region-chip').forEach(btn => btn.classList.remove('active'));
+        el.classList.add('active');
+        document.getElementById('activeRegionLabel').textContent = "Daerah: " + (region === 'Semua' ? 'Semua Nusantara' : region);
+        renderRecipes();
+    }
+
+    function renderRecipes() {
+        const grid = document.getElementById('recipeGrid');
+        const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+        const filtered = recipes.filter(item => {
+            const matchTab = currentTab === 'all' || favorites.includes(item.id);
+            const matchRegion = currentRegion === 'Semua' || item.region === currentRegion;
+            const matchSearch = item.name.toLowerCase().includes(keyword) || item.region.toLowerCase().includes(keyword);
+            return matchTab && matchRegion && matchSearch;
+        });
+
+        document.getElementById('recipeTotalLabel').textContent = filtered.length + " Resep";
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `<div class="empty-state">
+                <span style="font-size:2.2rem;">${currentTab === 'fav' ? '💔' : '🔍'}</span>
+                <h3 style="font-size:0.92rem; margin:6px 0 4px;">${currentTab === 'fav' ? 'Belum Ada Resep Favorit' : 'Resep Tidak Ditemukan'}</h3>
+                <p style="font-size:0.76rem; color:#64748B;">${currentTab === 'fav' ? 'Klik ikon hati (🤍) pada kartu kue untuk menyimpannya di sini.' : 'Coba kata kunci atau pilih daerah lainnya.'}</p>
+            </div>`;
+            return;
+        }
+
+        grid.innerHTML = filtered.map(item => {
+            const isFav = favorites.includes(item.id);
+            return `<div class="recipe-card ${item.cardClass}" onclick="openRecipeDetail(${item.id})">
+                <div class="card-img-wrap">
+                    <img src="${item.image}" alt="${item.name}">
+                    ${item.isCustom ? '<span class="custom-badge">✍️ Resepku</span>' : ''}
+                    <button class="btn-bookmark" onclick="toggleFavorite(${item.id}, event)" title="Simpan ke Favorit">${isFav ? '❤️' : '🤍'}</button>
+                    <span class="region-tag">${item.region}</span>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-title">${item.name}</div>
+                        <div class="card-meta">⏱️ ${item.time} &bull; 🍽️ ${item.portion}</div>
+                    </div>
+                    <button class="btn-detail">📖 Lihat Resep</button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+    function openRecipeDetail(id) {
+        const item = recipes.find(r => r.id === id);
+        if (!item) return;
+        document.getElementById('modalRegionBadge').textContent = "📍 Khas " + item.region;
+        document.getElementById('modalTitle').textContent = item.name;
+        document.getElementById('modalImg').src = item.image;
+        document.getElementById('modalMeta').textContent = `⏱️ ${item.time} • 🍽️ ${item.portion}`;
+        document.getElementById('closingCakeName').textContent = item.name;
+        document.getElementById('closingRegionName').textContent = item.region;
+
+        const favBtn = document.getElementById('modalFavBtn');
+        const updateModalFavBtn = () => {
+            const isFav = favorites.includes(item.id);
+            favBtn.textContent = isFav ? '❤️ Tersimpan' : '🤍 Favoritkan';
+            favBtn.style.background = isFav ? '#15803D' : '#EF4444';
+        };
+        updateModalFavBtn();
+        favBtn.onclick = () => { toggleFavorite(item.id); updateModalFavBtn(); };
+
+        document.getElementById('modalShareWaBtn').onclick = () => {
+            const teksBahan = item.ingredients.map((b, idx) => `${idx + 1}. ${b}`).join('\n');
+            const teksCara = item.steps.map((c, idx) => `${idx + 1}. ${c}`).join('\n');
+            const pesanWA = `*🍮 RESEP ${item.name.toUpperCase()}*\n` +
+                            `📍 Khas Daerah: ${item.region}\n` +
+                            `⏱️ Waktu: ${item.time} | 🍽️ Porsi: ${item.portion}\n\n` +
+                            `*🥣 Bahan-Bahan:*\n${teksBahan}\n\n` +
+                            `*👩‍🍳 Cara Membuat:*\n${teksCara}\n\n` +
+                            `_Dibagikan dari Aplikasi 100 Resep Kue Nusantara oleh AmandaStudio - Bekasi_`;
+            window.open(`https://wa.me{encodeURIComponent(pesanWA)}`, '_blank');
+        };
+
+        const delBtn = document.getElementById('modalDeleteCustomBtn');
+        if (item.isCustom) {
+            delBtn.style.display = 'inline-block';
+            delBtn.onclick = () => deleteCustomRecipe(item.id);
+        } else {
+            delBtn.style.display = 'none';
+        }
+
+        document.getElementById('modalIngredients').innerHTML = item.ingredients.map(i => `<li>${i}</li>`).join('');
+        document.getElementById('modalSteps').innerHTML = item.steps.map(s => `<li>${s}</li>`).join('');
+        document.getElementById('recipeModal').classList.add('show');
+    }
+
+    function openAddRecipeModal() {
+        tempCustomPhoto = "";
+        document.getElementById('customName').value = "";
+        document.getElementById('customMeta').value = "";
+        document.getElementById('customIngredients').value = "";
+        document.getElementById('customSteps').value = "";
+        document.getElementById('customPhotoInput').value = "";
+        document.getElementById('addRecipeModal').classList.add('show');
+    }
+
+    function handleCustomPhoto(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) { tempCustomPhoto = e.target.result; };
+        reader.readAsDataURL(file);
+    }
+
+    function saveCustomRecipe() {
+        const name = document.getElementById('customName').value.trim();
+        const region = document.getElementById('customRegion').value;
+        const metaRaw = document.getElementById('customMeta').value.trim() || "40 Menit • 10 Porsi";
+        const ingRaw = document.getElementById('customIngredients').value.trim();
+        const stepRaw = document.getElementById('customSteps').value.trim();
+
+        if (!name || !ingRaw || !stepRaw) {
+            alert("Mohon lengkapi Nama Kue, Bahan-Bahan, dan Cara Membuat.");
+            return;
+        }
+
+        const metaParts = metaRaw.split("•");
+        const groupInfo = regionCatalog.find(g => g.region === region) || regionCatalog[0];
+
+        const newRecipe = {
+            id: Date.now(),
+            isCustom: true,
+            name: name,
+            region: region,
+            cardClass: groupInfo.cls,
+            time: (metaParts[0] || "40 Menit").trim(),
+            portion: (metaParts[1] || "10 Porsi").trim(),
+            image: tempCustomPhoto || createCakeIllustration(groupInfo.bg1, groupInfo.bg2, "👩‍🍳", name),
+            ingredients: ingRaw.split(",").map(s => s.trim()).filter(Boolean),
+            steps: stepRaw.split(".").map(s => s.trim()).filter(Boolean).map(s => s + ".")
+        };
+
+        customRecipes.unshift(newRecipe);
+        localStorage.setItem('amanda_kue100_custom', JSON.stringify(customRecipes));
+        recipes.unshift(newRecipe);
+
+        closeModal('addRecipeModal');
+        switchMainTab('all');
+        alert("✅ Resep pribadi berhasil disimpan!");
+    }
+
+    function deleteCustomRecipe(id) {
+        if (!confirm("Hapus resep pribadi ini?")) return;
+        customRecipes = customRecipes.filter(r => r.id !== id);
+        localStorage.setItem('amanda_kue100_custom', JSON.stringify(customRecipes));
+        const idx = recipes.findIndex(r => r.id === id);
+        if (idx !== -1) recipes.splice(idx, 1);
+        const favIdx = favorites.indexOf(id);
+        if (favIdx !== -1) {
+            favorites.splice(favIdx, 1);
+            localStorage.setItem('amanda_kue100_favs', JSON.stringify(favorites));
+            updateFavCount();
+        }
+        closeModal('recipeModal');
+        renderRecipes();
+    }
+    function renderAvatarPresets() {
+        document.getElementById('avatarPresets').innerHTML = presetAvatars.map((src, idx) =>
+            `<img src="${src}" class="preset-opt" onclick="selectPresetAvatar(${idx})" alt="Avatar ${idx+1}">`
+        ).join('');
+    }
+
+    function openProfileModal() {
+        tempAvatar = userProfile.avatar;
+        document.getElementById('previewAvatarImg').src = tempAvatar;
+        document.getElementById('inputUserName').value = userProfile.name;
+        document.getElementById('profileModal').classList.add('show');
+    }
+
+    function selectPresetAvatar(idx) {
+        tempAvatar = presetAvatars[idx];
+        document.getElementById('previewAvatarImg').src = tempAvatar;
+    }
+
+    function handleAvatarUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            tempAvatar = e.target.result;
+            document.getElementById('previewAvatarImg').src = tempAvatar;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function saveProfile() {
+        const newName = document.getElementById('inputUserName').value.trim() || "Chef Nusantara";
+        userProfile = { name: newName, avatar: tempAvatar };
+        localStorage.setItem('amanda_kue100_profile', JSON.stringify(userProfile));
+        updateProfileUI();
+        closeModal('profileModal');
+    }
+
+    function closeModal(modalId) { document.getElementById(modalId).classList.remove('show'); }
+    function closeModalOnBg(event, modalId) { if (event.target.id === modalId) closeModal(modalId); }
+
+    initApp();
+</script>
+</body>
+</html>

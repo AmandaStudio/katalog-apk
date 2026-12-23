@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Matematika Kelas 12 & Karir - AmandaStudio</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --secondary: #0f766e;
+      --accent: #f59e0b;
+      --bg-outer: #0f172a;
+      --bg-app: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-app);
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+      overflow-x: hidden;
+    }
+    .marquee-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #b45309, #d97706);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 18s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-100%, 0); }
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 18px 16px 22px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-top h1 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .badge-studio {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .header-sub {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    main {
+      flex: 1;
+      padding: 16px;
+      padding-bottom: 90px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s ease;
+    }
+
+    .card-clickable {
+      cursor: pointer;
+    }
+
+    .card-clickable:active {
+      transform: scale(0.98);
+    }
+    .bab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .bab-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #dbeafe;
+      color: var(--primary);
+    }
+
+    .bab-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bab-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .formula-box {
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary-light);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin: 10px 0;
+      color: #0f172a;
+      white-space: pre-line;
+      overflow-x: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      margin-top: 8px;
+    }
+
+    .quiz-timer {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .explanation-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #065f46;
+      display: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: white;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 999;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 600;
+      gap: 3px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    .wa-float {
+      position: fixed;
+      bottom: 70px;
+      right: max(16px, calc(50% - 224px));
+      background-color: #25d366;
+      color: white;
+      border-radius: 50px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 1000;
+    }
+
+    .progress-wrap {
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      background: var(--success);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="marquee-bar">
+    <div class="marquee-content">
+      Selamat Belajar Matematika SMA Kelas 12 & Persiapan Kuliah/Kerja! • Aplikasi dikembangkan oleh AmandaStudio (WA: 089602682476) • Jasa pembuatan aplikasi sekolah, kasir & UMKM hubungi kami!
+    </div>
+  </div>
+
+  <header>
+    <div class="header-top">
+      <h1>MathMaster SMA 12</h1>
+      <span class="badge-studio">AmandaStudio</span>
+    </div>
+    <div class="header-sub">Kurikulum Kelas 12, UTBK-SNBT & Psikotes Kerja</div>
+  </header>
+
+  <main id="app-content"></main>
+
+  <a href="https://wa.me." target="_blank" class="wa-float">
+    <span>💬</span> Hubungi AmandaStudio
+  </a>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('materi', this)">
+      <span class="nav-icon">📚</span>
+      <span>Materi 12</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('latihan', this)">
+      <span class="nav-icon">✍️</span>
+      <span>Latihan Bab</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('karir', this)">
+      <span class="nav-icon">🎓</span>
+      <span>Kuliah & Kerja</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('profil', this)">
+      <span class="nav-icon">📊</span>
+      <span>Progres & Info</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+  const materiList = [
+    {
+      id: "dimensi3",
+      bab: "BAB 1",
+      judul: "Dimensi Tiga (Geometri Ruang)",
+      ringkas: "Menghitung jarak titik ke titik, titik ke garis, dan titik ke bidang pada kubus maupun limas.",
+      inti: [
+        "Diagonal sisi kubus dengan rusuk a = a√2",
+        "Diagonal ruang kubus dengan rusuk a = a√3",
+        "Jarak titik ke garis dicari dengan membuat segitiga siku-siku atau proyeksi tegak lurus."
+      ],
+      rumus: "Jarak Titik A(x1,y1,z1) ke B(x2,y2,z2):\nd = √[(x2-x1)² + (y2-y1)² + (z2-z1)²]\nLuas Segitiga = ½ × alas × tinggi",
+      contoh: "Sebuah kubus ABCD.EFGH memiliki panjang rusuk 6 cm. Jarak titik A ke titik G (diagonal ruang) adalah 6√3 cm."
+    },
+    {
+      id: "statistika",
+      bab: "BAB 2",
+      judul: "Statistika Data Berkelompok",
+      ringkas: "Ukuran pemusatan (Mean, Median, Modus) dan ukuran penyebaran data (Kuartil, Simpangan Baku).",
+      inti: [
+        "Mean (Rata-rata): jumlah seluruh (fi × xi) dibagi total frekuensi (Σfi).",
+        "Median (Q2): nilai tengah setelah data diurutkan dalam tabel distribusi frekuensi.",
+        "Modus: nilai dengan frekuensi paling tinggi pada kelas interval."
+      ],
+      rumus: "Me = Tb + [ ((½n - Fk) / fMe) × p ]\nMo = Tb + [ (d1 / (d1 + d2)) × p ]",
+      contoh: "Jika kelas modus berada pada interval 60–64 dengan Tb = 59,5, d1 = 4, d2 = 2, dan panjang kelas p = 5, maka Mo = 59,5 + (4/6)×5 = 62,83."
+    },
+    {
+      id: "peluang",
+      bab: "BAB 3",
+      judul: "Kaidah Pencacahan & Peluang",
+      ringkas: "Aturan perkalian, permutasi (memperhatikan urutan), kombinasi (acak), dan peluang kejadian majemuk.",
+      inti: [
+        "Permutasi (nPr): digunakan untuk susunan jabatan, juara, atau urutan angka.",
+        "Kombinasi (nCr): digunakan untuk pemilihan tim, jabat tangan, atau pengambilan bola acak.",
+        "Peluang kejadian A: P(A) = n(A) / n(S)."
+      ],
+      rumus: "nPr = n! / (n - r)!\nnCr = n! / [r! × (n - r)!]\nP(A ∪ B) = P(A) + P(B) - P(A ∩ B)",
+      contoh: "Dari 8 siswa dipilih 3 pengurus kelas (Ketua, Sekretaris, Bendahara). Karena memperhatikan jabatan, gunakan Permutasi: 8P3 = 8 × 7 × 6 = 336 cara."
+    },
+    {
+      id: "limit",
+      bab: "BAB 4",
+      judul: "Limit Fungsi Aljabar & Trigonometri",
+      ringkas: "Menentukan nilai pendekatan fungsi saat x mendekati angka tertentu atau tak hingga (∞).",
+      inti: [
+        "Substitusi langsung terlebih dahulu. Jika hasilnya 0/0, lakukan pemfaktoran atau kali sekawan.",
+        "Limit Trigonometri: lim (x→0) sin(ax)/bx = a/b dan tan(ax)/bx = a/b.",
+        "Limit Tak Hingga pecahan: bandingkan pangkat tertinggi pembilang dan penyebut."
+      ],
+      rumus: "lim (x→0) [sin(ax) / tan(bx)] = a / b\nlim (x→∞) [√(ax²+bx+c) - √(ax²+qx+r)] = (b - q) / (2√a)",
+      contoh: "Nilai lim (x→0) sin(4x) / 2x = 4 / 2 = 2."
+    },
+    {
+      id: "turunan",
+      bab: "BAB 5",
+      judul: "Turunan Fungsi (Diferensial)",
+      ringkas: "Gradien garis singgung kurva, fungsi naik/turun, serta nilai maksimum dan minimum.",
+      inti: [
+        "Jika f(x) = a·xⁿ, maka turunannya f'(x) = a·n·xⁿ⁻¹.",
+        "Syarat stasioner (nilai ekstrem): f'(x) = 0.",
+        "Aplikasi kecepatan dan percepatan: v(t) = s'(t) dan a(t) = v'(t)."
+      ],
+      rumus: "f(x) = u · v  →  f'(x) = u'v + uv'\nf(x) = u / v  →  f'(x) = (u'v - uv') / v²",
+      contoh: "Turunan pertama dari f(x) = 3x⁴ - 5x² + 7 adalah f'(x) = 12x³ - 10x."
+    },
+    {
+      id: "integral",
+      bab: "BAB 6",
+      judul: "Integral Tak Tentu & Tentu",
+      ringkas: "Anti-turunan untuk menghitung luas daerah di bawah kurva dan volume benda putar.",
+      inti: [
+        "Integral adalah kebalikan dari proses turunan.",
+        "Integral tak tentu selalu diakhiri dengan konstanta (+ C).",
+        "Integral tentu memiliki batas bawah (a) dan batas atas (b) untuk menghitung luas."
+      ],
+      rumus: "∫ a·xⁿ dx = [a / (n + 1)] · xⁿ⁺¹ + C\n∫[a→b] f(x) dx = F(b) - F(a)",
+      contoh: "Hasil dari ∫ (6x² + 4x) dx = 2x³ + 2x² + C."
+    }
+  ];
+  const soalKelas12 = [
+    {
+      kategori: "Dimensi Tiga",
+      tanya: "Diketahui kubus ABCD.EFGH dengan panjang rusuk 8 cm. Jarak dari titik B ke titik H adalah...",
+      opsi: ["8 cm", "8√2 cm", "8√3 cm", "16 cm"],
+      benar: 2,
+      bahas: "Garis BH merupakan diagonal ruang kubus. Rumus diagonal ruang kubus dengan rusuk a adalah a√3. Jadi panjang BH = 8√3 cm."
+    },
+    {
+      kategori: "Peluang & Kombinasi",
+      tanya: "Dalam sebuah kotak terdapat 5 bola merah dan 3 bola putih. Jika diambil 2 bola sekaligus secara acak, peluang terambil keduanya bola merah adalah...",
+      opsi: ["5/14", "10/28", "5/28", "15/28"],
+      benar: 0,
+      bahas: "Total bola = 8. n(S) = 8C2 = (8×7)/2 = 28. Banyak cara ambil 2 merah = 5C2 = (5×4)/2 = 10. Peluang = 10/28 = 5/14."
+    },
+    {
+      kategori: "Limit Fungsi",
+      tanya: "Nilai dari lim (x→0) [sin(6x) + tan(2x)] / 4x adalah...",
+      opsi: ["1", "2", "3", "4"],
+      benar: 1,
+      bahas: "Gunakan sifat koefisien limit trigonometri: (6 + 2) / 4 = 8 / 4 = 2."
+    },
+    {
+      kategori: "Turunan Fungsi",
+      tanya: "Keuntungan penjualan x unit barang dinyatakan oleh U(x) = -2x² + 80x - 150 (dalam ribuan rupiah). Keuntungan maksimum diperoleh saat terjual...",
+      opsi: ["10 unit", "20 unit", "40 unit", "80 unit"],
+      benar: 1,
+      bahas: "Keuntungan maksimum dicapai saat U'(x) = 0. U'(x) = -4x + 80 = 0 → 4x = 80 → x = 20 unit."
+    },
+    {
+      kategori: "Integral",
+      tanya: "Hasil dari ∫ (3x² - 4x + 5) dx adalah...",
+      opsi: ["x³ - 2x² + 5x + C", "3x³ - 2x² + 5x + C", "x³ - 4x² + 5x + C", "6x - 4 + C"],
+      benar: 0,
+      bahas: "∫ 3x² dx = (3/3)x³ = x³. ∫ -4x dx = (-4/2)x² = -2x². ∫ 5 dx = 5x. Jadi hasilnya x³ - 2x² + 5x + C."
+    }
+  ];
+
+  const soalSNBT = [
+    {
+      kategori: "Penalaran Matematika (SNBT)",
+      tanya: "Harga tiket masuk sebuah wahana adalah Rp40.000 untuk dewasa dan Rp25.000 untuk anak-anak. Pada hari Minggu terjual 120 tiket dengan total pendapatan Rp3.900.000. Banyak pengunjung dewasa adalah...",
+      opsi: ["50 orang", "60 orang", "70 orang", "80 orang"],
+      benar: 1,
+      bahas: "Misal D + A = 120 → A = 120 - D. Persamaan: 40.000D + 25.000(120 - D) = 3.900.000 → 15.000D + 3.000.000 = 3.900.000 → 15.000D = 900.000 → D = 60 orang."
+    },
+    {
+      kategori: "Pengetahuan Kuantitatif (SNBT)",
+      tanya: "Jika x dan y adalah bilangan bulat positif yang memenuhi 2x + 3y = 19, manakah nilai x + y yang mungkin?",
+      opsi: ["6", "7", "8", "10"],
+      benar: 2,
+      bahas: "Coba y = 3 → 2x + 9 = 19 → 2x = 10 → x = 5 (bulat positif). Maka x + y = 5 + 3 = 8."
+    },
+    {
+      kategori: "Penalaran Matematika (SNBT)",
+      tanya: "Sebuah bakteri membelah diri menjadi 2 setiap 20 menit. Jika pukul 08.00 terdapat 15 bakteri, berapa jumlah bakteri pada pukul 10.00?",
+      opsi: ["480", "960", "1.920", "3.840"],
+      benar: 1,
+      bahas: "Dari 08.00 ke 10.00 = 120 menit. Banyak pembelahan (n) = 120 / 20 = 6 kali. Jumlah = 15 × 2⁶ = 15 × 64 = 960 bakteri."
+    }
+  ];
+  const soalKerja = [
+    {
+      kategori: "Deret Angka Psikotes",
+      tanya: "Tentukan angka berikutnya dari pola deret: 3, 6, 12, 24, 48, ...",
+      opsi: ["72", "84", "96", "108"],
+      benar: 2,
+      bahas: "Pola deret dikalikan 2 setiap langkahnya (×2). 48 × 2 = 96."
+    },
+    {
+      kategori: "Aritmetika Sosial Kerja",
+      tanya: "Sebuah barang mendapat diskon 20% sehingga harganya menjadi Rp160.000. Berapa harga awal barang tersebut sebelum diskon?",
+      opsi: ["Rp180.000", "Rp192.000", "Rp200.000", "Rp210.000"],
+      benar: 2,
+      bahas: "Harga setelah diskon = 80% dari harga awal. Harga awal = (100 / 80) × Rp160.000 = Rp200.000."
+    },
+    {
+      kategori: "Logika Waktu & Pekerjaan",
+      tanya: "Suatu proyek selesai dalam 30 hari oleh 12 pekerja. Jika pekerjaan harus selesai dalam 20 hari, berapa tambahan pekerja yang dibutuhkan?",
+      opsi: ["4 orang", "6 orang", "8 orang", "18 orang"],
+      benar: 1,
+      bahas: "Perbandingan berbalik nilai: 30 × 12 = 20 × P → P = 360 / 20 = 18 pekerja total. Tambahan pekerja = 18 - 12 = 6 orang."
+    }
+  ];
+
+  let currentTab = 'materi';
+  let activeQuizList = [];
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizModeName = "";
+  let timerInterval = null;
+  let secondsLeft = 0;
+
+  let userStats = JSON.parse(localStorage.getItem('math12_stats')) || {
+    materiDibaca: [],
+    latihanSelesai: 0,
+    skorTertinggi: 0
+  };
+
+  function saveStats() {
+    localStorage.setItem('math12_stats', JSON.stringify(userStats));
+  }
+
+  function switchTab(tab, el) {
+    clearInterval(timerInterval);
+    currentTab = tab;
+    document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+    if (el) el.classList.add('active');
+    render();
+  }
+
+  function render() {
+    const container = document.getElementById('app-content');
+    if (currentTab === 'materi') renderMateriList(container);
+    else if (currentTab === 'latihan') renderLatihanMenu(container);
+    else if (currentTab === 'karir') renderKarirMenu(container);
+    else if (currentTab === 'profil') renderProfil(container);
+  }
+  function renderMateriList(container) {
+    let html = `<div class="section-title">📖 Kurikulum Matematika Kelas 12</div>`;
+    materiList.forEach((m, idx) => {
+      const isRead = userStats.materiDibaca.includes(m.id);
+      html += `
+        <div class="card card-clickable" onclick="bukaDetailMateri(${idx})">
+          <div class="bab-header">
+            <span class="bab-tag">${m.bab}</span>
+            <span style="font-size:11px; color:${isRead ? '#16a34a' : '#64748b'}; font-weight:600;">
+              ${isRead ? '✅ Sudah Dipelajari' : 'Tap untuk baca →'}
+            </span>
+          </div>
+          <div class="bab-title">${m.judul}</div>
+          <div class="bab-desc">${m.ringkas}</div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+
+  function bukaDetailMateri(idx) {
+    const m = materiList[idx];
+    if (!userStats.materiDibaca.includes(m.id)) {
+      userStats.materiDibaca.push(m.id);
+      saveStats();
+    }
+    const container = document.getElementById('app-content');
+    container.innerHTML = `
+      <button class="btn btn-outline" style="margin-bottom:12px; width:auto; padding:6px 12px;" onclick="renderMateriList(document.getElementById('app-content'))">
+        ← Kembali ke Daftar Bab
+      </button>
+      <div class="card">
+        <span class="bab-tag">${m.bab}</span>
+        <h2 style="font-size:17px; margin:8px 0;">${m.judul}</h2>
+        <p class="bab-desc" style="margin-bottom:12px;">${m.ringkas}</p>
+
+        <div style="font-weight:700; font-size:13px; color:var(--primary); margin-bottom:6px;">📌 Konsep Inti:</div>
+        <ul style="padding-left:18px; font-size:12.5px; line-height:1.6; margin-bottom:12px;">
+          ${m.inti.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+
+        <div style="font-weight:700; font-size:13px; color:var(--primary);">🧮 Rumus Penting:</div>
+        <div class="formula-box">${m.rumus}</div>
+
+        <div style="font-weight:700; font-size:13px; color:var(--secondary); margin-top:10px;">💡 Contoh Penerapan:</div>
+        <div style="background:#f0fdfa; border:1px solid #ccfbf1; padding:10px; border-radius:8px; font-size:12.5px; margin-top:6px; line-height:1.5;">
+          ${m.contoh}
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="mulaiKuis(soalKelas12, 'Latihan Bab Kelas 12', 300)">Uji Pemahaman dengan Kuis</button>
+    `;
+  }
+
+  function renderLatihanMenu(container) {
+    container.innerHTML = `
+      <div class="section-title">✍️ Evaluasi & Bank Soal Kelas 12</div>
+      <div class="card">
+        <div class="bab-title">Paket Tryout Matematika Kelas 12</div>
+        <div class="bab-desc" style="margin-bottom:12px;">
+          Berisi soal pilihan ganda dari bab Dimensi Tiga, Statistika, Peluang, Limit, Turunan, dan Integral lengkap dengan pembahasan langkah demi langkah.
+        </div>
+        <button class="btn btn-primary" onclick="mulaiKuis(soalKelas12, 'Tryout Matematika Kelas 12', 300)">Mulai Latihan (5 Soal • 5 Menit)</button>
+      </div>
+    `;
+  }
+
+  function renderKarirMenu(container) {
+    container.innerHTML = `
+      <div class="section-title">🎓 Jalur Masa Depan: Kuliah & Kerja</div>
+
+      <div class="card" style="border-left: 4px solid var(--primary);">
+        <div class="bab-header">
+          <span class="bab-tag">PERSIAPAN PERGURUAN TINGGI</span>
+        </div>
+        <div class="bab-title">Simulasi UTBK-SNBT (PM & PK)</div>
+        <div class="bab-desc" style="margin-bottom:10px;">
+          Fokus pada Penalaran Matematika (cerita kontekstual) dan Pengetahuan Kuantitatif HOTS dengan batas waktu ketat.
+        </div>
+        <div style="background:#eff6ff; padding:8px 10px; border-radius:8px; font-size:12px; margin-bottom:10px;">
+          <strong>Tips Lulus SNBT:</strong> Pahami konsep dasar perbandingan, aljabar fungsi, dan membaca grafik tanpa menghafal rumus panjang.
+        </div>
+        <button class="btn btn-primary" onclick="mulaiKuis(soalSNBT, 'Simulasi UTBK-SNBT', 240)">Mulai Simulasi SNBT (Timer 4 Menit)</button>
+      </div>
+
+      <div class="card" style="border-left: 4px solid var(--secondary);">
+        <div class="bab-header">
+          <span class="bab-tag" style="background:#ccfbf1; color:#0f766e;">PERSIAPAN DUNIA KERJA</span>
+        </div>
+        <div class="bab-title">Psikotes Numerik & Tes Perusahaan</div>
+        <div class="bab-desc" style="margin-bottom:10px;">
+          Latihan tes masuk kerja BUMN, CPNS (TIU), dan perusahaan swasta: deret angka, diskon/persentase, serta perbandingan kerja.
+        </div>
+        <div style="background:#f0fdfa; padding:8px 10px; border-radius:8px; font-size:12px; margin-bottom:10px;">
+          <strong>Tips Lolos Psikotes:</strong> Kerjakan soal yang paling mudah lebih dulu dan latih ketelitian berhitung cepat.
+        </div>
+        <button class="btn btn-secondary" onclick="mulaiKuis(soalKerja, 'Psikotes Numerik Kerja', 180)">Mulai Tes Psikotes Kerja (Timer 3 Menit)</button>
+      </div>
+    `;
+  }
+  function mulaiKuis(listSoal, namaMode, durasiDetik) {
+    activeQuizList = listSoal;
+    quizModeName = namaMode;
+    quizIndex = 0;
+    quizScore = 0;
+    secondsLeft = durasiDetik;
+
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      const timerEl = document.getElementById('timer-display');
+      if (timerEl) {
+        const m = Math.floor(secondsLeft / 60);
+        const s = secondsLeft % 60;
+        timerEl.innerText = `⏱️ ${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+      if (secondsLeft <= 0) {
+        clearInterval(timerInterval);
+        selesaiKuis();
+      }
+    }, 1000);
+
+    tampilkanSoal();
+  }
+
+  function tampilkanSoal() {
+    const container = document.getElementById('app-content');
+    const q = activeQuizList[quizIndex];
+    const m = Math.floor(secondsLeft / 60);
+    const s = secondsLeft % 60;
+
+    let opsiHtml = q.opsi.map((opt, i) => `
+      <button class="option-btn" id="opt-${i}" onclick="pilihJawaban(${i})">
+        <strong>${String.fromCharCode(65 + i)}.</strong> ${opt}
+      </button>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="quiz-timer">
+        <span>${quizModeName} (${quizIndex + 1}/${activeQuizList.length})</span>
+        <span id="timer-display">⏱️ ${m}:${s < 10 ? '0' : ''}${s}</span>
+      </div>
+      <div class="card">
+        <span class="bab-tag" style="margin-bottom:8px; display:inline-block;">${q.kategori}</span>
+        <div style="font-size:14px; font-weight:600; line-height:1.5; margin-bottom:14px;">${q.tanya}</div>
+        ${opsiHtml}
+        <div class="explanation-box" id="exp-box">
+          <strong>Pembahasan:</strong><br/>${q.bahas}
+        </div>
+        <button class="btn btn-primary" id="next-btn" style="display:none; margin-top:12px;" onclick="soalBerikutnya()">
+          ${quizIndex + 1 < activeQuizList.length ? 'Soal Berikutnya →' : 'Lihat Hasil Akhir'}
+        </button>
+      </div>
+    `;
+  }
+
+  function pilihJawaban(pilihan) {
+    const q = activeQuizList[quizIndex];
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === q.benar) btn.classList.add('correct');
+      else if (idx === pilihan) btn.classList.add('wrong');
+    });
+
+    if (pilihan === q.benar) {
+      quizScore += Math.round(100 / activeQuizList.length);
+    }
+
+    document.getElementById('exp-box').style.display = 'block';
+    document.getElementById('next-btn').style.display = 'block';
+  }
+
+  function soalBerikutnya() {
+    quizIndex++;
+    if (quizIndex < activeQuizList.length) {
+      tampilkanSoal();
+    } else {
+      clearInterval(timerInterval);
+      selesaiKuis();
+    }
+  }
+
+  function selesaiKuis() {
+    if (quizScore > 100) quizScore = 100;
+    userStats.latihanSelesai += 1;
+    if (quizScore > userStats.skorTertinggi) {
+      userStats.skorTertinggi = quizScore;
+    }
+    saveStats();
+
+    const container = document.getElementById('app-content');
+    container.innerHTML = `
+      <div class="card" style="text-align:center; padding:24px 16px;">
+        <div style="font-size:40px; margin-bottom:8px;">🏆</div>
+        <h2 style="font-size:18px; color:var(--primary);">Latihan Selesai!</h2>
+        <p class="bab-desc" style="margin:6px 0 14px;">${quizModeName}</p>
+        <div style="font-size:32px; font-weight:800; color:var(--success); margin-bottom:16px;">
+          Skor: ${quizScore}
+        </div>
+        <button class="btn btn-primary" onclick="render()">Kembali ke Menu</button>
+      </div>
+    `;
+  }
+
+  function renderProfil(container) {
+    const persenMateri = Math.round((userStats.materiDibaca.length / materiList.length) * 100);
+    container.innerHTML = `
+      <div class="section-title">📊 Progres Belajar Siswa</div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600;">
+          <span>Materi Kelas 12 Selesai</span>
+          <span>${userStats.materiDibaca.length} / ${materiList.length} Bab (${persenMateri}%)</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-fill" style="width:${persenMateri}%"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:12px;">
+          <span>Total Simulasi Selesai:</span>
+          <strong>${userStats.latihanSelesai} Kali</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:6px;">
+          <span>Skor Tertinggi:</span>
+          <strong>${userStats.skorTertinggi}</strong>
+        </div>
+        <button class="btn btn-outline" onclick="resetProgres()">Reset Data Progres</button>
+      </div>
+
+      <div class="section-title">ℹ️ Tentang Pengembang</div>
+      <div class="card">
+        <div class="bab-title">AmandaStudio</div>
+        <div class="bab-desc" style="margin-bottom:10px;">
+          Spesialis pembuatan aplikasi Android (APK), sistem informasi sekolah, aplikasi kasir toko/UMKM, dan media pembelajaran interaktif.
+        </div>
+        <div style="font-size:13px; font-weight:600; color:var(--primary); margin-bottom:10px;">
+          📱 WhatsApp: 089602682476
+        </div>
+        <a href="https://wa.me." target="_blank" class="btn btn-secondary">
+          Chat WhatsApp Sekarang
+        </a>
+      </div>
+
+      <div class="footer-credit">
+        © 2026 MathMaster SMA 12 • Developed by AmandaStudio (089602682476)
+      </div>
+    `;
+  }
+
+  function resetProgres() {
+    if (confirm("Hapus semua catatan progres belajar?")) {
+      userStats = { materiDibaca: [], latihanSelesai: 0, skorTertinggi: 0 };
+      saveStats();
+      render();
+    }
+  }
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Jadwal Sholat & Pengingat Ramadhan</title>
+    <style>
+        :root {
+            --primary: #065f46;
+            --primary-light: #10b981;
+            --gold: #f59e0b;
+            --bg-dark: #022c22;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --text-light: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #065f46 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 55px) 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+        }
+        .header {
+            text-align: center;
+            padding: 18px 10px 12px;
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #a7f3d0;
+            margin-bottom: 10px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .clock-box {
+            font-size: 2.7rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        .date-box {
+            font-size: 0.9rem;
+            color: #d1fae5;
+            margin-top: 4px;
+        }
+
+                .next-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(16, 185, 129, 0.2));
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .next-logo {
+            position: absolute;
+            left: 16px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(245, 158, 11, 0.7);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            background: #ffffff;
+        }
+
+        .next-info {
+            text-align: center;
+        }
+
+
+        .next-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fde68a;
+        }
+
+        .next-countdown {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 4px;
+        }
+
+        .audio-banner {
+            background: #b45309;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .btn-enable {
+            background: #fff;
+            color: #b45309;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .bg-status {
+            font-size: 0.75rem;
+            color: #6ee7b7;
+            text-align: center;
+            margin-bottom: 12px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+        .controls-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .control-row:last-child {
+            margin-bottom: 0;
+        }
+
+        select, input[type="time"] {
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .schedule-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .schedule-item.special {
+            border-left: 4px solid var(--gold);
+            background: rgba(245, 158, 11, 0.12);
+        }
+
+        .schedule-item.active-now {
+            border: 1.5px solid #34d399;
+            background: rgba(16, 185, 129, 0.25);
+        }
+
+        .item-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .item-desc {
+            font-size: 0.75rem;
+            color: #a7f3d0;
+            margin-top: 2px;
+        }
+
+        .item-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-time {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fde68a;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(255,255,255,0.2);
+            transition: .3s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-light);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+        .test-panel {
+            margin-top: 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 14px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .test-title {
+            font-size: 0.85rem;
+            color: #a7f3d0;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-test {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-test:active {
+            transform: scale(0.97);
+            background: var(--primary-light);
+        }
+
+        .alarm-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 44, 34, 0.95);
+            z-index: 9999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .alarm-modal.show {
+            display: flex;
+        }
+
+        .alarm-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .alarm-heading {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .alarm-sub {
+            font-size: 1.05rem;
+            color: #e2e8f0;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .btn-stop {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.5);
+        }
+
+        .marquee-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #011c16;
+            border-top: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 8px 0;
+            padding-bottom: calc(8px + env(safe-area-inset-bottom));
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            color: #fde68a;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            animation: marqueeAnim 14s linear infinite;
+        }
+
+        @keyframes marqueeAnim {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="location-badge" id="locationText">📍 Memuat Lokasi...</div>
+            <div class="clock-box" id="liveClock">00:00:00</div>
+            <div class="date-box" id="liveDate">Memuat Tanggal...</div>
+        </div>
+
+        <div class="audio-banner" id="audioBanner">
+            <span>🔔 Izinkan notifikasi latar belakang & audio agar alarm berbunyi saat aplikasi ditutup</span>
+            <button class="btn-enable" onclick="unlockAndRequestPermissions()">Izinkan</button>
+        </div>
+        <div class="bg-status" id="bgStatus">⏳ Menyiapkan jadwal alarm latar belakang...</div>
+
+              <div class="next-card">
+    <img src="./logo.png" alt="Logo" class="next-logo">
+    <div class="next-info">
+        <div class="next-title" id="nextLabel">Menuju Waktu Berikutnya</div>
+        <div class="next-countdown" id="nextCountdown">-- : -- : --</div>
+    </div>
+</div>
+
+
+        <div class="controls-card">
+            <div class="control-row">
+                <label for="citySelect">🏙️ Pilih Kota:</label>
+                <select id="citySelect" onchange="changeCity()">
+                    <option value="Bekasi" selected>Kab. / Kota Bekasi</option>
+                    <option value="Jakarta">DKI Jakarta</option>
+                    <option value="Bandung">Bandung</option>
+                    <option value="Surabaya">Surabaya</option>
+                    <option value="Yogyakarta">Yogyakarta</option>
+                    <option value="Semarang">Semarang</option>
+                    <option value="Medan">Medan</option>
+                    <option value="Makassar">Makassar</option>
+                </select>
+            </div>
+            <div class="control-row">
+                <label for="sahurInput">🍲 Jam Bangun Sahur:</label>
+                <input type="time" id="sahurInput" value="03:30" onchange="updateSahurTime()">
+            </div>
+        </div>
+
+        <div class="schedule-list" id="scheduleList"></div>
+
+                       <div class="test-panel">
+            <div class="test-title">🔊 Uji Coba MP3, Notifikasi & Getar</div>
+            <div class="test-grid">
+                <button class="btn-test" onclick="triggerAlarm('sahur', true)">🍲 Tes MP3 Sahur</button>
+                <button class="btn-test" onclick="triggerAlarm('imsak', true)">⏳ Tes MP3 Imsak</button>
+                <button class="btn-test" onclick="triggerAlarm('adzan', true)">🕌 Tes MP3 Adzan</button>
+                <button class="btn-test" onclick="triggerAlarm('maghrib', true)">🥁 Tes Bedug & Maghrib</button>
+            </div>
+            <button class="btn-test" onclick="tesAlarmModeTidur()" style="width: 100%; margin-top: 10px; background: #d97706; color: #fff; font-weight: bold;">
+                💤 Tes Alarm Mode Tidur (5 Detik)
+            </button>
+        </div>
+    </div>
+
+
+    <audio id="mp3Adzan" src="audio/adzan.mp3" preload="auto"></audio>
+    <audio id="mp3Sahur" src="audio/sahur.mp3" preload="auto" loop></audio>
+    <audio id="mp3Imsak" src="audio/imsak.mp3" preload="auto" loop></audio>
+    <audio id="mp3BedugMaghrib" src="audio/bedug_maghrib.mp3" preload="auto"></audio>
+
+    <div class="alarm-modal" id="alarmModal">
+        <div class="alarm-icon" id="modalIcon">🕌</div>
+        <div class="alarm-heading" id="modalTitle">Waktunya Sholat</div>
+        <div class="alarm-sub" id="modalDesc">Telah masuk waktu sholat untuk wilayah Anda.</div>
+        <button class="btn-stop" onclick="stopAlarm()">MATIKAN ALARM</button>
+    </div>
+
+    <div class="marquee-footer">
+        <div class="marquee-text">
+            ✨ Aplikasi dikembangkan oleh AmandaStudio-Bekasi ✨ Jadwal Sholat 5 Waktu, Pengingat Sahur, Imsak, dan Bedug Maghrib ✨
+        </div>
+    </div>
+        <script>
+        let audioCtx = null;
+        let isAlarmPlaying = false;
+        let fallbackInterval = null;
+        let vibrateInterval = null;
+        let lastTriggeredKey = "";
+        let activeAudioElement = null;
+
+        const LocalNotifications = window.Capacitor?.Plugins?.LocalNotifications;
+        const SplashScreen = window.Capacitor?.Plugins?.SplashScreen;
+
+        const audioFiles = {
+            adzan: document.getElementById('mp3Adzan'),
+            sahur: document.getElementById('mp3Sahur'),
+            imsak: document.getElementById('mp3Imsak'),
+            maghrib: document.getElementById('mp3BedugMaghrib')
+        };
+
+        let prayerTimes = {
+            Sahur: "03:30",
+            Imsak: "04:28",
+            Subuh: "04:38",
+            Dzuhur: "11:58",
+            Ashar: "15:18",
+            Maghrib: "18:02",
+            Isya: "19:14"
+        };
+
+        let alarmSettings = JSON.parse(localStorage.getItem('amanda_sholat_settings')) || {
+            Sahur: true,
+            Imsak: true,
+            Subuh: true,
+            Dzuhur: true,
+            Ashar: true,
+            Maghrib: true,
+            Isya: true
+        };
+
+        const savedSahur = localStorage.getItem('amanda_sahur_time');
+        if (savedSahur) {
+            prayerTimes.Sahur = savedSahur;
+            document.getElementById('sahurInput').value = savedSahur;
+        }
+
+               async function setupNotificationChannels() {
+            if (!LocalNotifications) return;
+            try {
+                // Hapus channel lama (_v1 dan _v2) agar cache suara adzan terhapus
+                const oldChannels = [
+                    'channel_adzan', 'channel_sahur', 'channel_imsak', 'channel_maghrib',
+                    'channel_adzan_v3', 'channel_sahur_v3', 'channel_imsak_v3', 'channel_maghrib_v3'
+                ];
+                for (const oldId of oldChannels) {
+                    await LocalNotifications.deleteChannel({ id: oldId }).catch(() => {});
+                }
+
+                // Buat 4 Channel baru versi _v3
+                await LocalNotifications.createChannel({
+                    id: 'channel_adzan_v3',
+                    name: 'Adzan Sholat 5 Waktu',
+                    description: 'Suara adzan saat waktu sholat tiba',
+                    sound: 'adzan',
+                    importance: 5,
+                    visibility: 1,
+                    vibration: true
+                });
+                await LocalNotifications.createChannel({
+                    id: 'channel_sahur_v3',
+                    name: 'Alarm Bangun Sahur',
+                    description: 'Suara dan getar panggilan sahur',
+                    sound: 'sahur',
+                    importance: 5,
+                    visibility: 1,
+                    vibration: true
+                });
+                await LocalNotifications.createChannel({
+                    id: 'channel_imsak_v3',
+                    name: 'Peringatan Waktu Imsak',
+                    description: 'Suara sirine dan getar tanda imsak',
+                    sound: 'imsak',
+                    importance: 5,
+                    visibility: 1,
+                    vibration: true
+                });
+                await LocalNotifications.createChannel({
+                    id: 'channel_maghrib_v3',
+                    name: 'Bedug & Adzan Maghrib',
+                    description: 'Suara bedug berbuka dan adzan maghrib',
+                    sound: 'bedug_maghrib',
+                    importance: 5,
+                    visibility: 1,
+                    vibration: true
+                });
+            } catch (e) {
+                console.warn('Channel setup info:', e);
+            }
+        }
+
+        async function syncBackgroundAlarms() {
+            const statusEl = document.getElementById('bgStatus');
+            if (!LocalNotifications) {
+                statusEl.textContent = "ℹ️ Mode Web/Browser aktif (Instal APK untuk alarm latar belakang)";
+                return;
+            }
+
+            try {
+                const perm = await LocalNotifications.checkPermissions();
+                if (perm.display !== 'granted') {
+                    statusEl.textContent = "⚠️ Klik tombol 'Izinkan' di atas agar alarm bunyi saat aplikasi ditutup";
+                    return;
+                }
+
+                const pending = await LocalNotifications.getPending();
+                if (pending && pending.notifications && pending.notifications.length > 0) {
+                    await LocalNotifications.cancel({ notifications: pending.notifications });
+                }
+
+                const now = new Date();
+                const notificationsToSchedule = [];
+                const scheduleConfig = [
+                    { id: 101, key: 'Sahur', title: '🍲 WAKTUNYA SAHUR!', body: 'Segera bangun dan santap sahur sebelum waktu Imsak.', channel: 'channel_sahur_v3', sound: 'sahur' },
+                    { id: 102, key: 'Imsak', title: '⏳ WAKTU IMSAK TIBA', body: 'Perhatian! Waktu Imsak telah masuk untuk wilayah Anda.', channel: 'channel_imsak_v3', sound: 'imsak' },
+                    { id: 103, key: 'Subuh', title: '🌅 ADZAN SUBUH', body: 'Telah masuk waktu Sholat Subuh.', channel: 'channel_adzan_v3', sound: 'adzan' },
+                    { id: 104, key: 'Dzuhur', title: '☀️ ADZAN DZUHUR', body: 'Telah masuk waktu Sholat Dzuhur.', channel: 'channel_adzan_v3', sound: 'adzan' },
+                    { id: 105, key: 'Ashar', title: '🌤️ ADZAN ASHAR', body: 'Telah masuk waktu Sholat Ashar.', channel: 'channel_adzan_v3', sound: 'adzan' },
+                    { id: 106, key: 'Maghrib', title: '🥁 BEDUG & ADZAN MAGHRIB', body: 'Alhamdulillah, waktu berbuka puasa & Sholat Maghrib telah tiba.', channel: 'channel_maghrib_v3', sound: 'bedug_maghrib' },
+                    { id: 107, key: 'Isya', title: '🌙 ADZAN ISYA', body: 'Telah masuk waktu Sholat Isya.', channel: 'channel_adzan_v3', sound: 'adzan' }
+                ];
+
+                scheduleConfig.forEach(item => {
+                    if (!alarmSettings[item.key]) return;
+                    const [h, m] = prayerTimes[item.key].split(':').map(Number);
+                    const targetDate = new Date(now);
+                    targetDate.setHours(h, m, 0, 0);
+
+                    if (targetDate <= now) {
+                        targetDate.setDate(targetDate.getDate() + 1);
+                    }
+
+                    notificationsToSchedule.push({
+                        id: item.id,
+                        title: item.title,
+                        body: item.body,
+                        channelId: item.channel,
+                        sound: item.sound,
+                        schedule: {
+                            at: targetDate,
+                            allowWhileIdle: true,
+                            repeats: true,
+                            every: 'day'
+                        }
+                    });
+                });
+
+                if (notificationsToSchedule.length > 0) {
+                    await LocalNotifications.schedule({ notifications: notificationsToSchedule });
+                }
+
+                document.getElementById('audioBanner').style.display = 'none';
+                statusEl.textContent = `✅ ${notificationsToSchedule.length} Alarm Latar Belakang Aktif (Tetap berbunyi walau HP tidur)`;
+            } catch (err) {
+                statusEl.textContent = "⚠️ Gagal sinkronisasi alarm sistem: " + err.message;
+            }
+        }
+        async function unlockAndRequestPermissions() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            Object.values(audioFiles).forEach(el => {
+                el.muted = true;
+                el.play().then(() => {
+                    el.pause();
+                    el.currentTime = 0;
+                    el.muted = false;
+                }).catch(() => {});
+            });
+
+            if (LocalNotifications) {
+                await LocalNotifications.requestPermissions();
+                await setupNotificationChannels();
+                await syncBackgroundAlarms();
+            }
+
+            playFallbackTone(523.25, 0.15, 'sine');
+            if (navigator.vibrate) navigator.vibrate(150);
+            document.getElementById('audioBanner').style.display = 'none';
+        }
+
+        function playMp3WithFallback(type) {
+            const player = audioFiles[type];
+            if (player) {
+                activeAudioElement = player;
+                player.currentTime = 0;
+                player.volume = 1.0;
+
+                player.onended = () => {
+                    if (type === 'adzan' || type === 'maghrib') stopAlarm();
+                };
+
+                const playPromise = player.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => startFallbackSound(type));
+                }
+            } else {
+                startFallbackSound(type);
+            }
+        }
+
+        function playFallbackTone(freq, duration, type = 'sine', delay = 0) {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            const now = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.4, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + duration);
+        }
+
+        function startFallbackSound(type) {
+            const beep = () => {
+                if (type === 'sahur') {
+                    playFallbackTone(659.25, 0.25, 'square', 0);
+                    playFallbackTone(880.00, 0.35, 'square', 0.3);
+                } else if (type === 'imsak') {
+                    playFallbackTone(587.33, 0.5, 'sawtooth', 0);
+                    playFallbackTone(440.00, 0.6, 'sawtooth', 0.6);
+                } else {
+                    playFallbackTone(392.00, 0.6, 'triangle', 0);
+                    playFallbackTone(493.88, 0.9, 'triangle', 0.7);
+                }
+            };
+            beep();
+            fallbackInterval = setInterval(beep, 2500);
+        }
+        function triggerAlarm(type, isTest = false, prayerName = '') {
+            stopAlarm();
+            isAlarmPlaying = true;
+
+            const modal = document.getElementById('alarmModal');
+            const icon = document.getElementById('modalIcon');
+            const title = document.getElementById('modalTitle');
+            const desc = document.getElementById('modalDesc');
+
+            if (type === 'sahur') {
+                icon.textContent = '🍲';
+                title.textContent = 'WAKTUNYA SAHUR!';
+                desc.textContent = 'Sahur... Sahur... Segera bangun dan persiapkan santap sahur sebelum waktu Imsak tiba.';
+                playMp3WithFallback('sahur');
+                if (navigator.vibrate) {
+                    navigator.vibrate([500, 200, 500, 200, 800]);
+                    vibrateInterval = setInterval(() => navigator.vibrate([500, 200, 500, 200, 800]), 2500);
+                }
+            } else if (type === 'imsak') {
+                icon.textContent = '⏳';
+                title.textContent = 'WAKTU IMSAK TIBA';
+                desc.textContent = 'Perhatian! Waktu Imsak telah masuk. Segera selesaikan makan dan minum sahur Anda.';
+                playMp3WithFallback('imsak');
+                if (navigator.vibrate) {
+                    navigator.vibrate([1000, 300, 1000]);
+                    vibrateInterval = setInterval(() => navigator.vibrate([1000, 300, 1000]), 2500);
+                }
+            } else if (type === 'maghrib') {
+                icon.textContent = '🥁';
+                title.textContent = 'BEDUG & ADZAN MAGHRIB';
+                desc.textContent = 'Alhamdulillah, telah masuk waktu Sholat Maghrib & Berbuka Puasa.';
+                playMp3WithFallback('maghrib');
+                if (navigator.vibrate) {
+                    navigator.vibrate([400, 150, 400, 150, 400, 150, 800]);
+                }
+            } else {
+                icon.textContent = '🕌';
+                title.textContent = isTest ? 'ADZAN SHOLAT' : `ADZAN ${prayerName.toUpperCase()}`;
+                desc.textContent = `Telah masuk waktu Sholat ${prayerName || 'Fardhu'} untuk wilayah ${document.getElementById('citySelect').value}.`;
+                playMp3WithFallback('adzan');
+                if (navigator.vibrate) {
+                    navigator.vibrate([400, 200, 400]);
+                }
+            }
+
+            modal.classList.add('show');
+        }
+
+        function stopAlarm() {
+            isAlarmPlaying = false;
+            clearInterval(fallbackInterval);
+            clearInterval(vibrateInterval);
+
+            if (activeAudioElement) {
+                activeAudioElement.pause();
+                activeAudioElement.currentTime = 0;
+                activeAudioElement = null;
+            }
+
+            if (navigator.vibrate) navigator.vibrate(0);
+            document.getElementById('alarmModal').classList.remove('show');
+        }
+ // <-- TEMPELKAN DI SINI (TEPAT DI BAWAH stopAlarm)
+        async function tesAlarmModeTidur() {
+            if (!LocalNotifications) {
+                alert("Fitur tes latar belakang hanya berjalan di aplikasi APK Android.");
+                return;
+            }
+            try {
+                const perm = await LocalNotifications.requestPermissions();
+                if (perm.display !== 'granted') {
+                    alert("Harap izinkan notifikasi terlebih dahulu!");
+                    return;
+                }
+                await setupNotificationChannels();
+                const waktuTes = new Date(Date.now() + 5000);
+                await LocalNotifications.schedule({
+                    notifications: [{
+                        id: 999,
+                        title: '🕌 TES ADZAN MODE TIDUR',
+                        body: 'Suara adzan berhasil berbunyi meski HP terkunci!',
+                        channelId: 'channel_adzan_v3',
+                        sound: 'adzan',
+                        schedule: {
+                            at: waktuTes,
+                            allowWhileIdle: true
+                        }
+                    }]
+                });
+                alert("✅ Jadwal tes aktif!\n\nSegera tekan tombol POWER untuk mengunci layar HP (mode tidur) sekarang, tunggu 5 detik.");
+            } catch (err) {
+                alert("Gagal menjadwalkan tes: " + err.message);
+            }
+        }
+        async function fetchPrayerTimes(city) {
+            document.getElementById('locationText').textContent = `📍 Wilayah: ${city}`;
+            try {
+                const res = await fetch(`https://aladhan.com{encodeURIComponent(city)}&country=Indonesia&method=20`);
+                const data = await res.json();
+                if (data && data.code === 200) {
+                    const t = data.data.timings;
+                    prayerTimes.Imsak = t.Imsak.substring(0, 5);
+                    prayerTimes.Subuh = t.Fajr.substring(0, 5);
+                    prayerTimes.Dzuhur = t.Dhuhr.substring(0, 5);
+                    prayerTimes.Ashar = t.Asr.substring(0, 5);
+                    prayerTimes.Maghrib = t.Maghrib.substring(0, 5);
+                    prayerTimes.Isya = t.Isha.substring(0, 5);
+                    localStorage.setItem('amanda_cached_times', JSON.stringify(prayerTimes));
+                }
+            } catch (err) {
+                const cached = localStorage.getItem('amanda_cached_times');
+                if (cached) {
+                    const parsed = JSON.parse(cached);
+                    prayerTimes = { ...prayerTimes, ...parsed };
+                }
+                document.getElementById('locationText').textContent = `📍 ${city} (Mode Offline)`;
+            }
+            renderSchedule();
+            await syncBackgroundAlarms();
+        }
+
+        function changeCity() {
+            const city = document.getElementById('citySelect').value;
+            localStorage.setItem('amanda_selected_city', city);
+            fetchPrayerTimes(city);
+        }
+
+        function updateSahurTime() {
+            const val = document.getElementById('sahurInput').value;
+            if (val) {
+                prayerTimes.Sahur = val;
+                localStorage.setItem('amanda_sahur_time', val);
+                renderSchedule();
+                syncBackgroundAlarms();
+            }
+        }
+
+        function toggleSetting(key) {
+            alarmSettings[key] = !alarmSettings[key];
+            localStorage.setItem('amanda_sholat_settings', JSON.stringify(alarmSettings));
+            syncBackgroundAlarms();
+        }
+
+        function renderSchedule() {
+            const listEl = document.getElementById('scheduleList');
+            const items = [
+                { key: 'Sahur', name: '🍲 Bangun Sahur', desc: 'MP3 Panggilan Sahur + Getar', special: true },
+                { key: 'Imsak', name: '⏳ Imsak', desc: 'MP3 Peringatan Imsak + Getar', special: true },
+                { key: 'Subuh', name: '🌅 Subuh', desc: 'MP3 Adzan Subuh', special: false },
+                { key: 'Dzuhur', name: '☀️ Dzuhur', desc: 'MP3 Adzan Dzuhur', special: false },
+                { key: 'Ashar', name: '🌤️ Ashar', desc: 'MP3 Adzan Ashar', special: false },
+                { key: 'Maghrib', name: '🥁 Maghrib', desc: 'MP3 Bedug + Adzan Maghrib', special: true },
+                { key: 'Isya', name: '🌙 Isya', desc: 'MP3 Adzan Isya', special: false }
+            ];
+
+            listEl.innerHTML = items.map(item => `
+                <div class="schedule-item ${item.special ? 'special' : ''}" id="card-${item.key}">
+                    <div class="item-left">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-desc">${item.desc}</div>
+                    </div>
+                    <div class="item-right">
+                        <div class="item-time">${prayerTimes[item.key]}</div>
+                        <label class="switch">
+                            <input type="checkbox" ${alarmSettings[item.key] ? 'checked' : ''} onchange="toggleSetting('${item.key}')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            `).join('');
+        }
+        function updateClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            const currentHM = `${hh}:${mm}`;
+
+            document.getElementById('liveClock').textContent = `${hh}:${mm}:${ss}`;
+
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('liveDate').textContent = now.toLocaleDateString('id-ID', options);
+
+            if (ss === '00') {
+                const triggerId = `${now.toDateString()}-${currentHM}`;
+                if (lastTriggeredKey !== triggerId) {
+                    for (const [key, timeVal] of Object.entries(prayerTimes)) {
+                        if (timeVal === currentHM && alarmSettings[key]) {
+                            lastTriggeredKey = triggerId;
+                            if (key === 'Sahur') triggerAlarm('sahur', false, key);
+                            else if (key === 'Imsak') triggerAlarm('imsak', false, key);
+                            else if (key === 'Maghrib') triggerAlarm('maghrib', false, key);
+                            else triggerAlarm('adzan', false, key);
+                            break;
+                        }
+                    }
+                }
+            }
+
+            updateCountdown(now);
+        }
+
+        function updateCountdown(now) {
+            const order = ['Sahur', 'Imsak', 'Subuh', 'Dzuhur', 'Ashar', 'Maghrib', 'Isya'];
+            let nextName = null;
+            let nextDiff = null;
+
+            document.querySelectorAll('.schedule-item').forEach(el => el.classList.remove('active-now'));
+
+            for (let key of order) {
+                const [h, m] = prayerTimes[key].split(':').map(Number);
+                const target = new Date(now);
+                target.setHours(h, m, 0, 0);
+
+                if (target > now) {
+                    nextName = key;
+                    nextDiff = target - now;
+                    const activeCard = document.getElementById(`card-${key}`);
+                    if (activeCard) activeCard.classList.add('active-now');
+                    break;
+                }
+            }
+
+            if (!nextName) {
+                nextName = 'Sahur (Besok)';
+                const [h, m] = prayerTimes['Sahur'].split(':').map(Number);
+                const tomorrow = new Date(now);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                tomorrow.setHours(h, m, 0, 0);
+                nextDiff = tomorrow - now;
+            }
+
+            const totalSec = Math.floor(nextDiff / 1000);
+            const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+            const secs = String(totalSec % 60).padStart(2, '0');
+
+            document.getElementById('nextLabel').textContent = `Menuju ${nextName}`;
+            document.getElementById('nextCountdown').textContent = `${hrs} : ${mins} : ${secs}`;
+        }
+
+        async function hideNativeSplash() {
+            if (SplashScreen) {
+                try {
+                    await SplashScreen.hide({ fadeOutDuration: 500 });
+                } catch (e) {
+                    console.warn('SplashScreen hide info:', e);
+                }
+            }
+        }
+
+        (async function initApp() {
+            const savedCity = localStorage.getItem('amanda_selected_city') || 'Bekasi';
+            document.getElementById('citySelect').value = savedCity;
+            renderSchedule();
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            if (LocalNotifications) {
+                LocalNotifications.addListener('localNotificationActionPerformed', (notification) => {
+                    const id = notification.notification.id;
+                    if (id === 101) triggerAlarm('sahur', false, 'Sahur');
+                    else if (id === 102) triggerAlarm('imsak', false, 'Imsak');
+                    else if (id === 106) triggerAlarm('maghrib', false, 'Maghrib');
+                    else triggerAlarm('adzan', false, 'Sholat');
+                });
+            }
+
+            await setupNotificationChannels();
+            await fetchPrayerTimes(savedCity);
+            setTimeout(hideNativeSplash, 1500);
+        })();
+    </script>
+</body>
+</html>
+
