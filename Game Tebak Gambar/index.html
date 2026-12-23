@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tebak Gambar - AmandaStudio Beta</title>
+    <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #312e81;
+      --secondary: #f59e0b;
+      --success: #059669;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-image: url('bg.jpg');
+      background-size: 100% 100%;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.12);
+      z-index: 0;
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-radius: 24px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar-menu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px 0;
+    }
+
+    .top-bar-menu span {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: #0f172a !important;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .btn-sound {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(79, 70, 229, 0.4);
+      color: var(--primary-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .splash-screen {
+      padding: 14px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo-wrapper {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      padding: 3px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+      margin-bottom: 8px;
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 19px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .logo-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+    .brand-badge {
+      background: rgba(79, 70, 229, 0.9);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .game-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #0f172a;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95), 0 0 4px rgba(255, 255, 255, 0.9);
+      margin-bottom: 4px;
+    }
+
+    .game-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 6px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .level-select-box {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .level-select-title {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #0f172a;
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .lvl-btn {
+      padding: 10px 0;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.85);
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: #0f172a;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+      transition: all 0.15s;
+    }
+
+    .lvl-btn:active { transform: translateY(2px); }
+    .lvl-btn.completed {
+      background: #10b981;
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 3px 6px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-start {
+      width: 100%;
+      padding: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4338ca 0%, #2563eb 100%);
+      color: white;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.4);
+    }
+
+    .version-tag {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+    .game-screen { display: none; flex-direction: column; animation: fadeIn 0.35s ease; }
+
+    .header {
+      background: rgba(49, 46, 129, 0.88);
+      color: white;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 6px; }
+
+    .icon-btn-top {
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .stats { display: flex; gap: 6px; font-weight: 700; font-size: 0.82rem; }
+    .badge { background: rgba(255, 255, 255, 0.25); padding: 4px 9px; border-radius: 999px; }
+
+    .sub-header {
+      padding: 10px 18px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .sub-header span {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.6);
+      margin: 8px 20px 0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill { height: 100%; background: var(--success); width: 10%; transition: width 0.3s ease; }
+
+    .stage { padding: 14px 18px; display: flex; flex-direction: column; align-items: center; }
+
+    .image-box {
+      width: 100%;
+      min-height: 145px;
+      background: rgba(255, 255, 255, 0.32);
+      border: 2px dashed rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .clue-visual { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .emoji-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 8px 12px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .emoji-char { font-size: 2.6rem; line-height: 1.1; }
+    .emoji-tag {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .plus-sign {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.85);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hint-text {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #78350f;
+      background: rgba(254, 243, 199, 0.95);
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: none;
+      text-align: center;
+    }
+    .answer-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 6px 0 12px; min-height: 42px; }
+
+    .slot {
+      width: 34px;
+      height: 40px;
+      border-bottom: 3px solid var(--primary-dark);
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0f172a;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .slot.filled { background: #e0e7ff; color: var(--primary-dark); }
+    .slot.space { width: 14px; border-bottom: none; background: transparent; box-shadow: none; cursor: default; }
+
+    .letter-bank { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: 100%; margin-bottom: 12px; }
+
+    .key-btn {
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 3px 0 #64748b;
+      border: 1px solid #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .key-btn:active { transform: translateY(2px); }
+    .key-btn.used { opacity: 0.25; pointer-events: none; }
+
+    .actions { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; width: 100%; }
+
+    .btn {
+      padding: 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-hint { background: #f59e0b; color: #ffffff; }
+    .btn-clear { background: #475569; color: #ffffff; }
+    .btn-check { background: var(--success); color: #ffffff; }
+
+    .marquee-footer {
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      padding: 8px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .marquee-text { display: inline-block; padding-left: 100%; animation: jalanTeks 14s linear infinite; }
+    @keyframes jalanTeks { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+    .shake { animation: shake 0.35s ease; border-color: var(--danger) !important; }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-card { background: white; border-radius: 24px; padding: 26px 22px; max-width: 350px; width: 100%; text-align: center; }
+    .modal-icon { font-size: 3.2rem; margin-bottom: 8px; }
+    .modal-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
+    .modal-desc { color: #475569; font-size: 0.92rem; margin-bottom: 18px; }
+    .btn-primary-full {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- 1. HALAMAN PEMBUKA / MENU UTAMA -->
+  <div id="splashContainer">
+    <div class="top-bar-menu">
+      <span style="font-size:0.78rem; font-weight:700; color:#475569;">⭐ Skor: <span id="menuScore">0</span></span>
+      <button class="btn-sound" id="bgmBtnMenu" onclick="toggleBGM()">🔇 Musik: OFF</button>
+    </div>
+
+    <div class="splash-screen">
+      <div class="logo-wrapper">
+        <div class="logo-inner">
+          <!-- Logo SVG AmandaStudio (Ganti dengan <img src="logo-amanda.png"> jika memakai gambar sendiri) -->
+          <svg width="64" height="64" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
+            <defs>
+              <linearGradient id="gradAS" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4F46E5"/>
+                <stop offset="100%" stop-color="#06B6D4"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="46" fill="url(#gradAS)" opacity="0.12"/>
+            <path d="M50 18L24 78H37L43 63H57L63 78H76L50 18ZM46.5 52L50 42L53.5 52H46.5Z" fill="url(#gradAS)"/>
+            <circle cx="74" cy="28" r="7" fill="#F59E0B"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="brand-badge">AmandaStudio Presents</div>
+      <h1 class="game-title">Tebak Gambar</h1>
+      <p class="game-subtitle">Pilih level di bawah atau mulai dari awal untuk mengasah otakmu!</p>
+
+      <!-- Pemilihan Level -->
+      <div class="level-select-box">
+        <div class="level-select-title">Pilih Level Permainan</div>
+        <div class="level-grid" id="levelGrid"></div>
+      </div>
+
+      <button class="btn-start" onclick="startLevel(0)">▶ MULAI DARI LEVEL 1</button>
+      <div class="version-tag">Versi Beta 1.1 • Offline Mode</div>
+    </div>
+  </div>
+
+  <!-- 2. HALAMAN PERMAINAN -->
+  <div class="game-screen" id="gameScreen">
+    <div class="header">
+      <div class="header-left">
+        <button class="icon-btn-top" onclick="backToMenu()" title="Menu Utama">🏠</button>
+        <button class="icon-btn-top" id="bgmBtnGame" onclick="toggleBGM()" title="Musik Latar">🔇</button>
+      </div>
+      <div class="stats">
+        <div class="badge" id="livesDisplay">❤️❤️❤️</div>
+        <div class="badge">⭐ <span id="scoreDisplay">0</span></div>
+      </div>
+    </div>
+
+    <div class="sub-header">
+      <span id="levelLabel">Level 1 / 10</span>
+      <span id="categoryLabel">Kategori: Frasa</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="stage">
+      <div class="image-box" id="imageBox">
+        <div class="clue-visual" id="clueVisual"></div>
+        <div class="hint-text" id="hintText"></div>
+      </div>
+
+      <div class="answer-slots" id="answerSlots"></div>
+      <div class="letter-bank" id="letterBank"></div>
+
+      <div class="actions">
+        <button class="btn btn-hint" onclick="useHint()">💡 Hint (-5)</button>
+        <button class="btn btn-clear" onclick="clearSlots()">⌫ Hapus</button>
+        <button class="btn btn-check" onclick="checkAnswer()">✔ Jawab</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEKS BERJALAN -->
+  <div class="marquee-footer">
+    <div class="marquee-text">🚀 Ini Apk Beta yang dikembangkan oleh AmandaStudio • Selamat Bermain & Asah Otak!</div>
+  </div>
+
+</div>
+
+<!-- Modal Popup Hasil -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card">
+    <div class="modal-icon" id="modalIcon">🎉</div>
+    <div class="modal-title" id="modalTitle">Hebat!</div>
+    <div class="modal-desc" id="modalDesc">Jawaban kamu tepat sekali!</div>
+    <button class="btn-primary-full" id="modalBtn" onclick="nextAction()">Lanjut Level Berikutnya</button>
+  </div>
+</div>
+<script>
+  const levels = [
+    { category: "Kata Gabungan", answer: "JAM TANGAN", hint: "Alat penunjuk waktu di pergelangan.", clues: [{ emoji: "⏰", tag: "JAM" }, { emoji: "✋", tag: "TANGAN" }] },
+    { category: "Benda", answer: "KACAMATA", hint: "Alat bantu penglihatan.", clues: [{ emoji: "🪞", tag: "KACA" }, { emoji: "👁️", tag: "MATA" }] },
+    { category: "Makanan", answer: "NASI GORENG", hint: "Menu sarapan favorit khas Indonesia.", clues: [{ emoji: "🍚", tag: "NASI" }, { emoji: "🍳", tag: "GORENG" }] },
+    { category: "Ungkapan", answer: "BUAH TANGAN", hint: "Arti kiasannya adalah oleh-oleh.", clues: [{ emoji: "🍎", tag: "BUAH" }, { emoji: "🤚", tag: "TANGAN" }] },
+    { category: "Alam", answer: "MATAHARI", hint: "Pusat tata surya bersinar di siang hari.", clues: [{ emoji: "👀", tag: "MATA" }, { emoji: "📅", tag: "HARI" }] },
+    { category: "Hewan", answer: "KUDA LAUT", hint: "Hewan laut yang bentuk kepalanya mirip kuda.", clues: [{ emoji: "🐎", tag: "KUDA" }, { emoji: "🌊", tag: "LAUT" }] },
+    { category: "Tempat", answer: "RUMAH SAKIT", hint: "Tempat dokter merawat pasien.", clues: [{ emoji: "🏠", tag: "RUMAH" }, { emoji: "🤒", tag: "SAKIT" }] },
+    { category: "Ungkapan", answer: "KAKI LIMA", hint: "Pedagang di pinggir jalan.", clues: [{ emoji: "🦶", tag: "KAKI" }, { emoji: "5️⃣", tag: "LIMA" }] },
+    { category: "Alam", answer: "GUNUNG API", hint: "Gunung dengan kawah magma aktif.", clues: [{ emoji: "⛰️", tag: "GUNUNG" }, { emoji: "🔥", tag: "API" }] },
+    { category: "Transportasi", answer: "KERETA API", hint: "Transportasi panjang berjalan di atas rel.", clues: [{ emoji: "🚃", tag: "KERETA" }, { emoji: "🔥", tag: "API" }] }
+  ];
+
+  let currentLevel = 0, score = 0, lives = 3;
+  let completedLevels = new Set();
+  let userSlots = [], bankLetters = [], hintUsed = false, gameState = "PLAYING";
+
+  // Audio Engine (Efek Suara & Musik Latar BGM Otomatis)
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  let bgmPlaying = false;
+  let bgmInterval = null;
+  const melodyNotes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+  let noteStep = 0;
+
+  function playTone(freq, type, duration, vol = 0.12) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function toggleBGM() {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    bgmPlaying = !bgmPlaying;
+    const btnMenu = document.getElementById("bgmBtnMenu");
+    const btnGame = document.getElementById("bgmBtnGame");
+
+    if (bgmPlaying) {
+      btnMenu.textContent = "🔊 Musik: ON";
+      btnGame.textContent = "🔊";
+      bgmInterval = setInterval(() => {
+        playTone(melodyNotes[noteStep % melodyNotes.length], "sine", 0.35, 0.04);
+        noteStep++;
+      }, 450);
+    } else {
+      btnMenu.textContent = "🔇 Musik: OFF";
+      btnGame.textContent = "🔇";
+      clearInterval(bgmInterval);
+    }
+  }
+
+  // Render Grid Pilihan Level di Menu Utama
+  function renderLevelGrid() {
+    const grid = document.getElementById("levelGrid");
+    grid.innerHTML = "";
+    levels.forEach((lvl, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "lvl-btn" + (completedLevels.has(idx) ? " completed" : "");
+      btn.textContent = completedLevels.has(idx) ? `✔ ${idx + 1}` : `${idx + 1}`;
+      btn.title = lvl.category;
+      btn.onclick = () => startLevel(idx);
+      grid.appendChild(btn);
+    });
+    document.getElementById("menuScore").textContent = score;
+  }
+
+  function startLevel(idx) {
+    playTone(620, "sine", 0.12);
+    currentLevel = idx;
+    if (lives <= 0) lives = 3;
+    document.getElementById("splashContainer").style.display = "none";
+    document.getElementById("gameScreen").style.display = "flex";
+    initLevel();
+  }
+
+  function backToMenu() {
+    playTone(400, "sine", 0.1);
+    document.getElementById("gameScreen").style.display = "none";
+    document.getElementById("splashContainer").style.display = "block";
+    renderLevelGrid();
+  }
+  function initLevel() {
+    const data = levels[currentLevel];
+    hintUsed = false;
+    gameState = "PLAYING";
+
+    document.getElementById("levelLabel").textContent = `Level ${currentLevel + 1} / ${levels.length}`;
+    document.getElementById("categoryLabel").textContent = `Kategori: ${data.category}`;
+    document.getElementById("progressFill").style.width = `${((currentLevel + 1) / levels.length) * 100}%`;
+    document.getElementById("scoreDisplay").textContent = score;
+    document.getElementById("livesDisplay").textContent = "❤️".repeat(lives) + "🖤".repeat(3 - lives);
+
+    const hintEl = document.getElementById("hintText");
+    hintEl.style.display = "none";
+    hintEl.textContent = `💡 Petunjuk: ${data.hint}`;
+
+    const clueContainer = document.getElementById("clueVisual");
+    clueContainer.innerHTML = "";
+    data.clues.forEach((item, idx) => {
+      const box = document.createElement("div");
+      box.className = "emoji-item";
+      box.innerHTML = `<div class="emoji-char">${item.emoji}</div><div class="emoji-tag">${item.tag}</div>`;
+      clueContainer.appendChild(box);
+      if (idx < data.clues.length - 1) {
+        const plus = document.createElement("div");
+        plus.className = "plus-sign";
+        plus.textContent = "+";
+        clueContainer.appendChild(plus);
+      }
+    });
+
+    userSlots = [];
+    for (let ch of data.answer) {
+      userSlots.push({ char: ch === " " ? " " : "", isSpace: ch === " ", bankIndex: null });
+    }
+
+    const cleanChars = data.answer.replace(/\s+/g, "").split("");
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    while (cleanChars.length < 14) {
+      cleanChars.push(alphabet[Math.floor(Math.random() * alphabet.length)]);
+    }
+
+    bankLetters = cleanChars.sort(() => Math.random() - 0.5).map((char, index) => ({ char, index, used: false }));
+    renderSlots();
+    renderBank();
+  }
+
+  function renderSlots() {
+    const container = document.getElementById("answerSlots");
+    container.innerHTML = "";
+    userSlots.forEach((slot, idx) => {
+      const div = document.createElement("div");
+      if (slot.isSpace) {
+        div.className = "slot space";
+      } else {
+        div.className = "slot" + (slot.char ? " filled" : "");
+        div.textContent = slot.char;
+        div.onclick = () => removeLetterFromSlot(idx);
+      }
+      container.appendChild(div);
+    });
+  }
+
+  function renderBank() {
+    const container = document.getElementById("letterBank");
+    container.innerHTML = "";
+    bankLetters.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "key-btn" + (item.used ? " used" : "");
+      btn.textContent = item.char;
+      btn.onclick = () => selectLetterFromBank(idx);
+      container.appendChild(btn);
+    });
+  }
+
+  function selectLetterFromBank(bankIdx) {
+    const emptySlotIdx = userSlots.findIndex(s => !s.isSpace && s.char === "");
+    if (emptySlotIdx === -1) return;
+    playTone(520, "sine", 0.08);
+    bankLetters[bankIdx].used = true;
+    userSlots[emptySlotIdx].char = bankLetters[bankIdx].char;
+    userSlots[emptySlotIdx].bankIndex = bankIdx;
+    renderSlots(); renderBank();
+  }
+
+  function removeLetterFromSlot(slotIdx) {
+    const slot = userSlots[slotIdx];
+    if (slot.isSpace || !slot.char) return;
+    playTone(340, "sine", 0.08);
+    bankLetters[slot.bankIndex].used = false;
+    slot.char = ""; slot.bankIndex = null;
+    renderSlots(); renderBank();
+  }
+
+  function clearSlots() {
+    playTone(300, "triangle", 0.1);
+    userSlots.forEach(s => { if (!s.isSpace) { s.char = ""; s.bankIndex = null; } });
+    bankLetters.forEach(b => (b.used = false));
+    renderSlots(); renderBank();
+  }
+
+  function useHint() {
+    if (hintUsed) return;
+    if (score < 5) { alert("Poin tidak cukup! Butuh minimal 5 poin."); return; }
+    score -= 5; hintUsed = true;
+    document.getElementById("scoreDisplay").textContent = score;
+    document.getElementById("hintText").style.display = "block";
+    playTone(660, "sine", 0.15);
+  }
+
+  function checkAnswer() {
+    const data = levels[currentLevel];
+    const currentGuess = userSlots.map(s => s.char).join("");
+    if (currentGuess.replace(/\s+/g, "").length < data.answer.replace(/\s+/g, "").length) {
+      triggerWrong(); return;
+    }
+
+    if (currentGuess === data.answer) {
+      playTone(587, "sine", 0.12);
+      setTimeout(() => playTone(880, "sine", 0.25), 120);
+      if (!completedLevels.has(currentLevel)) {
+        score += 20;
+        completedLevels.add(currentLevel);
+      }
+      document.getElementById("scoreDisplay").textContent = score;
+      if (currentLevel + 1 < levels.length) {
+        gameState = "NEXT_LEVEL";
+        showModal("🎉", "Benar Sekali!", `Jawabannya "${data.answer}". +20 poin!`, "Level Berikutnya ➔");
+      } else {
+        gameState = "WIN";
+        showModal("🏆", "Tamat! Luar Biasa!", `Skor akhir kamu: ${score} poin!`, "Kembali ke Menu 🏠");
+      }
+    } else {
+      lives--;
+      document.getElementById("livesDisplay").textContent = "❤️".repeat(lives) + "🖤".repeat(3 - lives);
+      triggerWrong();
+      if (lives <= 0) {
+        gameState = "GAME_OVER";
+        showModal("💔", "Nyawa Habis!", `Jawaban benar: "${data.answer}". Skor: ${score}.`, "Coba Lagi 🔄");
+      }
+    }
+  }
+
+  function triggerWrong() {
+    playTone(180, "sawtooth", 0.25);
+    const box = document.getElementById("imageBox");
+    box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+  }
+
+  function showModal(icon, title, desc, btnText) {
+    document.getElementById("modalIcon").textContent = icon;
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalDesc").textContent = desc;
+    document.getElementById("modalBtn").textContent = btnText;
+    document.getElementById("modalOverlay").style.display = "flex";
+  }
+
+  function nextAction() {
+    document.getElementById("modalOverlay").style.display = "none";
+    if (gameState === "NEXT_LEVEL") { currentLevel++; initLevel(); }
+    else if (gameState === "WIN") { backToMenu(); }
+    else { lives = 3; initLevel(); }
+  }
+
+  // Inisialisasi Grid Level saat aplikasi dibuka
+  renderLevelGrid();
+</script>
+</body>
+</html>
