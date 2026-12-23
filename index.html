@@ -15,7 +15,6 @@
       --btn-grad: linear-gradient(135deg, #00c853 0%, #00bfa5 50%, #0091ea 100%);
       --btn-shadow: 0 8px 20px -4px rgba(0, 200, 83, 0.5);
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -68,7 +67,6 @@
       font-size: 0.98rem;
       line-height: 1.6;
     }
-
     .search-wrapper {
       max-width: 680px;
       margin: -28px auto 24px;
@@ -124,7 +122,6 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 15px rgba(79, 70, 229, 0.3);
     }
-
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -153,6 +150,17 @@
       transform: translateY(-6px);
       box-shadow: 0 18px 35px rgba(15, 23, 42, 0.1);
       border-color: #c7d2fe;
+    }
+
+    .app-card.premium-card {
+      border: 1.5px solid #eab308;
+      background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.14);
+    }
+
+    .app-card.premium-card:hover {
+      border-color: #ca8a04;
+      box-shadow: 0 18px 36px rgba(234, 179, 8, 0.24);
     }
 
     .card-top {
@@ -201,22 +209,12 @@
       color: #4338ca;
     }
 
-    .tag-free {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 8px;
-      background: #dcfce7;
-      color: #15803d;
-    }
-
     .app-desc {
       font-size: 0.9rem;
       color: var(--text-muted);
       line-height: 1.55;
       margin-bottom: 16px;
     }
-
     .meta-bar {
       display: flex;
       justify-content: space-between;
@@ -277,16 +275,17 @@
       box-shadow: 0 12px 26px -4px rgba(0, 200, 83, 0.65);
     }
 
-    .btn-apk::after {
+    .btn-apk::after,
+    .btn-premium::after {
       content: "";
       position: absolute;
       top: 0;
       left: -100%;
       width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
       transform: skewX(-25deg);
-      animation: shine 3.5s infinite;
+      animation: shine 3.4s infinite;
     }
 
     @keyframes shine {
@@ -295,7 +294,32 @@
       100% { left: 150%; }
     }
 
-    /* Modal Pop-up Preview */
+    .btn-premium {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fde047 0%, #eab308 35%, #ca8a04 70%, #a16207 100%);
+      color: #1c1917;
+      border: 1.5px solid #fef08a;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 22px -4px rgba(234, 179, 8, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-premium:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 28px -4px rgba(234, 179, 8, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
     .modal-overlay {
       display: none;
       position: fixed;
@@ -328,6 +352,48 @@
       max-height: 90vh;
       overflow-y: auto;
       box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .premium-modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+      border: 2px solid #eab308;
+    }
+
+    .premium-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #fef3c7;
+      color: #d97706;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .btn-wa-order {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 18px;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
     }
 
     .modal-close {
@@ -429,7 +495,6 @@
     }
   </style>
 </head>
-
 <body>
 
   <header class="hero">
@@ -442,14 +507,13 @@
     <input type="text" id="searchInput" class="search-input" placeholder="Ketik nama aplikasi yang dicari..." onkeyup="filterApps()" />
   </div>
 
-    <div class="category-bar">
+  <div class="category-bar">
     <button class="cat-btn active" onclick="selectCategory('all', this)">Semua Aplikasi</button>
     <button class="cat-btn" onclick="selectCategory('Bisnis', this)">Bisnis & Kasir</button>
     <button class="cat-btn" onclick="selectCategory('Edukasi', this)">Edukasi</button>
     <button class="cat-btn" onclick="selectCategory('Kuliner', this)">Kuliner</button>
     <button class="cat-btn" onclick="selectCategory('Religi', this)">Religi</button>
   </div>
-
 
   <div class="install-banner">
     <div class="install-card">
@@ -460,7 +524,6 @@
       </div>
     </div>
   </div>
-
   <main class="container">
     <div class="app-grid" id="appGrid"></div>
   </main>
@@ -477,101 +540,125 @@
     </div>
   </div>
 
-  <a href="https://wa.me/6289602682476?text=Halo%20Amanda%20Studio%2C%20saya%20ingin%20bertanya%20tentang%20produk%20Aplikasi." class="wa-btn" target="_blank">
+  <!-- Pop-up Peringatan APK Premium -->
+  <div class="modal-overlay" id="premiumModal" onclick="closePremiumOnBg(event)">
+    <div class="premium-modal-box">
+      <button class="modal-close" onclick="closePremiumModal()">&times;</button>
+      <div class="premium-icon">&#128081;</div>
+      <h3 style="font-size:1.25rem; color:#0f172a; margin-bottom:8px;">Aplikasi Versi Premium</h3>
+      <p id="premiumAppName" style="font-weight:700; color:#b45309; font-size:1rem; margin-bottom:10px;"></p>
+      <p style="font-size:0.9rem; color:#475569; line-height:1.6;">
+        Ini adalah <strong>APK Premium (Full Version)</strong>. Anda harus membeli lisensi resmi terlebih dahulu untuk mendapatkan file instalasi dan akses penuh tanpa batas.
+      </p>
+      <a id="premiumWaLink" href="https://wa.me/6289602682476" target="_blank" class="btn-wa-order">
+        &#128172; Beli Sekarang via WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <a href="https://wa.me/6289602682476?text=Halo%20Amanda%20Studio%2C%20saya%20ingin%20bertanya%20tentang%20Jasa%20Pembuatan%20Aplikasi." class="wa-btn" target="_blank">
     &#128172; Jasa Buat Aplikasi
   </a>
 
   <footer>
-    &copy; 2026 <strong style="color:#fff;">AmandaStudio - Bekasi</strong>. Katalog Aplikasi Android Gratis.
+    &copy; 2026 <strong style="color:#fff;">AmandaStudio - Bekasi</strong>. Katalog Aplikasi Android.
   </footer>
-
-     <script>
+  <script>
+    const WA_NUMBER = "6289602682476"; // <-- Ganti dengan nomor WA Anda (awali 62)
     const BASE_DL = "https://github.com" + "/AmandaStudio/katalog-apk/releases/download/v1.0/";
 
-const appList = [
-  {
-    id: "resep-kue",
-    name: "100 Resep Kue Nusantara",
-    category: "Kuliner",
-    version: "v1.0.5",
-    size: "3.6 MB",
-    rating: "4.9",
-    baseDownloads: 890,
-    icon: "100 Resep-Kue-Nusantara/icon-100 Resep-Kue-Nusantara-192.png",
-    initials: "RK",
-    desc: "Kumpulan 100 resep kue tradisional Nusantara lengkap dengan panduan bahan, langkah pembuatan, dan fitur simpan resep favorit.",
-    apkUrl: BASE_DL + "100.Resep-Kue-Nusantara.apk",
-    screenshots: [
-      "100 Resep-Kue-Nusantara/splash-100 Resep-Kue-Nusantara.png"
-    ]
-  },
-  {
-    id: "pai-kls5sd",
-    name: "Aplikasi PAI Kelas 5 SD",
-    category: "Edukasi",
-    version: "v1.0.0",
-    size: "15.7 MB",
-    rating: "4.9",
-    baseDownloads: 740,
-    icon: "Aplikasi-PAI-Kls5sd/icon-Aplikasi-PAI-Kls5sd-192.png",
-    initials: "PAI",
-    desc: "Media pembelajaran Pendidikan Agama Islam (PAI) untuk siswa kelas 5 Sekolah Dasar lengkap dengan rangkuman materi dan latihan soal interaktif.",
-    apkUrl: BASE_DL + "Aplikasi-PAI-Kls5sd.apk",
-    screenshots: [
-      "Aplikasi-PAI-Kls5sd/splash-Aplikasi-PAI-Kls5sd.png"
-    ]
-  },
-  {
-    id: "jadwal-sholat",
-    name: "Jadwal Sholat",
-    category: "Religi",
-    version: "v1.0.0",
-    size: "13.6 MB",
-    rating: "4.9",
-    baseDownloads: 960,
-    icon: "Jadwal-Sholat/icon-jadwal-sholat-192.png",
-    initials: "JS",
-    desc: "Aplikasi jadwal waktu sholat 5 waktu akurat untuk seluruh wilayah Indonesia dilengkapi pengingat adzan dan penunjuk arah kiblat.",
-    apkUrl: BASE_DL + "Jadwal-Sholat.apk",
-    screenshots: [
-      "Jadwal-Sholat/splash-Jadwal-Sholat.png"
-    ]
-  },
-  {
-    id: "psikotes-kerja",
-    name: "Kumpulan Soal Psikotes Kerja",
-    category: "Edukasi",
-    version: "v1.0.0",
-    size: "3.67 MB",
-    rating: "4.8",
-    baseDownloads: 1120,
-    icon: "KumpulanSoal-Psikotes-Kerja/icon-KumpulanSoal-Psikotes-Kerja-192.png",
-    initials: "PK",
-    desc: "Latihan lengkap soal psikotes kerja (tes logika, numerik, verbal, dan kepribadian) beserta pembahasan untuk persiapan melamar kerja.",
-    apkUrl: BASE_DL + "KumpulanSoal-Psikotes-Kerja.apk",
-    screenshots: [
-      "KumpulanSoal-Psikotes-Kerja/splash-KumpulanSoal-Psikotes-Kerja.png"
-    ]
-  },
-  {
-    id: "mtk-sma12",
-    name: "Matematika SMA Kelas 12",
-    category: "Edukasi",
-    version: "v1.0.0",
-    size: "3.72 MB",
-    rating: "4.9",
-    baseDownloads: 810,
-    icon: "Matematika-SMA-Kls12/icon-Matematika-SMA-Kls12-192.png",
-    initials: "M12",
-    desc: "Modul belajar matematika SMA kelas 12 lengkap dengan rangkuman rumus, contoh soal, dan pembahasan yang dapat diakses offline.",
-    apkUrl: BASE_DL + "Matematika-SMA-Kls12.apk",
-    screenshots: [
-      "Matematika-SMA-Kls12/splash-Matematika-SMA-Kls12.png"
-    ]
-  }
-];
-
+    const appList = [
+      {
+        id: "resep-kue",
+        name: "100 Resep Kue Nusantara",
+        category: "Kuliner",
+        version: "v1.0.5",
+        size: "3.6 MB",
+        rating: "4.9",
+        baseDownloads: 890,
+        isPremium: false,
+        icon: "100 Resep-Kue-Nusantara/icon-100 Resep-Kue-Nusantara-192.png",
+        initials: "RK",
+        desc: "Kumpulan 100 resep kue tradisional Nusantara lengkap dengan panduan bahan, langkah pembuatan, dan fitur simpan resep favorit.",
+        apkUrl: BASE_DL + "100.Resep-Kue-Nusantara.apk",
+        screenshots: [
+          "100 Resep-Kue-Nusantara/splash-100 Resep-Kue-Nusantara.png"
+        ]
+      },
+      {
+        id: "pai-kls5sd",
+        name: "Aplikasi PAI Kelas 5 SD",
+        category: "Edukasi",
+        version: "v1.0.0",
+        size: "15.7 MB",
+        rating: "4.9",
+        baseDownloads: 740,
+        isPremium: false,
+        icon: "Aplikasi-PAI-Kls5sd/icon-Aplikasi-PAI-Kls5sd-192.png",
+        initials: "PAI",
+        desc: "Media pembelajaran Pendidikan Agama Islam (PAI) untuk siswa kelas 5 Sekolah Dasar lengkap dengan rangkuman materi dan latihan soal interaktif.",
+        apkUrl: BASE_DL + "Aplikasi-PAI-Kls5sd.apk",
+        screenshots: [
+          "Aplikasi-PAI-Kls5sd/splash-Aplikasi-PAI-Kls5sd.png"
+        ]
+      },
+      {
+        id: "jadwal-sholat",
+        name: "Jadwal Sholat",
+        category: "Religi",
+        version: "v1.0.0",
+        size: "13.6 MB",
+        rating: "4.9",
+        baseDownloads: 960,
+        isPremium: false,
+        icon: "Jadwal-Sholat/icon-jadwal-sholat-192.png",
+        initials: "JS",
+        desc: "Aplikasi jadwal waktu sholat 5 waktu akurat untuk seluruh wilayah Indonesia dilengkapi pengingat adzan dan penunjuk arah kiblat.",
+        apkUrl: BASE_DL + "Jadwal-Sholat.apk",
+        screenshots: [
+          "Jadwal-Sholat/splash-Jadwal-Sholat.png"
+        ]
+      },
+      {
+        id: "psikotes-kerja",
+        name: "Kumpulan Soal Psikotes Kerja",
+        category: "Edukasi",
+        version: "v1.0.0",
+        size: "3.67 MB",
+        rating: "4.8",
+        baseDownloads: 1120,
+        isPremium: true,
+        icon: "KumpulanSoal-Psikotes-Kerja/icon-KumpulanSoal-Psikotes-Kerja-192.png",
+        initials: "PK",
+        desc: "Latihan lengkap soal psikotes kerja (tes logika, numerik, verbal, dan kepribadian) beserta pembahasan untuk persiapan melamar kerja.",
+        apkUrl: "#",
+        screenshots: [
+          "KumpulanSoal-Psikotes-Kerja/splash-KumpulanSoal-Psikotes-Kerja.png"
+        ]
+      },
+      {
+        id: "mtk-sma12",
+        name: "Matematika SMA Kelas 12",
+        category: "Edukasi",
+        version: "v1.0.0",
+        size: "3.72 MB",
+        rating: "4.9",
+        baseDownloads: 810,
+        isPremium: false,
+        icon: "Matematika-SMA-Kls12/icon-Matematika-SMA-Kls12-192.png",
+        initials: "M12",
+        desc: "Modul belajar matematika SMA kelas 12 lengkap dengan rangkuman rumus, contoh soal, dan pembahasan yang dapat diakses offline.",
+        apkUrl: BASE_DL + "Matematika-SMA-Kls12.apk",
+        screenshots: [
+          "Matematika-SMA-Kls12/splash-Matematika-SMA-Kls12.png"
+        ]
+      }
+    ];
     let activeCategory = 'all';
+
+    const crownIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M2 19h20v2H2v-2zm1.15-11.95L7 11l5-7 5 7 3.85-3.95A1 1 0 0 1 22.5 8l-2 9H3.5l-2-9a1 1 0 0 1 1.65-.95z"/>
+    </svg>`;
 
     function getDownloadCount(app) {
       const extra = parseInt(localStorage.getItem('dl_' + app.id) || '0', 10);
@@ -583,6 +670,22 @@ const appList = [
       const current = parseInt(localStorage.getItem(key) || '0', 10);
       localStorage.setItem(key, current + 1);
       setTimeout(renderApps, 400);
+    }
+
+    function openPremiumModal(index) {
+  const app = appList[index];
+  document.getElementById('premiumAppName').textContent = app.name + " (" + app.version + ")";
+  const pesanWa = encodeURIComponent("Halo AmandaStudio, saya ingin membeli APK Premium: " + app.name);
+  document.getElementById('premiumWaLink').href = "https://wa.me/" + WA_NUMBER + "?text=" + pesanWa;
+  document.getElementById('premiumModal').classList.add('show');
+}
+
+    function closePremiumModal() {
+      document.getElementById('premiumModal').classList.remove('show');
+    }
+
+    function closePremiumOnBg(e) {
+      if (e.target.id === 'premiumModal') closePremiumModal();
     }
 
     function renderApps() {
@@ -604,8 +707,22 @@ const appList = [
       results.forEach((app) => {
         const originalIndex = appList.indexOf(app);
         const dlCount = getDownloadCount(app);
+
+        const actionButton = app.isPremium
+          ? `<button class="btn-premium" onclick="openPremiumModal(${originalIndex})">${crownIcon} Download APK Premium</button>`
+          : `<a href="${app.apkUrl}" class="btn-apk" onclick="trackDownload('${app.id}')" download>
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+              </svg>
+              Download APK
+            </a>`;
+
+        const statusBadge = app.isPremium
+          ? `<span style="font-size:0.74rem; font-weight:700; padding:2px 8px; border-radius:7px; background:#fef3c7; color:#b45309;">&#128081; PREMIUM</span>`
+          : `<span style="font-size:0.75rem; font-weight:600; color:#475569; background:#f1f5f9; padding:2px 7px; border-radius:7px;">&#11015; ${dlCount}x</span>`;
+
         const card = document.createElement('div');
-        card.className = 'app-card';
+        card.className = app.isPremium ? 'app-card premium-card' : 'app-card';
         card.innerHTML = `
           <div>
             <div class="card-top" onclick="openPreview(${originalIndex})">
@@ -615,7 +732,7 @@ const appList = [
                 <div class="tag-row" style="flex-wrap:wrap; gap:5px;">
                   <span class="tag-cat">${app.category}</span>
                   <span style="font-size:0.75rem; font-weight:700; color:#d97706; background:#fef3c7; padding:2px 7px; border-radius:7px;">&#9733; ${app.rating}</span>
-                  <span style="font-size:0.75rem; font-weight:600; color:#475569; background:#f1f5f9; padding:2px 7px; border-radius:7px;">&#11015; ${dlCount}x</span>
+                  ${statusBadge}
                 </div>
               </div>
             </div>
@@ -628,12 +745,7 @@ const appList = [
             </div>
             <div class="action-group">
               <button class="btn-preview" onclick="openPreview(${originalIndex})">&#128241; Lihat Tampilan Aplikasi</button>
-              <a href="${app.apkUrl}" class="btn-apk" onclick="trackDownload('${app.id}')" download>
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-                </svg>
-                Download APK
-              </a>
+              ${actionButton}
             </div>
           </div>
         `;
@@ -668,14 +780,14 @@ const appList = [
         gallery.appendChild(img);
       });
 
-      document.getElementById('modalDownloadBtn').innerHTML = `
-        <a href="${app.apkUrl}" class="btn-apk" onclick="trackDownload('${app.id}')" download>
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-          </svg>
-          Download ${app.name} (${app.size})
-        </a>
-      `;
+      document.getElementById('modalDownloadBtn').innerHTML = app.isPremium
+        ? `<button class="btn-premium" onclick="closeModal(); openPremiumModal(${index})">${crownIcon} Beli APK Premium via WhatsApp</button>`
+        : `<a href="${app.apkUrl}" class="btn-apk" onclick="trackDownload('${app.id}')" download>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+            </svg>
+            Download ${app.name} (${app.size})
+          </a>`;
 
       document.getElementById('previewModal').classList.add('show');
     }
