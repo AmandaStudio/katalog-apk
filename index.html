@@ -51,14 +51,65 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .hero h1 {
-      font-size: 2.25rem;
+       .hero h1 {
+      font-size: 2.35rem;
       font-weight: 800;
-      margin-bottom: 10px;
-      background: linear-gradient(to right, #ffffff, #c7d2fe);
+      margin-bottom: 12px;
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Teks AmandaStudio: Gradasi CMYK + Efek Kilatan Cahaya */
+    .text-cmyk {
+      background: linear-gradient(
+        110deg,
+        #00ffff 0%,     /* Cyan */
+        #ff00ff 28%,    /* Magenta */
+        #ffff00 52%,    /* Yellow */
+        #ffffff 60%,    /* Kilatan Cahaya Putih */
+        #1e293b 68%,    /* Key / Hitam */
+        #00ffff 85%,    /* Cyan */
+        #ff00ff 100%    /* Magenta */
+      );
+      background-size: 250% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: textShimmer 3.5s linear infinite;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
     }
+
+    /* Teks Premium: Gradasi Gold & Silver + Efek Kilatan Cahaya */
+    .text-gold-silver {
+      background: linear-gradient(
+        110deg,
+        #fde047 0%,     /* Gold Terang */
+        #ca8a04 25%,    /* Gold Tua */
+        #f8fafc 48%,    /* Silver Terang */
+        #ffffff 55%,    /* Kilatan Cahaya Putih */
+        #94a3b8 65%,    /* Silver Metalik */
+        #eab308 85%,    /* Gold */
+        #fde047 100%    /* Gold Terang */
+      );
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 3s linear infinite;
+      filter: drop-shadow(0 2px 8px rgba(234, 179, 8, 0.45));
+    }
+
+    @keyframes textShimmer {
+      0% {
+        background-position: 200% center;
+      }
+      100% {
+        background-position: -200% center;
+      }
+    }
+
 
     .hero p {
       max-width: 600px;
