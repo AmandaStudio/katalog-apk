@@ -1076,13 +1076,16 @@
       if (e.target.id === 'premiumModal') closePremiumModal();
     }
 
-    function renderApps() {
+        function renderApps() {
       const grid = document.getElementById('appGrid');
       const query = document.getElementById('searchInput').value.toLowerCase();
       grid.innerHTML = '';
 
       const results = appList.filter(item => {
-        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchCat =
+          activeCategory === 'all' ||
+          (activeCategory === 'Premium' && item.isPremium === true) ||
+          item.category === activeCategory;
         const matchText = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
         return matchCat && matchText;
       });
@@ -1118,7 +1121,7 @@
               <div class="app-info">
                 <h3>${app.name}</h3>
                 <div class="tag-row" style="flex-wrap:wrap; gap:5px;">
-                  <span class="tag-cat">${app.category}</span>
+                  ${getCategoryBadge(app.category)}
                   <span style="font-size:0.75rem; font-weight:700; color:#d97706; background:#fef3c7; padding:2px 7px; border-radius:7px;">&#9733; ${app.rating}</span>
                   ${statusBadge}
                 </div>
@@ -1148,7 +1151,7 @@
         <img src="${app.icon}" class="app-icon" style="width:54px;height:54px;" onerror="this.outerHTML='<div class=\\'app-icon\\' style=\\'width:54px;height:54px;\\'>${app.initials}</div>'">
         <div>
           <h3 style="font-size:1.2rem; color:#0f172a;">${app.name}</h3>
-          <span class="tag-cat">${app.category}</span> &bull;
+          ${getCategoryBadge(app.category)} &bull;
           <span style="font-size:0.82rem; color:#d97706; font-weight:700;">&#9733; ${app.rating}</span> &bull;
           <span style="font-size:0.82rem; color:#64748b;">${dlCount} unduhan &bull; ${app.size}</span>
         </div>
@@ -1203,3 +1206,4 @@
   </script>
 </body>
 </html>
+
