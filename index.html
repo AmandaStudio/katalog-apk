@@ -486,88 +486,91 @@
   </footer>
 
      <script>
-    const appList = [
-      {
-        id: "resep-kue",
-        name: "100 Resep Kue Nusantara",
-        category: "Kuliner",
-        version: "v1.0.5",
-        size: "3.6 MB",
-        rating: "4.9",
-        baseDownloads: 890,
-        icon: "100 Resep-Kue-Nusantara/icon-100 Resep-Kue-Nusantara-192.png",
-        initials: "RK",
-        desc: "Kumpulan 100 resep kue tradisional Nusantara lengkap dengan panduan bahan, langkah pembuatan, dan fitur simpan resep favorit.",
-        apkUrl: "https://github.com",
-        screenshots: [
-          "100 Resep-Kue-Nusantara/splash-100 Resep-Kue-Nusantara.png"
-        ]
-      },
-      {
-        id: "pai-kls5sd",
-        name: "Aplikasi PAI Kelas 5 SD",
-        category: "Edukasi",
-        version: "v1.0.0",
-        size: "15.7 MB",
-        rating: "4.9",
-        baseDownloads: 740,
-        icon: "Aplikasi-PAI-Kls5sd/icon-Aplikasi-PAI-Kls5sd-192.png",
-        initials: "PAI",
-        desc: "Media pembelajaran Pendidikan Agama Islam (PAI) untuk siswa kelas 5 Sekolah Dasar lengkap dengan rangkuman materi dan latihan soal interaktif.",
-        apkUrl: "https://github.com",
-        screenshots: [
-          "Aplikasi-PAI-Kls5sd/splash-Aplikasi-PAI-Kls5sd.png"
-        ]
-      },
-      {
-        id: "jadwal-sholat",
-        name: "Jadwal Sholat",
-        category: "Religi",
-        version: "v1.0.0",
-        size: "13.6 MB",
-        rating: "4.9",
-        baseDownloads: 960,
-        icon: "Jadwal-Sholat/icon-jadwal-sholat-192.png",
-        initials: "JS",
-        desc: "Aplikasi jadwal waktu sholat 5 waktu akurat untuk seluruh wilayah Indonesia dilengkapi pengingat adzan dan penunjuk arah kiblat.",
-        apkUrl: "https://github.com",
-        screenshots: [
-          "Jadwal-Sholat/splash-Jadwal-Sholat.png"
-        ]
-      },
-      {
-        id: "psikotes-kerja",
-        name: "Kumpulan Soal Psikotes Kerja",
-        category: "Edukasi",
-        version: "v1.0.0",
-        size: "3.67 MB",
-        rating: "4.8",
-        baseDownloads: 1120,
-        icon: "KumpulanSoal-Psikotes-Kerja/icon-KumpulanSoal-Psikotes-Kerja-192.png",
-        initials: "PK",
-        desc: "Latihan lengkap soal psikotes kerja (tes logika, numerik, verbal, dan kepribadian) beserta pembahasan untuk persiapan melamar kerja.",
-        apkUrl: "https://github.com",
-        screenshots: [
-          "KumpulanSoal-Psikotes-Kerja/splash-KumpulanSoal-Psikotes-Kerja.png"
-        ]
-      },
-      {
-        id: "mtk-sma12",
-        name: "Matematika SMA Kelas 12",
-        category: "Edukasi",
-        version: "v1.0.0",
-        size: "3.72 MB",
-        rating: "4.9",
-        baseDownloads: 810,
-        icon: "Matematika-SMA-Kls12/icon-Matematika-SMA-Kls12-192.png",
-        initials: "M12",
-        desc: "Modul belajar matematika SMA kelas 12 lengkap dengan rangkuman rumus, contoh soal, dan pembahasan yang dapat diakses offline.",
-        apkUrl: "https://github.com",
-        screenshots: [
-          "Matematika-SMA-Kls12/splash-Matematika-SMA-Kls12.png"
-        ]
-      }
-    ];
+    const BASE_DL = "https://github.com" + "/AmandaStudio/katalog-apk/releases/download/v1.0/";
+
+const appList = [
+  {
+    id: "resep-kue",
+    name: "100 Resep Kue Nusantara",
+    category: "Kuliner",
+    version: "v1.0.5",
+    size: "3.6 MB",
+    rating: "4.9",
+    baseDownloads: 890,
+    icon: "100 Resep-Kue-Nusantara/icon-100 Resep-Kue-Nusantara-192.png",
+    initials: "RK",
+    desc: "Kumpulan 100 resep kue tradisional Nusantara lengkap dengan panduan bahan, langkah pembuatan, dan fitur simpan resep favorit.",
+    apkUrl: BASE_DL + "100.Resep-Kue-Nusantara.apk",
+    screenshots: [
+      "100 Resep-Kue-Nusantara/splash-100 Resep-Kue-Nusantara.png"
+    ]
+  },
+  {
+    id: "pai-kls5sd",
+    name: "Aplikasi PAI Kelas 5 SD",
+    category: "Edukasi",
+    version: "v1.0.0",
+    size: "15.7 MB",
+    rating: "4.9",
+    baseDownloads: 740,
+    icon: "Aplikasi-PAI-Kls5sd/icon-Aplikasi-PAI-Kls5sd-192.png",
+    initials: "PAI",
+    desc: "Media pembelajaran Pendidikan Agama Islam (PAI) untuk siswa kelas 5 Sekolah Dasar lengkap dengan rangkuman materi dan latihan soal interaktif.",
+    apkUrl: BASE_DL + "Aplikasi-PAI-Kls5sd.apk",
+    screenshots: [
+      "Aplikasi-PAI-Kls5sd/splash-Aplikasi-PAI-Kls5sd.png"
+    ]
+  },
+  {
+    id: "jadwal-sholat",
+    name: "Jadwal Sholat",
+    category: "Religi",
+    version: "v1.0.0",
+    size: "13.6 MB",
+    rating: "4.9",
+    baseDownloads: 960,
+    icon: "Jadwal-Sholat/icon-jadwal-sholat-192.png",
+    initials: "JS",
+    desc: "Aplikasi jadwal waktu sholat 5 waktu akurat untuk seluruh wilayah Indonesia dilengkapi pengingat adzan dan penunjuk arah kiblat.",
+    apkUrl: BASE_DL + "Jadwal-Sholat.apk",
+    screenshots: [
+      "Jadwal-Sholat/splash-Jadwal-Sholat.png"
+    ]
+  },
+  {
+    id: "psikotes-kerja",
+    name: "Kumpulan Soal Psikotes Kerja",
+    category: "Edukasi",
+    version: "v1.0.0",
+    size: "3.67 MB",
+    rating: "4.8",
+    baseDownloads: 1120,
+    icon: "KumpulanSoal-Psikotes-Kerja/icon-KumpulanSoal-Psikotes-Kerja-192.png",
+    initials: "PK",
+    desc: "Latihan lengkap soal psikotes kerja (tes logika, numerik, verbal, dan kepribadian) beserta pembahasan untuk persiapan melamar kerja.",
+    apkUrl: BASE_DL + "KumpulanSoal-Psikotes-Kerja.apk",
+    screenshots: [
+      "KumpulanSoal-Psikotes-Kerja/splash-KumpulanSoal-Psikotes-Kerja.png"
+    ]
+  },
+  {
+    id: "mtk-sma12",
+    name: "Matematika SMA Kelas 12",
+    category: "Edukasi",
+    version: "v1.0.0",
+    size: "3.72 MB",
+    rating: "4.9",
+    baseDownloads: 810,
+    icon: "Matematika-SMA-Kls12/icon-Matematika-SMA-Kls12-192.png",
+    initials: "M12",
+    desc: "Modul belajar matematika SMA kelas 12 lengkap dengan rangkuman rumus, contoh soal, dan pembahasan yang dapat diakses offline.",
+    apkUrl: BASE_DL + "Matematika-SMA-Kls12.apk",
+    screenshots: [
+      "Matematika-SMA-Kls12/splash-Matematika-SMA-Kls12.png"
+    ]
+  }
+];
+
     let activeCategory = 'all';
 
     function getDownloadCount(app) {
