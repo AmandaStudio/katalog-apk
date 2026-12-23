@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmandaStudio App Store - Katalog Aplikasi Android</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-light: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --btn-grad: linear-gradient(135deg, #00c853 0%, #00bfa5 50%, #0091ea 100%);
+      --btn-shadow: 0 8px 20px -4px rgba(0, 200, 83, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #1e1b4b 0%, #312e81 45%, #4f46e5 100%);
+      color: #ffffff;
+      padding: 56px 20px 68px;
+      text-align: center;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+      box-shadow: 0 12px 30px rgba(30, 27, 75, 0.25);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      padding: 6px 16px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(to right, #ffffff, #c7d2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #e0e7ff;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .search-wrapper {
+      max-width: 680px;
+      margin: -28px auto 24px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 99px;
+      border: 2px solid #ffffff;
+      background: #ffffff;
+      font-size: 1rem;
+      color: var(--text-main);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 12px 30px rgba(79, 70, 229, 0.2);
+    }
+
+    .category-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0 16px;
+      margin-bottom: 30px;
+    }
+
+    .cat-btn {
+      padding: 8px 18px;
+      border-radius: 99px;
+      border: none;
+      background: #ffffff;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(79, 70, 229, 0.3);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 60px;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .app-card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.1);
+      border-color: #c7d2fe;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .app-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.15);
+    }
+
+    .app-info h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tag-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #eef2ff;
+      color: #4338ca;
+    }
+
+    .tag-free {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .app-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-preview {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #c7d2fe;
+      background: #eef2ff;
+      color: #4338ca;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-preview:hover {
+      background: #e0e7ff;
+      border-color: #818cf8;
+    }
+
+    .btn-apk {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--btn-grad);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: var(--btn-shadow);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-apk:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 26px -4px rgba(0, 200, 83, 0.65);
+    }
+
+    .btn-apk::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: skewX(-25deg);
+      animation: shine 3.5s infinite;
+    }
+
+    @keyframes shine {
+      0% { left: -100%; }
+      40% { left: 150%; }
+      100% { left: 150%; }
+    }
+
+    /* Modal Pop-up Preview */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 640px;
+      border-radius: 24px;
+      padding: 24px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 1.3rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .screenshot-gallery {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 12px 4px 16px;
+      margin: 14px 0 18px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .screenshot-item {
+      width: 190px;
+      height: 340px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid #e2e8f0;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      background: #f8fafc;
+    }
+
+    .screenshot-placeholder {
+      width: 190px;
+      height: 340px;
+      border-radius: 16px;
+      border: 2px dashed #cbd5e1;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: #64748b;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .install-banner {
+      max-width: 1120px;
+      margin: 0 auto 30px;
+      padding: 0 18px;
+    }
+
+    .install-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #92400e;
+      font-size: 0.88rem;
+    }
+
+    .wa-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 99px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.45);
+      z-index: 99;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 26px 16px;
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-badge">OFFICIAL APK REPOSITORY</div>
+    <h1>AmandaStudio App Store</h1>
+    <p>Unduh aplikasi Android karya AmandaStudio secara gratis, ringan, dan siap pakai untuk mendukung usaha serta aktivitas belajar Anda.</p>
+  </header>
+
+  <div class="search-wrapper">
+    <input type="text" id="searchInput" class="search-input" placeholder="Ketik nama aplikasi yang dicari..." onkeyup="filterApps()" />
+  </div>
+
+    <div class="category-bar">
+    <button class="cat-btn active" onclick="selectCategory('all', this)">Semua Aplikasi</button>
+    <button class="cat-btn" onclick="selectCategory('Bisnis', this)">Bisnis & Kasir</button>
+    <button class="cat-btn" onclick="selectCategory('Edukasi', this)">Edukasi</button>
+    <button class="cat-btn" onclick="selectCategory('Kuliner', this)">Kuliner</button>
+    <button class="cat-btn" onclick="selectCategory('Religi', this)">Religi</button>
+  </div>
+
+
+  <div class="install-banner">
+    <div class="install-card">
+      <div style="font-size:1.7rem;">&#128242;</div>
+      <div>
+        <strong>Panduan Singkat Instalasi APK:</strong>
+        Klik tombol <b>Download APK</b> &rarr; Buka file di folder Unduhan HP Anda &rarr; Pilih <b>Izinkan dari sumber ini</b> jika muncul peringatan keamanan Android &rarr; Klik <b>Instal</b>.
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="app-grid" id="appGrid"></div>
+  </main>
+
+  <!-- Pop-up Preview Screenshot -->
+  <div class="modal-overlay" id="previewModal" onclick="closeModalOnBg(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="modalHeader" style="display:flex; align-items:center; gap:14px; margin-bottom:10px;"></div>
+      <p id="modalDesc" style="font-size:0.92rem; color:#475569; line-height:1.55;"></p>
+      <h4 style="margin-top:16px; font-size:0.95rem; color:#1e293b;">Tampilan Layar Aplikasi (Geser ke samping &rarr;):</h4>
+      <div class="screenshot-gallery" id="modalScreenshots"></div>
+      <div id="modalDownloadBtn"></div>
+    </div>
+  </div>
+
+  <a href="https://wa.me" class="wa-btn" target="_blank">
+    &#128172; Jasa Buat Aplikasi
+  </a>
+
+  <footer>
+    &copy; 2026 <strong style="color:#fff;">AmandaStudio - Bekasi</strong>. Katalog Aplikasi Android Gratis.
+  </footer>
+
+  <script>
+    const appList = [
+      {
+        id: "resep-kue",
+        name: "100 Resep Kue Nusantara",
+        category: "Kuliner",
+        version: "v1.0.5",
+        size: "6.2 MB",
+        rating: "4.9",
+        baseDownloads: 890,
+        icon: "100 Resep-Kue-Nusantara/icon-100 Resep-Kue-Nusantara-192.png",
+        initials: "RK",
+        desc: "Kumpulan 100 resep kue tradisional Nusantara lengkap dengan panduan bahan, langkah pembuatan, dan fitur simpan resep favorit.",
+        apkUrl: "100 Resep-Kue-Nusantara/100 Resep-Kue-Nusantara.apk",
+        screenshots: [
+          "100 Resep-Kue-Nusantara/splash-100 Resep-Kue-Nusantara.png"
+        ]
+      },
+      {
+        id: "pai-kls5sd",
+        name: "Aplikasi PAI Kelas 5 SD",
+        category: "Edukasi",
+        version: "v1.0.0",
+        size: "4.5 MB",
+        rating: "4.9",
+        baseDownloads: 740,
+        icon: "Aplikasi-PAI-Kls5sd/icon-Aplikasi-PAI-Kls5sd-192.png",
+        initials: "PAI",
+        desc: "Media pembelajaran Pendidikan Agama Islam (PAI) untuk siswa kelas 5 Sekolah Dasar lengkap dengan rangkuman materi dan latihan soal interaktif.",
+        apkUrl: "Aplikasi-PAI-Kls5sd/Aplikasi-PAI-Kls5sd.apk",
+        screenshots: [
+          "Aplikasi-PAI-Kls5sd/splash-Aplikasi-PAI-Kls5sd.png"
+        ]
+      },
+      {
+        id: "jadwal-sholat",
+        name: "Jadwal Sholat",
+        category: "Religi",
+        version: "v1.0.0",
+        size: "3.9 MB",
+        rating: "4.9",
+        baseDownloads: 960,
+        icon: "Jadwal-Sholat/icon-jadwal-sholat-192.png",
+        initials: "JS",
+        desc: "Aplikasi jadwal waktu sholat 5 waktu akurat untuk seluruh wilayah Indonesia dilengkapi pengingat adzan dan penunjuk arah kiblat.",
+        apkUrl: "Jadwal-Sholat/Jadwal-Sholat.apk",
+        screenshots: [
+          "Jadwal-Sholat/splash-Jadwal-Sholat.png"
+        ]
+      },
+      {
+        id: "psikotes-kerja",
+        name: "Kumpulan Soal Psikotes Kerja",
+        category: "Edukasi",
+        version: "v1.0.0",
+        size: "4.3 MB",
+        rating: "4.8",
+        baseDownloads: 1120,
+        icon: "KumpulanSoal-Psikotes-Kerja/icon-KumpulanSoal-Psikotes-Kerja-192.png",
+        initials: "PK",
+        desc: "Latihan lengkap soal psikotes kerja (tes logika, numerik, verbal, dan kepribadian) beserta pembahasan untuk persiapan melamar kerja.",
+        apkUrl: "KumpulanSoal-Psikotes-Kerja/KumpulanSoal-Psikotes-Kerja.apk",
+        screenshots: [
+          "KumpulanSoal-Psikotes-Kerja/splash-KumpulanSoal-Psikotes-Kerja.png"
+        ]
+      },
+      {
+        id: "mtk-sma12",
+        name: "Matematika SMA Kelas 12",
+        category: "Edukasi",
+        version: "v1.0.0",
+        size: "3.8 MB",
+        rating: "4.9",
+        baseDownloads: 810,
+        icon: "Matematika-SMA-Kls12/icon-Matematika-SMA-Kls12-192.png",
+        initials: "M12",
+        desc: "Modul belajar matematika SMA kelas 12 lengkap dengan rangkuman rumus, contoh soal, dan pembahasan yang dapat diakses offline.",
+        apkUrl: "Matematika-SMA-Kls12/Matematika-SMA-Kls12.apk",
+        screenshots: [
+          "Matematika-SMA-Kls12/splash-Matematika-SMA-Kls12.png"
+        ]
+      }
+    ];
+    let activeCategory = 'all';
+
+    function getDownloadCount(app) {
+      const extra = parseInt(localStorage.getItem('dl_' + app.id) || '0', 10);
+      return (app.baseDownloads + extra).toLocaleString('id-ID');
+    }
+
+    function trackDownload(appId) {
+      const key = 'dl_' + appId;
+      const current = parseInt(localStorage.getItem(key) || '0', 10);
+      localStorage.setItem(key, current + 1);
+      setTimeout(renderApps, 400);
+    }
+
+    function renderApps() {
+      const grid = document.getElementById('appGrid');
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      grid.innerHTML = '';
+
+      const results = appList.filter(item => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchText = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (results.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#64748b; padding:40px 0;">Aplikasi tidak ditemukan.</p>';
+        return;
+      }
+
+      results.forEach((app) => {
+        const originalIndex = appList.indexOf(app);
+        const dlCount = getDownloadCount(app);
+        const card = document.createElement('div');
+        card.className = 'app-card';
+        card.innerHTML = `
+          <div>
+            <div class="card-top" onclick="openPreview(${originalIndex})">
+              <img src="${app.icon}" alt="${app.name}" class="app-icon" onerror="this.outerHTML='<div class=\\'app-icon\\'>${app.initials}</div>'">
+              <div class="app-info">
+                <h3>${app.name}</h3>
+                <div class="tag-row" style="flex-wrap:wrap; gap:5px;">
+                  <span class="tag-cat">${app.category}</span>
+                  <span style="font-size:0.75rem; font-weight:700; color:#d97706; background:#fef3c7; padding:2px 7px; border-radius:7px;">&#9733; ${app.rating}</span>
+                  <span style="font-size:0.75rem; font-weight:600; color:#475569; background:#f1f5f9; padding:2px 7px; border-radius:7px;">&#11015; ${dlCount}x</span>
+                </div>
+              </div>
+            </div>
+            <p class="app-desc">${app.desc}</p>
+          </div>
+          <div>
+            <div class="meta-bar">
+              <span>Versi: ${app.version}</span>
+              <span>Ukuran: ${app.size}</span>
+            </div>
+            <div class="action-group">
+              <button class="btn-preview" onclick="openPreview(${originalIndex})">&#128241; Lihat Tampilan Aplikasi</button>
+              <a href="${app.apkUrl}" class="btn-apk" onclick="trackDownload('${app.id}')" download>
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+                </svg>
+                Download APK
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openPreview(index) {
+      const app = appList[index];
+      const dlCount = getDownloadCount(app);
+      document.getElementById('modalHeader').innerHTML = `
+        <img src="${app.icon}" class="app-icon" style="width:54px;height:54px;" onerror="this.outerHTML='<div class=\\'app-icon\\' style=\\'width:54px;height:54px;\\'>${app.initials}</div>'">
+        <div>
+          <h3 style="font-size:1.2rem; color:#0f172a;">${app.name}</h3>
+          <span class="tag-cat">${app.category}</span> &bull;
+          <span style="font-size:0.82rem; color:#d97706; font-weight:700;">&#9733; ${app.rating}</span> &bull;
+          <span style="font-size:0.82rem; color:#64748b;">${dlCount} unduhan &bull; ${app.size}</span>
+        </div>
+      `;
+      document.getElementById('modalDesc').textContent = app.desc;
+
+      const gallery = document.getElementById('modalScreenshots');
+      gallery.innerHTML = '';
+      app.screenshots.forEach((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.className = 'screenshot-item';
+        img.alt = `Screenshot ${i + 1}`;
+        img.onerror = function() {
+          this.outerHTML = `<div class="screenshot-placeholder"><strong>Screenshot #${i + 1}</strong><span style="margin-top:6px;">Unggah file:<br><code>${src}</code></span></div>`;
+        };
+        gallery.appendChild(img);
+      });
+
+      document.getElementById('modalDownloadBtn').innerHTML = `
+        <a href="${app.apkUrl}" class="btn-apk" onclick="trackDownload('${app.id}')" download>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+          </svg>
+          Download ${app.name} (${app.size})
+        </a>
+      `;
+
+      document.getElementById('previewModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('previewModal').classList.remove('show');
+    }
+
+    function closeModalOnBg(e) {
+      if (e.target.id === 'previewModal') closeModal();
+    }
+
+    function selectCategory(category, btnElement) {
+      activeCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      renderApps();
+    }
+
+    function filterApps() {
+      renderApps();
+    }
+
+    renderApps();
+  </script>
+</body>
+</html>
