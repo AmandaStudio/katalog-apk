@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutiara Motor - Keuangan Showroom</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --info: #0284c7;
+            --bg: #e2e8f0;
+            --card: rgba(255, 255, 255, 0.88);
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 50px;
+            position: relative;
+            min-height: 100vh;
+        }
+        #appWatermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 950px;
+            opacity: 0.16;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        header h1 { font-size: 1.3rem; letter-spacing: 0.5px; }
+        .header-actions button {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-left: 5px;
+        }
+        .header-actions button:hover { background: rgba(255,255,255,0.25); }
+        .container { max-width: 1150px; margin: 20px auto; padding: 0 15px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .stat-card.green { border-left-color: var(--success); }
+        .stat-card.orange { border-left-color: var(--warning); }
+        .stat-card.red { border-left-color: var(--danger); }
+        .stat-title { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+        .stat-value { font-size: 1.4rem; font-weight: bold; }
+
+
+        .tabs { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
+        .tab-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+        .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        .card h2 { font-size: 1.1rem; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .form-group { display: flex; flex-direction: column; margin-bottom: 10px; }
+        .form-group label { font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: var(--muted); }
+        .form-group input, .form-group select {
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: white;
+        }
+        .checkbox-group { display: flex; gap: 12px; align-items: center; padding-top: 6px; flex-wrap: wrap; }
+        .checkbox-group label { display: flex; align-items: center; gap: 5px; color: var(--text); cursor: pointer; font-weight: 500; margin: 0; }
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-info { background: var(--info); color: white; }
+        .btn-sm { padding: 5px 9px; font-size: 0.78rem; margin-bottom: 2px; }
+
+
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: rgba(248, 250, 252, 0.9); font-weight: 600; color: var(--muted); }
+        .badge { padding: 4px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; display: inline-block; }
+        .badge-ready { background: #dcfce7; color: #166534; }
+        .badge-sold { background: #e0e7ff; color: #1e40af; }
+        .badge-in { background: #dcfce7; color: #166534; }
+        .badge-out { background: #fee2e2; color: #991b1b; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 15px;
+        }
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 450px;
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .close-btn { cursor: pointer; font-size: 1.4rem; font-weight: bold; color: var(--muted); }
+
+        /* Tombol khusus HP / APK */
+        .btn-hp-only { display: none; background: #0f766e; color: white; }
+        body.is-mobile-apk .btn-hp-only { display: inline-flex; }
+
+        /* Modal Pratinjau Kwitansi HP */
+        #modalPreviewHP .modal-content {
+            max-width: 96%;
+            width: 500px;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+        .hp-print-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .hp-print-actions button { flex: 1; }
+
+
+        #printArea { display: none; }
+        @media print {
+            body * { visibility: hidden; }
+            body::before { display: none !important; }
+            #printArea, #printArea * { visibility: visible; }
+            #printArea {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                background: white;
+                color: black;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<div id="appWatermark">
+    <svg viewBox="0 0 800 450" width="100%" height="100%">
+        <polygon points="80,140 400,50 720,140" fill="#1e3a8a"/>
+        <rect x="110" y="140" width="580" height="240" fill="#ffffff" stroke="#1e3a8a" stroke-width="10"/>
+        <rect x="150" y="180" width="150" height="140" fill="#93c5fd" stroke="#1e3a8a" stroke-width="4"/>
+        <rect x="325" y="180" width="150" height="140" fill="#93c5fd" stroke="#1e3a8a" stroke-width="4"/>
+        <rect x="500" y="180" width="150" height="140" fill="#93c5fd" stroke="#1e3a8a" stroke-width="4"/>
+        <g transform="translate(175,275)" fill="#0f172a">
+            <circle cx="20" cy="30" r="18"/><circle cx="90" cy="30" r="18"/>
+            <path d="M20,30 L40,8 L70,8 L90,30 M50,8 L46,-8 L66,-8" stroke="#0f172a" stroke-width="7" fill="none"/>
+        </g>
+        <g transform="translate(350,275)" fill="#0f172a">
+            <circle cx="20" cy="30" r="18"/><circle cx="90" cy="30" r="18"/>
+            <path d="M20,30 L40,8 L70,8 L90,30 M50,8 L46,-8 L66,-8" stroke="#0f172a" stroke-width="7" fill="none"/>
+        </g>
+        <g transform="translate(525,275)" fill="#0f172a">
+            <circle cx="20" cy="30" r="18"/><circle cx="90" cy="30" r="18"/>
+            <path d="M20,30 L40,8 L70,8 L90,30 M50,8 L46,-8 L66,-8" stroke="#0f172a" stroke-width="7" fill="none"/>
+        </g>
+        <text x="400" y="122" font-family="Arial" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">MUTIARA MOTOR SHOWROOM</text>
+    </svg>
+</div>
+
+<div id="printArea"></div>
+<div id="modalPreviewHP" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Pratinjau Kwitansi (HP)</h3>
+            <span class="close-btn" onclick="tutupModal('modalPreviewHP')">&times;</span>
+        </div>
+        <div id="previewHPContent" style="border: 1px solid #cbd5e1; padding: 10px; background: white; overflow-x: auto;"></div>
+        <div class="hp-print-actions">
+            <button class="btn btn-success" onclick="simpanGambarKwitansi()">Simpan Gambar / Kirim WA</button>
+            <button class="btn btn-primary" onclick="cobaPrintNativeHP()">Cetak Printer HP</button>
+            <button class="btn btn-danger" onclick="tutupModal('modalPreviewHP')">Tutup</button>
+        </div>
+    </div>
+</div>
+
+
+<header>
+    <div>
+        <h1 id="storeNameDisplay">MUTIARA MOTOR</h1>
+        <small id="storeInfoDisplay" style="opacity: 0.9;">Srimukti - Tambun Utara | Telp. 089602682476</small>
+    </div>
+    <div class="header-actions">
+        <button onclick="bukaModalProfil()">Profil Showroom</button>
+        <button onclick="exportBackup()">Backup JSON</button>
+        <button onclick="document.getElementById('importFile').click()">Restore</button>
+        <input type="file" id="importFile" style="display:none" accept=".json" onchange="importBackup(event)">
+    </div>
+</header>
+
+<div class="container">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-title">Nilai Aset Stok (Ready)</div>
+            <div class="stat-value" id="statAset">Rp 0</div>
+        </div>
+        <div class="stat-card orange">
+            <div class="stat-title">Total Omzet Penjualan</div>
+            <div class="stat-value" id="statOmzet">Rp 0</div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-title">Total Laba Bersih</div>
+            <div class="stat-value" id="statLaba" style="color: var(--success);">Rp 0</div>
+        </div>
+        <div class="stat-card red">
+            <div class="stat-title">Pengeluaran Operasional</div>
+            <div class="stat-value" id="statOps" style="color: var(--danger);">Rp 0</div>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="bukaTab('tabStok', this)">Stok Ready</button>
+        <button class="tab-btn" onclick="bukaTab('tabBeli', this)">Transaksi Pembelian</button>
+        <button class="tab-btn" onclick="bukaTab('tabTerjual', this)">Transaksi Penjualan</button>
+        <button class="tab-btn" onclick="bukaTab('tabKas', this)">Kas & Operasional</button>
+    </div>
+
+    <!-- TAB 1: STOK READY -->
+    <div id="tabStok" class="tab-content active">
+        <div class="card">
+            <h2>Daftar Unit Ready di Showroom (<span id="jumlahReady">0</span> Unit)</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tgl Masuk</th>
+                            <th>Motor & Identitas</th>
+                            <th>Harga Beli</th>
+                            <th>Perbaikan</th>
+                            <th>Total Modal (HPP)</th>
+                            <th>Target Jual</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelStokBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: TRANSAKSI PEMBELIAN UNIT -->
+    <div id="tabBeli" class="tab-content">
+        <div class="card">
+            <h2>+ Input Transaksi Pembelian Unit (Kulakan)</h2>
+            <form id="formUnit" onsubmit="tambahUnit(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Tanggal Beli</label>
+                        <input type="date" id="tglBeli" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Penjual / Supplier</label>
+                        <input type="text" id="penjualAwal" placeholder="Contoh: Bpk. Budi / Perorangan" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Merk & Tipe Motor</label>
+                        <input type="text" id="namaMotor" placeholder="Contoh: Honda Vario 160 ABS" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nomor Polisi / Tahun</label>
+                        <input type="text" id="nopolMotor" placeholder="Contoh: B 1234 XYZ / 2022" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nomor Rangka (Noka)</label>
+                        <input type="text" id="noRangka" placeholder="Contoh: MH1KF411..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nomor Mesin (Nosin)</label>
+                        <input type="text" id="noMesin" placeholder="Contoh: KF41E123..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kelengkapan Surat</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" id="suratBpkb" checked> BPKB</label>
+                            <label><input type="checkbox" id="suratStnk" checked> STNK</label>
+                            <label><input type="checkbox" id="suratFaktur" checked> Faktur</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Harga Beli Unit (Rp)</label>
+                        <input type="number" id="hargaBeli" placeholder="18000000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Biaya Perbaikan / Pajak Awal</label>
+                        <input type="number" id="biayaPerbaikan" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Target Harga Jual</label>
+                        <input type="number" id="targetJual" placeholder="21500000" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Simpan Transaksi Pembelian</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Riwayat Semua Transaksi Pembelian Unit</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tgl Beli</th>
+                            <th>Unit Motor & Identitas</th>
+                            <th>Penjual / Asal Unit</th>
+                            <th>Harga Beli</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelBeliBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- TAB 3: TRANSAKSI PENJUALAN -->
+    <div id="tabTerjual" class="tab-content">
+        <div class="card">
+            <h2>Riwayat Transaksi Penjualan ke Customer</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tgl Jual</th>
+                            <th>Unit Motor & Identitas</th>
+                            <th>Customer & Metode</th>
+                            <th>Total Modal</th>
+                            <th>Harga Terjual</th>
+                            <th>Laba Bersih</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelTerjualBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: KAS & OPERASIONAL -->
+    <div id="tabKas" class="tab-content">
+        <div class="card">
+            <h2>Catat Pemasukan / Pengeluaran Operasional</h2>
+            <form id="formKas" onsubmit="tambahKas(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Tanggal</label>
+                        <input type="date" id="tglKas" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Jenis Transaksi</label>
+                        <select id="jenisKas">
+                            <option value="keluar">Pengeluaran (Listrik, Gaji, Iklan, dll)</option>
+                            <option value="masuk">Pemasukan Lain (Komisi Leasing, Fee)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Keterangan</label>
+                        <input type="text" id="ketKas" placeholder="Contoh: Komisi Cair Adira Finance" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nominal (Rp)</label>
+                        <input type="number" id="nominalKas" placeholder="500000" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Catat Transaksi Kas</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Mutasi Kas Operasional</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Jenis</th>
+                            <th>Keterangan</th>
+                            <th>Nominal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelKasBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="modalJual" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Proses Penjualan ke Customer</h3>
+            <span class="close-btn" onclick="tutupModal('modalJual')">&times;</span>
+        </div>
+        <p id="jualInfoMotor" style="margin-bottom: 12px; font-weight: bold; color: var(--primary);"></p>
+        <form onsubmit="prosesJual(event)">
+            <input type="hidden" id="jualUnitId">
+            <div class="form-group">
+                <label>Tanggal Terjual</label>
+                <input type="date" id="tglJual" required>
+            </div>
+            <div class="form-group">
+                <label>Nama Customer / Pembeli</label>
+                <input type="text" id="namaPembeli" placeholder="Nama lengkap customer" required>
+            </div>
+            <div class="form-group">
+                <label>Metode Pembayaran</label>
+                <select id="metodeBayar">
+                    <option value="Cash / Tunai">Cash / Tunai</option>
+                    <option value="Transfer Bank">Transfer Bank</option>
+                    <option value="Kredit Leasing">Kredit Leasing</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Harga Deal Terjual (Rp)</label>
+                <input type="number" id="hargaTerjual" required>
+            </div>
+            <button type="submit" class="btn btn-success" style="width: 100%; margin-top: 10px;">Konfirmasi Terjual</button>
+        </form>
+    </div>
+</div>
+
+<div id="modalService" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Tambah Biaya Perbaikan / Pajak</h3>
+            <span class="close-btn" onclick="tutupModal('modalService')">&times;</span>
+        </div>
+        <p id="serviceInfoMotor" style="margin-bottom: 12px; font-weight: bold; color: var(--primary);"></p>
+        <form onsubmit="prosesTambahService(event)">
+            <input type="hidden" id="serviceUnitId">
+            <div class="form-group">
+                <label>Tambahan Biaya Perbaikan / Pajak (Rp)</label>
+                <input type="number" id="nominalService" placeholder="Contoh: 250000" required>
+            </div>
+            <button type="submit" class="btn btn-warning" style="width: 100%; margin-top: 10px;">Tambahkan ke Modal Unit</button>
+        </form>
+    </div>
+</div>
+
+<div id="modalProfil" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Pengaturan Profil Showroom</h3>
+            <span class="close-btn" onclick="tutupModal('modalProfil')">&times;</span>
+        </div>
+        <form onsubmit="simpanProfilShowroom(event)">
+            <div class="form-group">
+                <label>Nama Showroom</label>
+                <input type="text" id="inputStoreName" required>
+            </div>
+            <div class="form-group">
+                <label>Alamat Showroom</label>
+                <input type="text" id="inputStoreAddress" required>
+            </div>
+            <div class="form-group">
+                <label>Nomor Telepon / WA</label>
+                <input type="text" id="inputStorePhone" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Simpan Profil</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    let units = JSON.parse(localStorage.getItem('showroom_units')) || [];
+    let kasList = JSON.parse(localStorage.getItem('showroom_kas')) || [];
+    let storeName = localStorage.getItem('showroom_name') || 'MUTIARA MOTOR';
+    let storeAddress = localStorage.getItem('showroom_address') || 'Srimukti - Tambun Utara';
+    let storePhone = localStorage.getItem('showroom_phone') || '089602682476';
+
+    const isMobileOrApk = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.Capacitor !== undefined;
+    if (isMobileOrApk) {
+        document.body.classList.add('is-mobile-apk');
+    }
+
+    let currentPrintUnit = null;
+    let currentPrintTipe = 'jual';
+
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('tglBeli').value = today;
+    document.getElementById('tglKas').value = today;
+    document.getElementById('tglJual').value = today;
+
+    function updateHeaderProfil() {
+        document.getElementById('storeNameDisplay').innerText = storeName;
+        document.getElementById('storeInfoDisplay').innerText = storeAddress + ' | Telp. ' + storePhone;
+    }
+    updateHeaderProfil();
+
+    function formatRupiah(angka) {
+        return 'Rp ' + Number(angka).toLocaleString('id-ID');
+    }
+
+    function simpanData() {
+        localStorage.setItem('showroom_units', JSON.stringify(units));
+        localStorage.setItem('showroom_kas', JSON.stringify(kasList));
+        renderAll();
+    }
+
+    function bukaTab(tabId, btn) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function tambahUnit(e) {
+        e.preventDefault();
+        const suratArr = [];
+        if (document.getElementById('suratBpkb').checked) suratArr.push('BPKB');
+        if (document.getElementById('suratStnk').checked) suratArr.push('STNK');
+        if (document.getElementById('suratFaktur').checked) suratArr.push('Faktur');
+        const kelengkapanSurat = suratArr.length > 0 ? suratArr.join(', ') : 'Tidak Ada Surat';
+
+        const unitBaru = {
+            id: Date.now(),
+            tglBeli: document.getElementById('tglBeli').value,
+            penjualAwal: document.getElementById('penjualAwal').value,
+            nama: document.getElementById('namaMotor').value,
+            nopol: document.getElementById('nopolMotor').value,
+            noRangka: document.getElementById('noRangka').value,
+            noMesin: document.getElementById('noMesin').value,
+            surat: kelengkapanSurat,
+            hargaBeli: Number(document.getElementById('hargaBeli').value),
+            biayaPerbaikan: Number(document.getElementById('biayaPerbaikan').value),
+            targetJual: Number(document.getElementById('targetJual').value),
+            status: 'ready',
+            tglJual: '',
+            pembeli: '',
+            metodeBayar: '',
+            hargaTerjual: 0
+        };
+        units.unshift(unitBaru);
+        document.getElementById('formUnit').reset();
+        document.getElementById('tglBeli').value = today;
+        document.getElementById('biayaPerbaikan').value = 0;
+        document.getElementById('suratBpkb').checked = true;
+        document.getElementById('suratStnk').checked = true;
+        document.getElementById('suratFaktur').checked = true;
+        simpanData();
+        alert('Transaksi pembelian unit berhasil dicatat!');
+    }
+    function bukaModalService(id) {
+        const u = units.find(item => item.id === id);
+        document.getElementById('serviceUnitId').value = id;
+        document.getElementById('serviceInfoMotor').innerText = u.nama + ' (' + u.nopol + ')';
+        document.getElementById('nominalService').value = '';
+        document.getElementById('modalService').style.display = 'flex';
+    }
+
+    function prosesTambahService(e) {
+        e.preventDefault();
+        const id = Number(document.getElementById('serviceUnitId').value);
+        const tambahan = Number(document.getElementById('nominalService').value);
+        const index = units.findIndex(item => item.id === id);
+        if (index !== -1) {
+            units[index].biayaPerbaikan += tambahan;
+            simpanData();
+        }
+        tutupModal('modalService');
+    }
+
+    function bukaModalJual(id) {
+        const u = units.find(item => item.id === id);
+        document.getElementById('jualUnitId').value = id;
+        document.getElementById('jualInfoMotor').innerText = u.nama + ' (' + u.nopol + ') - Modal: ' + formatRupiah(u.hargaBeli + u.biayaPerbaikan);
+        document.getElementById('hargaTerjual').value = u.targetJual;
+        document.getElementById('modalJual').style.display = 'flex';
+    }
+
+    function prosesJual(e) {
+        e.preventDefault();
+        const id = Number(document.getElementById('jualUnitId').value);
+        const index = units.findIndex(item => item.id === id);
+        if (index !== -1) {
+            units[index].status = 'sold';
+            units[index].tglJual = document.getElementById('tglJual').value;
+            units[index].pembeli = document.getElementById('namaPembeli').value;
+            units[index].metodeBayar = document.getElementById('metodeBayar').value;
+            units[index].hargaTerjual = Number(document.getElementById('hargaTerjual').value);
+            simpanData();
+        }
+        tutupModal('modalJual');
+    }
+
+    function tutupModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+    }
+
+    function hapusUnit(id) {
+        if (confirm('Yakin ingin menghapus data motor ini?')) {
+            units = units.filter(item => item.id !== id);
+            simpanData();
+        }
+    }
+
+    function tambahKas(e) {
+        e.preventDefault();
+        const kasBaru = {
+            id: Date.now(),
+            tgl: document.getElementById('tglKas').value,
+            jenis: document.getElementById('jenisKas').value,
+            ket: document.getElementById('ketKas').value,
+            nominal: Number(document.getElementById('nominalKas').value)
+        };
+        kasList.unshift(kasBaru);
+        document.getElementById('formKas').reset();
+        document.getElementById('tglKas').value = today;
+        simpanData();
+    }
+
+    function hapusKas(id) {
+        if (confirm('Hapus catatan kas ini?')) {
+            kasList = kasList.filter(item => item.id !== id);
+            simpanData();
+        }
+    }
+    function buatHtmlKwitansi(u, tipe) {
+        const isJual = tipe === 'jual';
+        const judul = isJual ? 'KWITANSI PENJUALAN UNIT MOTOR' : 'BUKTI TRANSAKSI PEMBELIAN UNIT MOTOR';
+        const tanggal = isJual ? u.tglJual : u.tglBeli;
+        const pihakLabel = isJual ? 'Customer / Pembeli' : 'Penjual / Supplier';
+        const pihakNama = isJual ? u.pembeli : (u.penjualAwal || '-');
+        const metodeLabel = isJual ? 'Metode Pembayaran' : 'Status Unit';
+        const metodeIsi = isJual ? u.metodeBayar : 'Masuk Stok Showroom';
+        const nominal = isJual ? u.hargaTerjual : u.hargaBeli;
+        const ttdKiri = isJual ? 'Customer / Pembeli' : 'Penjual Unit';
+        const ttdKanan = 'Hormat Kami, ' + storeName;
+
+        const svgInline = 
+            '<svg viewBox="0 0 800 450" style="position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%); width: 85%; opacity: 0.14; z-index: 0; pointer-events: none;">' +
+                '<polygon points="80,140 400,50 720,140" fill="#1e3a8a"/>' +
+                '<rect x="110" y="140" width="580" height="240" fill="none" stroke="#1e3a8a" stroke-width="10"/>' +
+                '<rect x="150" y="180" width="150" height="140" fill="#93c5fd" stroke="#1e3a8a" stroke-width="4"/>' +
+                '<rect x="325" y="180" width="150" height="140" fill="#93c5fd" stroke="#1e3a8a" stroke-width="4"/>' +
+                '<rect x="500" y="180" width="150" height="140" fill="#93c5fd" stroke="#1e3a8a" stroke-width="4"/>' +
+                '<text x="400" y="122" font-family="Arial" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">' + storeName.toUpperCase() + '</text>' +
+            '</svg>';
+
+        return '<div style="position: relative; border: 2px solid #000; padding: 20px; max-width: 750px; margin: auto; font-family: Arial, sans-serif; overflow: hidden; background: #fff; color: #000;">' +
+                svgInline +
+                '<div style="position: relative; z-index: 1;">' +
+                    '<div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px;">' +
+                        '<div>' +
+                            '<h2 style="margin:0; font-size:18px;">' + storeName.toUpperCase() + '</h2>' +
+                            '<div style="font-size:12px; margin-top:3px;">Alamat: ' + storeAddress + '</div>' +
+                            '<div style="font-size:12px;">Telp / WA: ' + storePhone + '</div>' +
+                        '</div>' +
+                        '<div style="text-align:right;">' +
+                            '<strong style="font-size:13px;">' + judul + '</strong><br>' +
+                            '<small>No. Ref: #' + u.id + '</small>' +
+                        '</div>' +
+                    '</div>' +
+                    '<table style="width:100%; margin-bottom: 12px; font-size: 13px;">' +
+                        '<tr><td style="border:none; padding:3px 0; width:145px;"><strong>Tanggal</strong></td><td style="border:none; padding:3px 0;">: ' + tanggal + '</td></tr>' +
+                        '<tr><td style="border:none; padding:3px 0;"><strong>' + pihakLabel + '</strong></td><td style="border:none; padding:3px 0;">: ' + pihakNama + '</td></tr>' +
+                        '<tr><td style="border:none; padding:3px 0;"><strong>' + metodeLabel + '</strong></td><td style="border:none; padding:3px 0;">: ' + metodeIsi + '</td></tr>' +
+                    '</table>' +
+                    '<div style="background: rgba(248, 250, 252, 0.78); border:1px solid #94a3b8; padding:12px; margin-bottom:12px;">' +
+                        '<div style="font-size:12px; color:#334155; margin-bottom:3px;">Detail Spesifikasi & Legalitas Unit:</div>' +
+                        '<div style="font-size:15px; font-weight:bold; margin-bottom:6px;">' + u.nama + ' (' + u.nopol + ')</div>' +
+                        '<table style="width:100%; font-size:12px; border-collapse:collapse;">' +
+                            '<tr><td style="border:none; padding:2px 0; width:135px;">Nomor Rangka</td><td style="border:none; padding:2px 0;">: <strong>' + (u.noRangka || '-') + '</strong></td></tr>' +
+                            '<tr><td style="border:none; padding:2px 0;">Nomor Mesin</td><td style="border:none; padding:2px 0;">: <strong>' + (u.noMesin || '-') + '</strong></td></tr>' +
+                            '<tr><td style="border:none; padding:2px 0;">Kelengkapan Surat</td><td style="border:none; padding:2px 0;">: <strong>' + (u.surat || '-') + '</strong></td></tr>' +
+                        '</table>' +
+                    '</div>' +
+                    '<div style="border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 10px 0; margin-bottom: 20px; display:flex; justify-content:space-between; align-items:center;">' +
+                        '<span style="font-size:13px; font-weight:bold;">TOTAL NOMINAL</span>' +
+                        '<span style="font-size:18px; font-weight:bold;">' + formatRupiah(nominal) + '</span>' +
+                    '</div>' +
+                    '<div style="display:flex; justify-content:space-between; text-align:center; margin-top:25px; font-size:12px;">' +
+                        '<div style="width:45%;"><p>' + ttdKiri + '</p><br><br><p>( _________________ )</p></div>' +
+                        '<div style="width:45%;"><p>' + ttdKanan + '</p><br><br><p>( _________________ )</p></div>' +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+    }
+
+    function printKwitansi(id, tipe) {
+        const u = units.find(item => item.id === id);
+        if (!u) return;
+        document.getElementById('printArea').innerHTML = buatHtmlKwitansi(u, tipe);
+        window.print();
+    }
+
+    function bukaPrintHP(id, tipe) {
+        const u = units.find(item => item.id === id);
+        if (!u) return;
+        currentPrintUnit = u;
+        currentPrintTipe = tipe;
+        document.getElementById('previewHPContent').innerHTML = buatHtmlKwitansi(u, tipe);
+        document.getElementById('modalPreviewHP').style.display = 'flex';
+    }
+
+    function cobaPrintNativeHP() {
+        if (!currentPrintUnit) return;
+        document.getElementById('printArea').innerHTML = buatHtmlKwitansi(currentPrintUnit, currentPrintTipe);
+        tutupModal('modalPreviewHP');
+        setTimeout(() => { window.print(); }, 300);
+    }
+    function simpanGambarKwitansi() {
+        if (!currentPrintUnit) return;
+        const u = currentPrintUnit;
+        const isJual = currentPrintTipe === 'jual';
+        const judul = isJual ? 'KWITANSI PENJUALAN UNIT MOTOR' : 'BUKTI PEMBELIAN UNIT MOTOR';
+        const tanggal = isJual ? u.tglJual : u.tglBeli;
+        const pihakLabel = isJual ? 'Customer / Pembeli' : 'Penjual / Supplier';
+        const pihakNama = isJual ? u.pembeli : (u.penjualAwal || '-');
+        const metodeIsi = isJual ? u.metodeBayar : 'Masuk Stok Showroom';
+        const nominal = isJual ? u.hargaTerjual : u.hargaBeli;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 680;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(20, 20, 760, 640);
+
+        ctx.save();
+        ctx.globalAlpha = 0.12;
+        ctx.fillStyle = '#1e3a8a';
+        ctx.beginPath();
+        ctx.moveTo(150, 250);
+        ctx.lineTo(400, 160);
+        ctx.lineTo(650, 250);
+        ctx.fill();
+        ctx.strokeStyle = '#1e3a8a';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(180, 250, 440, 220);
+        ctx.font = 'bold 28px Arial';
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText(storeName.toUpperCase(), 400, 232);
+        ctx.restore();
+
+        ctx.fillStyle = '#000000';
+        ctx.textAlign = 'left';
+        ctx.font = 'bold 24px Arial';
+        ctx.fillText(storeName.toUpperCase(), 45, 65);
+        ctx.font = '15px Arial';
+        ctx.fillText('Alamat: ' + storeAddress, 45, 90);
+        ctx.fillText('Telp / WA: ' + storePhone, 45, 112);
+
+        ctx.textAlign = 'right';
+        ctx.font = 'bold 16px Arial';
+        ctx.fillText(judul, 755, 65);
+        ctx.font = '14px Arial';
+        ctx.fillText('No. Ref: #' + u.id, 755, 90);
+
+        ctx.beginPath();
+        ctx.moveTo(40, 128);
+        ctx.lineTo(760, 128);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.font = '16px Arial';
+        ctx.fillText('Tanggal Transaksi   : ' + tanggal, 45, 165);
+        ctx.fillText(pihakLabel + ' : ' + pihakNama, 45, 195);
+        ctx.fillText('Keterangan / Metode : ' + metodeIsi, 45, 225);
+
+        ctx.fillStyle = 'rgba(241, 245, 249, 0.85)';
+        ctx.fillRect(45, 250, 710, 155);
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(45, 250, 710, 155);
+
+        ctx.fillStyle = '#000000';
+        ctx.font = 'bold 20px Arial';
+        ctx.fillText(u.nama + ' (' + u.nopol + ')', 65, 285);
+        ctx.font = '16px Arial';
+        ctx.fillText('Nomor Rangka       : ' + (u.noRangka || '-'), 65, 320);
+        ctx.fillText('Nomor Mesin         : ' + (u.noMesin || '-'), 65, 350);
+        ctx.fillText('Kelengkapan Surat : ' + (u.surat || '-'), 65, 380);
+
+        ctx.font = 'bold 20px Arial';
+        ctx.fillText('TOTAL NOMINAL TRANSAKSI:', 45, 455);
+        ctx.textAlign = 'right';
+        ctx.font = 'bold 24px Arial';
+        ctx.fillText(formatRupiah(nominal), 755, 455);
+
+        ctx.textAlign = 'center';
+        ctx.font = '15px Arial';
+        ctx.fillText(isJual ? 'Customer / Pembeli' : 'Penjual Unit', 200, 520);
+        ctx.fillText('( _______________________ )', 200, 620);
+
+        ctx.fillText('Hormat Kami, ' + storeName, 600, 520);
+        ctx.fillText('( _______________________ )', 600, 620);
+
+        canvas.toBlob(async function(blob) {
+            const fileName = 'Kwitansi_' + u.nama.replace(/\s+/g, '_') + '.png';
+            const file = new File([blob], fileName, { type: 'image/png' });
+
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        files: [file],
+                        title: judul,
+                        text: judul + ' - ' + storeName
+                    });
+                    return;
+                } catch (err) {}
+            }
+
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            a.click();
+            alert('Kwitansi berhasil disimpan sebagai gambar PNG di folder Download HP Anda!');
+        }, 'image/png');
+    }
+    function renderAll() {
+        const tbodyStok = document.getElementById('tabelStokBody');
+        const tbodyBeli = document.getElementById('tabelBeliBody');
+        const tbodyTerjual = document.getElementById('tabelTerjualBody');
+        const tbodyKas = document.getElementById('tabelKasBody');
+
+        tbodyStok.innerHTML = '';
+        tbodyBeli.innerHTML = '';
+        tbodyTerjual.innerHTML = '';
+        tbodyKas.innerHTML = '';
+
+        let totalAset = 0;
+        let totalOmzet = 0;
+        let totalLabaUnit = 0;
+        let countReady = 0;
+
+        units.forEach(u => {
+            const totalModal = u.hargaBeli + u.biayaPerbaikan;
+            const infoIdentitas = 
+                '<strong>' + u.nama + '</strong> <small style="color:var(--muted)">(' + u.nopol + ')</small><br>' +
+                '<small style="color:var(--muted)">Noka: ' + (u.noRangka || '-') + ' | Nosin: ' + (u.noMesin || '-') + '</small><br>' +
+                '<small style="color:var(--primary); font-weight:600;">Surat: ' + (u.surat || '-') + '</small>';
+
+            const statusBadge = u.status === 'ready'
+                ? '<span class="badge badge-ready">Stok Ready</span>'
+                : '<span class="badge badge-sold">Terjual</span>';
+            const trBeli = document.createElement('tr');
+            trBeli.innerHTML =
+                '<td>' + u.tglBeli + '</td>' +
+                '<td>' + infoIdentitas + '</td>' +
+                '<td>' + (u.penjualAwal || '-') + '</td>' +
+                '<td><strong>' + formatRupiah(u.hargaBeli) + '</strong></td>' +
+                '<td>' + statusBadge + '</td>' +
+                '<td>' +
+                    '<button class="btn btn-info btn-sm" onclick="printKwitansi(' + u.id + ', \'beli\')">Print</button> ' +
+                    '<button class="btn btn-hp-only btn-sm" onclick="bukaPrintHP(' + u.id + ', \'beli\')">Print HP</button> ' +
+                    '<button class="btn btn-danger btn-sm" onclick="hapusUnit(' + u.id + ')">Hapus</button>' +
+                '</td>';
+            tbodyBeli.appendChild(trBeli);
+
+            if (u.status === 'ready') {
+                countReady++;
+                totalAset += totalModal;
+                const tr = document.createElement('tr');
+                tr.innerHTML = 
+                    '<td>' + u.tglBeli + '</td>' +
+                    '<td>' + infoIdentitas + '</td>' +
+                    '<td>' + formatRupiah(u.hargaBeli) + '</td>' +
+                    '<td>' + formatRupiah(u.biayaPerbaikan) + '</td>' +
+                    '<td><strong>' + formatRupiah(totalModal) + '</strong></td>' +
+                    '<td>' + formatRupiah(u.targetJual) + '</td>' +
+                    '<td>' +
+                        '<button class="btn btn-warning btn-sm" onclick="bukaModalService(' + u.id + ')">+ Biaya</button> ' +
+                        '<button class="btn btn-success btn-sm" onclick="bukaModalJual(' + u.id + ')">Jual</button> ' +
+                        '<button class="btn btn-info btn-sm" onclick="printKwitansi(' + u.id + ', \'beli\')">Print Beli</button> ' +
+                        '<button class="btn btn-hp-only btn-sm" onclick="bukaPrintHP(' + u.id + ', \'beli\')">Print HP</button>' +
+                    '</td>';
+                tbodyStok.appendChild(tr);
+            } else {
+                const laba = u.hargaTerjual - totalModal;
+                totalOmzet += u.hargaTerjual;
+                totalLabaUnit += laba;
+                const warnaLaba = laba >= 0 ? 'var(--success)' : 'var(--danger)';
+                const tr = document.createElement('tr');
+                tr.innerHTML = 
+                    '<td>' + u.tglJual + '</td>' +
+                    '<td>' + infoIdentitas + '</td>' +
+                    '<td>' + u.pembeli + '<br><span class="badge badge-sold">' + u.metodeBayar + '</span></td>' +
+                    '<td>' + formatRupiah(totalModal) + '</td>' +
+                    '<td>' + formatRupiah(u.hargaTerjual) + '</td>' +
+                    '<td style="font-weight:bold; color:' + warnaLaba + '">' + formatRupiah(laba) + '</td>' +
+                    '<td>' +
+                        '<button class="btn btn-info btn-sm" onclick="printKwitansi(' + u.id + ', \'jual\')">Print</button> ' +
+                        '<button class="btn btn-hp-only btn-sm" onclick="bukaPrintHP(' + u.id + ', \'jual\')">Print HP</button> ' +
+                        '<button class="btn btn-danger btn-sm" onclick="hapusUnit(' + u.id + ')">Hapus</button>' +
+                    '</td>';
+                tbodyTerjual.appendChild(tr);
+            }
+        });
+        let totalOpsKeluar = 0;
+        let totalOpsMasuk = 0;
+
+        kasList.forEach(k => {
+            if (k.jenis === 'keluar') totalOpsKeluar += k.nominal;
+            else totalOpsMasuk += k.nominal;
+
+            const badge = k.jenis === 'masuk'
+                ? '<span class="badge badge-in">Pemasukan</span>'
+                : '<span class="badge badge-out">Pengeluaran</span>';
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = 
+                '<td>' + k.tgl + '</td>' +
+                '<td>' + badge + '</td>' +
+                '<td>' + k.ket + '</td>' +
+                '<td><strong>' + formatRupiah(k.nominal) + '</strong></td>' +
+                '<td><button class="btn btn-danger btn-sm" onclick="hapusKas(' + k.id + ')">Hapus</button></td>';
+            tbodyKas.appendChild(tr);
+        });
+
+        document.getElementById('jumlahReady').innerText = countReady;
+        document.getElementById('statAset').innerText = formatRupiah(totalAset);
+        document.getElementById('statOmzet').innerText = formatRupiah(totalOmzet);
+        document.getElementById('statLaba').innerText = formatRupiah(totalLabaUnit + totalOpsMasuk - totalOpsKeluar);
+        document.getElementById('statOps').innerText = formatRupiah(totalOpsKeluar);
+    }
+
+    function bukaModalProfil() {
+        document.getElementById('inputStoreName').value = storeName;
+        document.getElementById('inputStoreAddress').value = storeAddress;
+        document.getElementById('inputStorePhone').value = storePhone;
+        document.getElementById('modalProfil').style.display = 'flex';
+    }
+
+    function simpanProfilShowroom(e) {
+        e.preventDefault();
+        storeName = document.getElementById('inputStoreName').value.trim();
+        storeAddress = document.getElementById('inputStoreAddress').value.trim();
+        storePhone = document.getElementById('inputStorePhone').value.trim();
+        localStorage.setItem('showroom_name', storeName);
+        localStorage.setItem('showroom_address', storeAddress);
+        localStorage.setItem('showroom_phone', storePhone);
+        updateHeaderProfil();
+        tutupModal('modalProfil');
+    }
+
+    function exportBackup() {
+        const data = {
+            storeName: storeName,
+            storeAddress: storeAddress,
+            storePhone: storePhone,
+            units: units,
+            kasList: kasList
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'backup_mutiara_motor_' + today + '.json';
+        a.click();
+    }
+
+    function importBackup(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                if (data.units && data.kasList) {
+                    units = data.units;
+                    kasList = data.kasList;
+                    if (data.storeName) {
+                        storeName = data.storeName;
+                        localStorage.setItem('showroom_name', storeName);
+                    }
+                    if (data.storeAddress) {
+                        storeAddress = data.storeAddress;
+                        localStorage.setItem('showroom_address', storeAddress);
+                    }
+                    if (data.storePhone) {
+                        storePhone = data.storePhone;
+                        localStorage.setItem('showroom_phone', storePhone);
+                    }
+                    updateHeaderProfil();
+                    simpanData();
+                    alert('Data backup berhasil dipulihkan!');
+                }
+            } catch (err) {
+                alert('File backup tidak valid!');
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    renderAll();
+</script>
+</body>
+</html>
