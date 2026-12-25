@@ -1379,6 +1379,7 @@ function closeDescModal() {
           activeCategory === 'all' ||
           (activeCategory === 'Premium' && item.isPremium === true) ||
           item.category === activeCategory;
+        
         const matchText = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
         return matchCat && matchText;
       });
@@ -1424,6 +1425,8 @@ function closeDescModal() {
   <span>📋 Cek Deskripsi & Fitur</span>
   <span class="cta-badge">Baca Detail ➔</span>
 </button>
+<div class="app-desc-seo" style="display:none;">${app.fullDesc || app.desc}</div>
+
 
 
           </div>
@@ -1440,6 +1443,41 @@ function closeDescModal() {
         `;
         grid.appendChild(card);
       });
+          let oldSchema = document.getElementById('app-catalog-schema');
+    if (oldSchema) oldSchema.remove();
+
+    const schemaData = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "itemListElement": appList.map((app, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": app.name,
+          "operatingSystem": "Android",
+          "applicationCategory": app.category,
+          "description": (app.fullDesc || app.desc).replace(/<[^>]*>?/gm, ' ').trim(),
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": app.rating,
+            "ratingCount": app.baseDownloads || 100
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": app.isPremium ? "50000" : "0",
+            "priceCurrency": "IDR"
+          }
+        }
+      }))
+    };
+
+    const scriptSchema = document.createElement('script');
+    scriptSchema.id = 'app-catalog-schema';
+    scriptSchema.type = 'application/ld+json';
+    scriptSchema.text = JSON.stringify(schemaData);
+    document.head.appendChild(scriptSchema);
+
     }
 
     function openPreview(index) {
