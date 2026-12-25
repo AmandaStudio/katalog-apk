@@ -679,6 +679,18 @@
       padding: 26px 16px;
       font-size: 0.86rem;
     }
+
+   /* Meringkas paragraf di header menjadi 2 baris khusus di layar HP */
+@media (max-width: 768px) {
+  header > p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Ubah ke angka 1 jika ingin lebih ringkas lagi (1 baris) */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+ 
   </style>
     <!-- Schema Markup JSON-LD untuk SEO Google -->
   <script type="application/ld+json">
