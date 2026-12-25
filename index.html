@@ -911,9 +911,10 @@
       <div style="background:#ef4444; color:#ffffff; font-weight:800; font-size:1.05rem; padding:10px 16px; border-radius:12px; margin-top:14px; box-shadow:0 4px 12px rgba(239,68,68,0.35);">
         Cuma 50rb kok!
       </div>
-      <a id="premiumWaLink" href="https://wa.me" target="_blank" class="btn-wa-order">
-        💬 Beli Sekarang via WhatsApp
-      </a>
+     <a id="premiumWaLink" href="#" class="btn-wa-order">
+  💬 Beli Sekarang via WhatsApp
+</a>
+
     </div>
   </div>
 
@@ -1648,7 +1649,7 @@ function closeDescModal() {
       const app = appList[index];
       document.getElementById('premiumAppName').textContent = app.name + " (" + app.version + ")";
       const pesanWa = encodeURIComponent("Halo AmandaStudio, saya ingin membeli APK Premium: " + app.name);
-      document.getElementById('premiumWaLink').href = "https://wa.me" + WA_NUMBER + "?text=" + pesanWa;
+      document.getElementById('premiumWaLink').href = "https://wa.me/" + WA_NUMBER + "?text=" + pesanWa;
       document.getElementById('premiumModal').classList.add('show');
     }
 
