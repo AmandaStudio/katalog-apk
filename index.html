@@ -13,6 +13,123 @@
   <meta property="og:type" content="website" />
   <link rel="canonical" https://download.amandastudio.web.id" />
   <style>
+/* Tombol CTA Cek Deskripsi di Kartu */
+.btn-cek-deskripsi {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  margin: 12px 0;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1.5px dashed #93c5fd;
+  border-radius: 10px;
+  color: #1d4ed8;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cek-deskripsi:hover {
+  background: #dbeafe;
+  border-style: solid;
+  transform: translateY(-1px);
+}
+
+.btn-cek-deskripsi .cta-badge {
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* Popup Modal Deskripsi Lengkap */
+.desc-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(3px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.desc-modal-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 460px;
+  max-height: 82vh;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.desc-modal-header {
+  padding: 16px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.desc-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.desc-modal-close {
+  background: #e2e8f0;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: bold;
+  color: #475569;
+  cursor: pointer;
+}
+
+.desc-modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #334155;
+  white-space: pre-line; /* Menjaga enter/baris baru tetap rapi */
+}
+
+.desc-modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  text-align: right;
+}
+
+.btn-tutup-modal {
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
 
     :root {
       --bg-dark: #0f172a;
@@ -808,6 +925,21 @@
     &copy; 2026 <strong style="color:#fff;">AmandaStudio - Bekasi</strong>. Katalog Aplikasi Android.
   </footer>
     <script>
+function openDescModal(index) {
+  const app = appList[index];
+  if (!app) return;
+
+  document.getElementById('descModalTitle').innerText = app.name;
+  document.getElementById('descModalBody').innerHTML = app.fullDesc || app.desc;
+  document.getElementById('descModal').style.display = 'flex';
+}
+
+function closeDescModal() {
+  document.getElementById('descModal').style.display = 'none';
+}
+
+
+      
     const WA_NUMBER = "6289602682476";
     const BASE_DL = "https://github.com" + "/AmandaStudio/katalog-apk/releases/download/v1.0/";
 
@@ -1288,7 +1420,12 @@
                 </div>
               </div>
             </div>
-            <p class="app-desc">${app.desc}</p>
+<button class="btn-cek-deskripsi" onclick="openDescModal(${originalIndex})">
+  <span>📋 Cek Deskripsi & Fitur</span>
+  <span class="cta-badge">Baca Detail ➔</span>
+</button>
+
+
           </div>
           <div>
             <div class="meta-bar">
@@ -1365,6 +1502,20 @@
 
     renderApps();
   </script>
+  <!-- MODAL POPUP DESKRIPSI LENGKAP -->
+<div id="descModal" class="desc-modal-overlay" onclick="closeDescModal(event)">
+  <div class="desc-modal-box" onclick="event.stopPropagation()">
+    <div class="desc-modal-header">
+      <h3 id="descModalTitle">Detail & Fitur Aplikasi</h3>
+      <button class="desc-modal-close" onclick="closeDescModal()">✕</button>
+    </div>
+    <div id="descModalBody" class="desc-modal-body"></div>
+    <div class="desc-modal-footer">
+      <button class="btn-tutup-modal" onclick="closeDescModal()">Mengerti & Tutup</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
 
