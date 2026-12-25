@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amanda Auto Gallery - Aplikasi Bengkel & Kasir</title>
+  <style>
+    :root { --p:#1e40af; --pd:#1e3a8a; --pl:#dbeafe; --ac:#f59e0b; --ok:#16a34a; --er:#dc2626; --bg:#f1f5f9; --sf:#fff; --tx:#0f172a; --mt:#64748b; --bd:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+    body { background:var(--bg); color:var(--tx); display:flex; min-height:100vh; }
+    .sb { width:245px; background:var(--pd); color:#fff; display:flex; flex-direction:column; padding:18px 12px; flex-shrink:0; }
+    .br { display:flex; align-items:center; gap:10px; padding:0 8px 16px; border-bottom:1px solid rgba(255,255,255,.15); margin-bottom:14px; }
+    .lg { width:38px; height:38px; background:var(--ac); color:#0f172a; border-radius:8px; display:grid; place-items:center; font-weight:800; font-size:19px; flex-shrink:0; }
+    .br h1 { font-size:15px; line-height:1.2; }
+    .br span { font-size:11px; opacity:.8; display:block; }
+    .nb { background:transparent; border:none; color:rgba(255,255,255,.85); text-align:left; padding:10px 12px; border-radius:8px; cursor:pointer; font-size:13.5px; margin-bottom:4px; }
+    .nb:hover, .nb.active { background:rgba(255,255,255,.16); color:#fff; font-weight:600; }
+    .mn { flex:1; display:flex; flex-direction:column; overflow-x:hidden; }
+    .tb { background:var(--sf); padding:13px 22px; border-bottom:1px solid var(--bd); display:flex; justify-content:space-between; align-items:center; }
+    .tb h2 { font-size:17px; color:var(--pd); }
+    .bdg { background:var(--pl); color:var(--pd); padding:4px 11px; border-radius:20px; font-size:12px; font-weight:600; }
+    .ct { padding:20px; max-width:1200px; width:100%; margin:0 auto; flex:1; }
+    .pg { display:none; }
+    .pg.active { display:block; }
+    .sg { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:20px; }
+    .sc { background:var(--sf); padding:16px; border-radius:10px; border:1px solid var(--bd); }
+    .sc small { color:var(--mt); font-size:11.5px; font-weight:600; text-transform:uppercase; }
+    .sc .v { font-size:23px; font-weight:700; color:var(--p); margin-top:5px; }
+    .cd { background:var(--sf); border-radius:10px; border:1px solid var(--bd); padding:18px; margin-bottom:18px; }
+    .cd h3 { font-size:15.5px; margin-bottom:12px; }
+    .fg { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:11px; margin-bottom:12px; }
+    .fgr label { display:block; font-size:11.5px; font-weight:600; margin-bottom:4px; color:var(--mt); }
+    .fgr input, .fgr select { width:100%; padding:8px 11px; border:1px solid var(--bd); border-radius:7px; font-size:13.5px; }
+    .btn { background:var(--p); color:#fff; border:none; padding:9px 14px; border-radius:7px; font-weight:600; cursor:pointer; font-size:13px; display:inline-flex; align-items:center; gap:5px; }
+    .btn:hover { background:var(--pd); }
+    .bsm { padding:5px 9px; font-size:11.5px; }
+    .bok { background:var(--ok); }
+    .bol { background:#fff; border:1px solid var(--p); color:var(--p); }
+    .ber { background:var(--er); }
+    .tw { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:10px; border-bottom:1px solid var(--bd); vertical-align:middle; }
+    th { background:#f8fafc; color:var(--mt); font-weight:600; }
+    .pl { padding:3px 8px; border-radius:12px; font-size:11px; font-weight:600; display:inline-block; }
+    .pw { background:#fef3c7; color:#b45309; }
+    .pd { background:#dcfce7; color:#15803d; }
+    .plw { background:#fee2e2; color:#b91c1c; }
+    .pp { background:#e0e7ff; color:#3730a3; }
+    .ps { background:#f1f5f9; color:#334155; }
+    .po { background:#ffedd5; color:#c2410c; }
+    .ib { background:#f8fafc; border:1px solid var(--bd); border-radius:8px; padding:11px; margin-bottom:12px; }
+    .ir { display:flex; justify-content:space-between; align-items:center; padding:5px 0; border-bottom:1px dashed var(--bd); font-size:12.5px; }
+    .ir:last-child { border-bottom:none; }
+    .sr { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+    .sr input { flex:1; min-width:210px; padding:9px 12px; border:1px solid var(--bd); border-radius:8px; font-size:13.5px; }
+    #printArea { display:none; }
+    @media (max-width:768px) {
+      body { flex-direction:column; }
+      .sb { width:100%; flex-direction:row; overflow-x:auto; padding:8px; }
+      .br { display:none; }
+      .nb { white-space:nowrap; margin-bottom:0; }
+    }
+    @media print {
+      body * { visibility:hidden; }
+      #printArea, #printArea * { visibility:visible; }
+      #printArea { display:block!important; position:fixed; left:0; top:0; width:80mm; padding:8px; font-family:'Courier New',monospace; font-size:11.5px; color:#000; background:#fff; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sb">
+    <div class="br">
+      <div class="lg">A</div>
+      <div><h1 id="sideName">AMANDA AUTO GALLERY</h1><span>Workshop & Sparepart POS</span></div>
+    </div>
+    <button class="nb active" onclick="go('dash',this)">Dashboard</button>
+    <button class="nb" onclick="go('wo',this)">Work Order & Servis</button>
+    <button class="nb" onclick="go('hist',this)">Riwayat Plat & Pengingat Oli</button>
+    <button class="nb" onclick="go('stok',this)">Sparepart & Tarif Jasa</button>
+    <button class="nb" onclick="go('kasir',this)">Kasir & Nota</button>
+    <button class="nb" onclick="go('set',this)">Profil & Backup Data</button>
+  </aside>
+
+  <main class="mn">
+    <header class="tb">
+      <h2 id="pgTitle">Dashboard Amanda Auto Gallery</h2>
+      <span class="bdg" id="clk">Amanda Auto Gallery • Online</span>
+    </header>
+
+    <div class="ct">
+      <section id="p-dash" class="pg active">
+        <div class="sg">
+          <div class="sc"><small>Sedang Dikerjakan</small><div class="v" id="sWork">0</div></div>
+          <div class="sc"><small>Servis Selesai (Lunas)</small><div class="v" id="sDone">0</div></div>
+          <div class="sc"><small>Total Stok Sparepart</small><div class="v" id="sPart">0</div></div>
+          <div class="sc"><small>Omzet Kasir</small><div class="v" id="sRev">Rp 0</div></div>
+        </div>
+        <div class="cd">
+          <h3>Antrean & Status Pengerjaan Kendaraan</h3>
+          <div class="tw"><table><thead><tr><th>No. WO</th><th>Kendaraan</th><th>Pelanggan</th><th>Mekanik</th><th>Total</th><th>Status</th></tr></thead><tbody id="tDash"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="p-wo" class="pg">
+        <div class="cd">
+          <h3>Buat Work Order (WO) Servis Baru</h3>
+          <form id="fWo">
+            <div class="fg">
+              <div class="fgr"><label>Nomor Polisi (Plat)</label><input id="wPlat" required placeholder="B 4521 KXY" style="text-transform:uppercase;"></div>
+              <div class="fgr"><label>Tipe / Merk Kendaraan</label><input id="wVeh" required placeholder="Honda Vario 160 / Avanza"></div>
+              <div class="fgr"><label>Nama Pelanggan</label><input id="wCust" required placeholder="Pak Hendra"></div>
+              <div class="fgr"><label>No. WhatsApp</label><input id="wPhone" type="tel" placeholder="081234567890"></div>
+              <div class="fgr"><label>Mekanik Bertugas</label><select id="wMech"></select></div>
+              <div class="fgr"><label>Keluhan / Servis</label><input id="wComp" required placeholder="Ganti oli & servis berkala"></div>
+              <div class="fgr"><label>KM Saat Ini</label><input id="wKm" type="number" placeholder="15000"></div>
+              <div class="fgr"><label>Jadwal Ganti Oli Berikutnya</label><input id="wOilDate" type="date"></div>
+              <div class="fgr"><label>Target KM Ganti Oli Berikutnya</label><input id="wOilKm" type="number" placeholder="17500"></div>
+            </div>
+            <div class="ib">
+              <label style="display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:var(--pd);">Rincian Jasa & Sparepart:</label>
+              <div class="fg" style="margin-bottom:8px;">
+                <div class="fgr"><select id="selCat"></select></div>
+                <div class="fgr"><input id="iQty" type="number" min="1" value="1"></div>
+                <div><button type="button" class="btn bol" onclick="addDraft()">+ Tambah Item</button></div>
+              </div>
+              <div id="dList"></div>
+              <div style="text-align:right;font-weight:700;margin-top:6px;">Total: <span id="dTot">Rp 0</span></div>
+            </div>
+            <button type="submit" class="btn">Simpan Work Order & Teruskan ke Kasir</button>
+          </form>
+        </div>
+        <div class="cd">
+          <h3>Daftar Work Order Aktif</h3>
+          <div class="tw"><table><thead><tr><th>No. WO</th><th>Kendaraan</th><th>Keluhan & Rincian</th><th>Mekanik</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tWo"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="p-hist" class="pg">
+        <div class="cd">
+          <h3>Riwayat Servis per Nomor Polisi & Pengingat Ganti Oli</h3>
+          <div class="sr">
+            <input id="qPlat" placeholder="Ketik Nomor Polisi (Contoh: B 4521)..." onkeyup="renderHist()" style="text-transform:uppercase;">
+            <button class="btn bol" onclick="document.getElementById('qPlat').value='';renderHist()">Reset</button>
+          </div>
+          <div class="tw"><table><thead><tr><th>Tanggal & WO</th><th>Kendaraan</th><th>Pelanggan</th><th>KM & Jadwal Oli</th><th>Rincian Servis</th><th>Aksi</th></tr></thead><tbody id="tHist"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="p-stok" class="pg">
+        <div class="cd">
+          <h3>Tambah Sparepart atau Tarif Jasa</h3>
+          <form id="fCat">
+            <div class="fg">
+              <div class="fgr"><label>Kategori</label><select id="cType" onchange="document.getElementById('stkBox').style.display=this.value=='part'?'block':'none'"><option value="part">Sparepart / Oli</option><option value="service">Jasa Servis</option></select></div>
+              <div class="fgr"><label>Nama Item</label><input id="cName" required placeholder="Oli MPX2 0.8L"></div>
+              <div class="fgr"><label>Harga (Rp)</label><input id="cPrice" type="number" required min="1000" value="55000"></div>
+              <div class="fgr" id="stkBox"><label>Stok Awal</label><input id="cStock" type="number" min="0" value="20"></div>
+            </div>
+            <button type="submit" class="btn">+ Simpan Item</button>
+          </form>
+        </div>
+        <div class="cd">
+          <h3>Katalog Sparepart & Tarif Jasa</h3>
+          <div class="tw"><table><thead><tr><th>Kode</th><th>Kategori</th><th>Nama Item</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead><tbody id="tCat"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="p-kasir" class="pg">
+        <div class="cd">
+          <h3>Kasir, Cetak Nota & Kirim WhatsApp</h3>
+          <div class="tw"><table><thead><tr><th>No. Nota</th><th>Kendaraan & Pelanggan</th><th>Rincian</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tKasir"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="p-set" class="pg">
+        <div class="cd">
+          <h3>Profil Bengkel & Daftar Mekanik</h3>
+          <form id="fProf">
+            <div class="fg">
+              <div class="fgr"><label>Nama Bengkel</label><input id="pName" required></div>
+              <div class="fgr"><label>Alamat & Telepon</label><input id="pAddr" required></div>
+              <div class="fgr"><label>Daftar Mekanik (pisah koma)</label><input id="pMech" required></div>
+            </div>
+            <button type="submit" class="btn">Simpan Profil</button>
+          </form>
+        </div>
+        <div class="cd">
+          <h3>Backup & Export Data</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn" onclick="expJson()">Download Backup JSON</button>
+            <button class="btn bol" onclick="expCsv()">Export CSV / Excel</button>
+            <label class="btn bol" style="cursor:pointer;">Restore JSON<input type="file" accept=".json" style="display:none;" onchange="impJson(event)"></label>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="printArea"></div>
+
+  <script>
+    // === AUTO CETAK BLUETOOTH THERMAL 58MM (WEB BLUETOOTH + FALLBACK) ===
+let perangkatPrinter = null;
+let karakteristikPrinter = null;
+const fungsiPrintAsli = window.print;
+
+window.print = async function() {
+  const areaNota = document.getElementById('printArea');
+  // Ambil teks bersih dari #printArea jika ada isinya
+  const teksNota = areaNota && areaNota.innerText.trim() !== '' 
+    ? areaNota.innerText 
+    : '';
+
+  // Jika dibuka dari APK Capacitor (bukan Chrome) atau printArea kosong, gunakan print bawaan
+  if (!navigator.bluetooth || !teksNota) {
+    fungsiPrintAsli.call(window);
+    return;
+  }
+
+  try {
+    // 1. Hubungkan ke Printer Bluetooth (hanya muncul pop-up sekali saat pertama cetak)
+    if (!perangkatPrinter || !perangkatPrinter.gatt.connected) {
+      perangkatPrinter = await navigator.bluetooth.requestDevice({
+        acceptAllDevices: true,
+        optionalServices: [
+          '000018f0-0000-1000-8000-00805f9b34fb',
+          'e7810a71-73ae-499d-8c15-faa9aef0c3f2',
+          '49535343-fe7d-4ae5-8fa9-9fafd205e455'
+        ]
+      });
+
+      const server = await perangkatPrinter.gatt.connect();
+      const services = await server.getPrimaryServices();
+
+      for (const service of services) {
+        const characteristics = await service.getCharacteristics();
+        for (const char of characteristics) {
+          if (char.properties.write || char.properties.writeWithoutResponse) {
+            karakteristikPrinter = char;
+            break;
+          }
+        }
+        if (karakteristikPrinter) break;
+      }
+    }
+
+    if (!karakteristikPrinter) {
+      throw new Error("Printer tidak mendukung cetak langsung.");
+    }
+
+    // 2. Rapikan baris teks agar pas di kertas 58mm (maks 32 karakter per baris)
+    const barisRapi = teksNota
+      .split('\n')
+      .map(b => b.trim())
+      .filter(b => b.length > 0)
+      .join('\n');
+
+    // 3. Kirim perintah ESC/POS ke printer Bluetooth
+    const encoder = new TextEncoder();
+    const initPrinter = new Uint8Array([0x1B, 0x40]); // Reset printer
+    const enterKertas = new Uint8Array([0x0A, 0x0A, 0x0A]); // Dorong kertas keluar
+    const bodyBytes = encoder.encode(barisRapi + '\n');
+
+    const fullData = new Uint8Array(initPrinter.length + bodyBytes.length + enterKertas.length);
+    fullData.set(initPrinter, 0);
+    fullData.set(bodyBytes, initPrinter.length);
+    fullData.set(enterKertas, initPrinter.length + bodyBytes.length);
+
+    const chunkSize = 20;
+    for (let i = 0; i < fullData.length; i += chunkSize) {
+      const slice = fullData.slice(i, i + chunkSize);
+      if (karakteristikPrinter.properties.writeWithoutResponse) {
+        await karakteristikPrinter.writeValueWithoutResponse(slice);
+      } else {
+        await karakteristikPrinter.writeValue(slice);
+      }
+    }
+
+  } catch (err) {
+    console.error("Error Bluetooth Print:", err);
+    if (err.name !== 'NotFoundError') {
+      const pakaiPdf = confirm("Gagal terhubung ke Printer Bluetooth (" + err.message + ").\n\nTampilkan versi PDF / Print biasa?");
+      if (pakaiPdf) fungsiPrintAsli.call(window);
+    }
+  }
+};
+// === AKHIR KODE CETAK BLUETOOTH ===
+
+    const KEY='amanda_auto_gallery_v3';
+    let draft=[];
+    let db=JSON.parse(localStorage.getItem(KEY))||{
+      profile:{name:'AMANDA AUTO GALLERY',address:'Bekasi, Jawa Barat • Telp: 0812-3456-7890',mechanics:['Mas Reza','Mas Agus','Pak Budi']},
+      catalog:[
+        {id:'JSA-01',type:'service',name:'Jasa Servis Ringan / Tune Up',price:65000,stock:null},
+        {id:'JSA-02',type:'service',name:'Jasa Servis CVT / Berkala',price:50000,stock:null},
+        {id:'JSA-03',type:'service',name:'Jasa Ganti Oli & Cek Rem',price:15000,stock:null},
+        {id:'PRT-01',type:'part',name:'Oli Mesin Matic 0.8L',price:55000,stock:35},
+        {id:'PRT-02',type:'part',name:'Oli Mesin Mobil 4L (10W-40)',price:285000,stock:18},
+        {id:'PRT-03',type:'part',name:'Oli Gardan Matic 120ml',price:18000,stock:40},
+        {id:'PRT-04',type:'part',name:'Kampas Rem Depan',price:45000,stock:15},
+        {id:'PRT-05',type:'part',name:'Busi Standard',price:25000,stock:25},
+        {id:'PRT-06',type:'part',name:'Filter Oli / Filter Udara',price:48000,stock:12}
+      ],
+      workOrders:[]
+    };
+    const rp=n=>'Rp '+Number(n).toLocaleString('id-ID');
+    const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render();};
+    function go(id,b){
+      document.querySelectorAll('.pg').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.nb').forEach(x=>x.classList.remove('active'));
+      document.getElementById('p-'+id).classList.add('active');
+      b.classList.add('active');
+      document.getElementById('pgTitle').innerText=b.innerText;
+      render();
+    }
+    function setOilDef(){const d=new Date();d.setMonth(d.getMonth()+2);document.getElementById('wOilDate').value=d.toISOString().slice(0,10);}
+    function addDraft(){
+      const id=document.getElementById('selCat').value,qty=Math.max(1,parseInt(document.getElementById('iQty').value)||1);
+      const it=db.catalog.find(c=>c.id===id);if(!it)return;
+      if(it.type==='part'&&it.stock<qty)return alert('Stok kurang! Sisa: '+it.stock);
+      const ex=draft.find(d=>d.id===id);
+      if(ex){if(it.type==='part'&&it.stock<ex.qty+qty)return alert('Melebihi stok!');ex.qty+=qty;}
+      else draft.push({id:it.id,type:it.type,name:it.name,price:it.price,qty});
+      document.getElementById('iQty').value=1;renderDraft();
+    }
+    function delDraft(i){draft.splice(i,1);renderDraft();}
+    function renderDraft(){
+      const el=document.getElementById('dList');
+      if(!draft.length){el.innerHTML='<div style="font-size:12px;color:var(--mt);">Belum ada item.</div>';document.getElementById('dTot').innerText='Rp 0';return;}
+      let t=0;
+      el.innerHTML=draft.map((x,i)=>{const s=x.price*x.qty;t+=s;return `<div class="ir"><span><strong>${x.name}</strong> (${x.qty}x @ ${rp(x.price)})</span><span><strong>${rp(s)}</strong> <button type="button" class="btn bsm ber" style="padding:2px 6px;" onclick="delDraft(${i})">x</button></span></div>`;}).join('');
+      document.getElementById('dTot').innerText=rp(t);
+    }
+    document.getElementById('fWo').onsubmit=e=>{
+      e.preventDefault();if(!draft.length)return alert('Tambahkan minimal 1 item jasa/sparepart.');
+      draft.forEach(d=>{if(d.type==='part'){const c=db.catalog.find(x=>x.id===d.id);if(c)c.stock=Math.max(0,c.stock-d.qty);}});
+      const woNo='WO-'+String(db.workOrders.length+101);
+      db.workOrders.unshift({
+        woNo,date:new Date().toLocaleString('id-ID'),
+        plat:document.getElementById('wPlat').value.trim().toUpperCase(),
+        vehicle:document.getElementById('wVeh').value.trim(),
+        customer:document.getElementById('wCust').value.trim(),
+        phone:document.getElementById('wPhone').value.trim(),
+        mechanic:document.getElementById('wMech').value,
+        complaint:document.getElementById('wComp').value.trim(),
+        kmNow:document.getElementById('wKm').value.trim(),
+        nextOilDate:document.getElementById('wOilDate').value,
+        nextOilKm:document.getElementById('wOilKm').value.trim(),
+        items:[...draft],total:draft.reduce((a,b)=>a+b.price*b.qty,0),status:'Dikerjakan',paid:false
+      });
+      draft=[];e.target.reset();setOilDef();renderDraft();save();alert('Work Order '+woNo+' dibuat!');
+    };
+    const doneWo=no=>{const w=db.workOrders.find(x=>x.woNo===no);if(w){w.status='Selesai';save();}};
+    const payWo=no=>{const w=db.workOrders.find(x=>x.woNo===no);if(w){w.status='Selesai';w.paid=true;save();}};
+    const delWo=no=>{if(confirm('Hapus WO ini?')){db.workOrders=db.workOrders.filter(x=>x.woNo!==no);save();}};
+    document.getElementById('fCat').onsubmit=e=>{
+      e.preventDefault();const type=document.getElementById('cType').value,name=document.getElementById('cName').value.trim(),price=Number(document.getElementById('cPrice').value);
+      const stock=type==='part'?Number(document.getElementById('cStock').value):null;
+      db.catalog.push({id:(type==='part'?'PRT-':'JSA-')+String(db.catalog.length+1).padStart(2,'0'),type,name,price,stock});
+      e.target.reset();document.getElementById('stkBox').style.display='block';save();
+    };
+    function addStk(id){const c=db.catalog.find(x=>x.id===id);if(!c)return;const a=prompt('Tambah stok '+c.name+':','10');if(a!==null&&!isNaN(parseInt(a))){c.stock+=parseInt(a);save();}}
+    function printNota(no){
+      const w=db.workOrders.find(x=>x.woNo===no);if(!w)return;
+      const ih=w.items.map(i=>`<div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span>${i.name} (${i.qty}x)</span><span>${rp(i.price*i.qty)}</span></div>`).join('');
+      const oi=(w.nextOilDate||w.nextOilKm)?`<div style="border-top:1px dashed #000;padding-top:5px;margin-top:5px;font-size:10px;"><strong>Pengingat Ganti Oli:</strong><br/>${w.nextOilDate?'Tgl: '+w.nextOilDate+'<br/>':''}${w.nextOilKm?'Target KM: '+Number(w.nextOilKm).toLocaleString('id-ID')+' km':''}</div>`:'';
+      document.getElementById('printArea').innerHTML=`<div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:6px;"><strong>${db.profile.name}</strong><br/><span style="font-size:9.5px;">${db.profile.address}</span></div><div style="font-size:10.5px;margin-bottom:6px;">Nota: ${w.woNo}<br/>Tgl: ${w.date}<br/>Plat: ${w.plat} (${w.vehicle})<br/>${w.kmNow?'KM: '+Number(w.kmNow).toLocaleString('id-ID')+' km<br/>':''}Pelanggan: ${w.customer}<br/>Mekanik: ${w.mechanic}</div><div style="border-top:1px dashed #000;border-bottom:1px dashed #000;padding:6px 0;margin:6px 0;font-size:10.5px;">${ih}</div><div style="font-size:12.5px;font-weight:bold;text-align:right;">TOTAL: ${rp(w.total)}</div>${oi}<div style="text-align:center;margin-top:8px;font-size:10.5px;">Status: ${w.paid?'LUNAS':'BELUM BAYAR'}<br/>Terima kasih!</div>`;
+      window.print();
+    }
+    function waNota(no){
+      const w=db.workOrders.find(x=>x.woNo===no);if(!w)return;
+      let p=(w.phone||'').replace(/[^0-9]/g,'');if(p.startsWith('0'))p='62'+p.slice(1);
+      const r=w.items.map(i=>`- ${i.name} (${i.qty}x): ${rp(i.price*i.qty)}`).join('%0A');
+      let o='';if(w.nextOilDate||w.nextOilKm){o='%0A%0A*Pengingat Ganti Oli:*';if(w.nextOilDate)o+='%0A- Tgl: '+w.nextOilDate;if(w.nextOilKm)o+='%0A- Target KM: '+Number(w.nextOilKm).toLocaleString('id-ID')+' km';}
+      const txt=`*NOTA SERVIS - ${db.profile.name}*%0ANo: ${w.woNo}%0AKendaraan: ${w.plat} (${w.vehicle})%0APelanggan: ${w.customer}%0A%0A*Rincian:*%0A${r}%0A%0A*Total: ${rp(w.total)}*%0AStatus: ${w.paid?'LUNAS':'Belum Bayar'}${o}`;
+      window.open(p?`https://wa.me/${p}?text=${txt}`:`https://wa.me/?text=${txt}`,'_blank');
+    }
+    function waOil(no){
+      const w=db.workOrders.find(x=>x.woNo===no);if(!w)return;
+      let p=(w.phone||'').replace(/[^0-9]/g,'');if(p.startsWith('0'))p='62'+p.slice(1);
+      const txt=`Halo *${w.customer}*, kami dari *${db.profile.name}* mengingatkan jadwal ganti oli untuk *${w.plat} (${w.vehicle})*:%0A${w.nextOilDate?'- Jadwal: *'+w.nextOilDate+'*%0A':''}${w.nextOilKm?'- Target KM: *'+Number(w.nextOilKm).toLocaleString('id-ID')+' km*%0A':''}Silakan mampir ke bengkel kami agar kendaraan tetap prima. Terima kasih!`;
+      window.open(p?`https://wa.me/${p}?text=${txt}`:`https://wa.me/?text=${txt}`,'_blank');
+    }
+    function renderHist(){
+      const q=(document.getElementById('qPlat').value||'').trim().toUpperCase();
+      const f=db.workOrders.filter(w=>!q||w.plat.includes(q)||w.vehicle.toUpperCase().includes(q)||w.customer.toUpperCase().includes(q));
+      document.getElementById('tHist').innerHTML=f.length?f.map(w=>{
+        const r=w.items.map(i=>`${i.name} (${i.qty}x)`).join(', ');
+        const ob=(w.nextOilDate||w.nextOilKm)?`<span class="pl po">Oli: ${w.nextOilDate||'-'} ${w.nextOilKm?'('+Number(w.nextOilKm).toLocaleString('id-ID')+' km)':''}</span>`:'-';
+        return `<tr><td><strong>${w.woNo}</strong><br/><small style="color:var(--mt);">${w.date}</small></td><td><strong>${w.plat}</strong><br/><small style="color:var(--mt);">${w.vehicle}</small></td><td>${w.customer}<br/><small style="color:var(--mt);">${w.phone||'-'}</small></td><td>${w.kmNow?'KM: <strong>'+Number(w.kmNow).toLocaleString('id-ID')+'</strong><br/>':''}${ob}</td><td><strong>${w.complaint}</strong><br/><small style="color:var(--mt);">${r}</small></td><td><button class="btn bsm" style="background:#25D366;" onclick="waOil('${w.woNo}')">Pengingat WA</button></td></tr>`;
+      }).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--mt);">Belum ada riwayat.</td></tr>';
+    }
+    document.getElementById('fProf').onsubmit=e=>{
+      e.preventDefault();
+      db.profile.name=document.getElementById('pName').value.trim();
+      db.profile.address=document.getElementById('pAddr').value.trim();
+      db.profile.mechanics=document.getElementById('pMech').value.split(',').map(x=>x.trim()).filter(Boolean);
+      save();alert('Profil disimpan!');
+    };
+    function expJson(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='backup-amanda-auto-gallery.json';a.click();}
+    function impJson(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(d.catalog&&d.workOrders){db=d;save();alert('Backup dipulihkan!');}}catch(err){alert('File tidak valid');}};r.readAsText(f);}
+    function expCsv(){
+      let c='No WO,Tanggal,Plat,Kendaraan,Pelanggan,Mekanik,KM,Jadwal Oli,Target KM Oli,Total,Status\n';
+      db.workOrders.forEach(w=>{c+=`"${w.woNo}","${w.date}","${w.plat}","${w.vehicle}","${w.customer}","${w.mechanic}","${w.kmNow||'-'}","${w.nextOilDate||'-'}","${w.nextOilKm||'-'}",${w.total},"${w.paid?'Lunas':'Belum'}"\n`;});
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download='laporan-amanda-auto-gallery.csv';a.click();
+    }
+    function render(){
+      document.getElementById('sideName').innerText=db.profile.name;
+      document.getElementById('pName').value=db.profile.name;
+      document.getElementById('pAddr').value=db.profile.address;
+      document.getElementById('pMech').value=db.profile.mechanics.join(', ');
+      document.getElementById('sWork').innerText=db.workOrders.filter(w=>w.status==='Dikerjakan').length;
+      document.getElementById('sDone').innerText=db.workOrders.filter(w=>w.paid).length;
+      document.getElementById('sPart').innerText=db.catalog.filter(c=>c.type==='part').reduce((a,b)=>a+(b.stock||0),0);
+      document.getElementById('sRev').innerText=rp(db.workOrders.filter(w=>w.paid).reduce((a,b)=>a+b.total,0));
+      document.getElementById('wMech').innerHTML=db.profile.mechanics.map(m=>`<option value="${m}">${m}</option>`).join('');
+      document.getElementById('selCat').innerHTML=db.catalog.map(c=>`<option value="${c.id}">${c.type==='part'?c.name+' - '+rp(c.price)+' (Stok:'+c.stock+')':'[Jasa] '+c.name+' - '+rp(c.price)}</option>`).join('');
+      let dH='',wH='',kH='';
+      db.workOrders.forEach(w=>{
+        const sb=w.status==='Dikerjakan'?'<span class="pl pw">Dikerjakan</span>':'<span class="pl pd">Selesai</span>';
+        const r=w.items.map(i=>`${i.name} (${i.qty}x)`).join(', ');
+        dH+=`<tr><td><strong>${w.woNo}</strong></td><td><strong>${w.plat}</strong><br/><small style="color:var(--mt);">${w.vehicle}</small></td><td>${w.customer}</td><td>${w.mechanic}</td><td><strong>${rp(w.total)}</strong></td><td>${sb}</td></tr>`;
+        wH+=`<tr><td><strong>${w.woNo}</strong></td><td><strong>${w.plat}</strong><br/><small style="color:var(--mt);">${w.vehicle} (${w.customer})</small></td><td><strong>${w.complaint}</strong><br/><small style="color:var(--mt);">${r}</small></td><td>${w.mechanic}</td><td><strong>${rp(w.total)}</strong></td><td>${sb}</td><td style="display:flex;gap:5px;">${w.status==='Dikerjakan'?`<button class="btn bsm bok" onclick="doneWo('${w.woNo}')">Selesai</button>`:''}<button class="btn bsm ber" onclick="delWo('${w.woNo}')">Hapus</button></td></tr>`;
+        kH+=`<tr><td><strong>${w.woNo}</strong></td><td><strong>${w.plat}</strong> - ${w.customer}<br/><small style="color:var(--mt);">${w.vehicle}</small></td><td>${r}</td><td><strong>${rp(w.total)}</strong></td><td>${w.paid?'<span class="pl pd">Lunas</span>':'<span class="pl pw">Belum Bayar</span>'}</td><td style="display:flex;gap:5px;flex-wrap:wrap;">${w.paid?'':`<button class="btn bsm bok" onclick="payWo('${w.woNo}')">Lunas</button>`}<button class="btn bsm bol" onclick="printNota('${w.woNo}')">Nota</button><button class="btn bsm" style="background:#25D366;" onclick="waNota('${w.woNo}')">WA</button></td></tr>`;
+      });
+      document.getElementById('tDash').innerHTML=dH;
+      document.getElementById('tWo').innerHTML=wH;
+      document.getElementById('tKasir').innerHTML=kH;
+      document.getElementById('tCat').innerHTML=db.catalog.map(c=>`<tr><td>${c.id}</td><td>${c.type==='part'?'<span class="pl pp">Sparepart</span>':'<span class="pl ps">Jasa</span>'}</td><td><strong>${c.name}</strong></td><td>${rp(c.price)}</td><td>${c.type==='part'?(c.stock<=5?`<span class="pl plw">${c.stock}</span>`:`<strong>${c.stock}</strong>`):'-'}</td><td>${c.type==='part'?`<button class="btn bsm bol" onclick="addStk('${c.id}')">+ Stok</button>`:'-'}</td></tr>`).join('');
+      renderHist();
+    }
+    setInterval(()=>{document.getElementById('clk').innerText=db.profile.name+' • '+new Date().toLocaleTimeString('id-ID');},1000);
+    setOilDef();renderDraft();render();
+  </script>
+ <!-- BANNER DEMO 9 DETIK + HITUNG MUNDUR + TOMBOL TUTUP MANUAL + TOMBOL MELAYANG -->
+<div id="demoBannerOverlay" style="position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:9999; display:flex; align-items:center; justify-content:center; padding:18px; transition:opacity 0.4s ease;">
+  <div style="background:#ffffff; width:100%; max-width:390px; border-radius:18px; padding:26px 20px; text-align:center; box-shadow:0 14px 34px rgba(0,0,0,0.3); font-family:sans-serif; position:relative;">
+    <div style="display:inline-block; background:#fef3c7; color:#92400e; font-size:13px; font-weight:800; padding:6px 14px; border-radius:999px; margin-bottom:12px; letter-spacing:0.5px;">
+      ⚠️ INFORMASI APLIKASI DEMO
+    </div>
+    <h3 style="margin:0 0 10px; font-size:21px; font-weight:800; color:#111827; line-height:1.25;">
+      Versi Demo Uji Coba
+    </h3>
+    <p style="margin:0 0 18px; font-size:15.5px; font-weight:600; line-height:1.5; color:#1f2937;">
+      Aplikasi demo ini berbentuk <strong style="color:#b45309; font-weight:800;">versi web</strong>. Jika Anda beli, akan kami kirimkan <strong style="color:#15803d; font-weight:800;">file APK</strong> (dengan nama usaha Anda) yang bisa langsung diunduh dan dijalankan <strong style="color:#b45309; font-weight:800;">tanpa kuota internet</strong>.
+    </p>
+    <button type="button" onclick="bukaWaDemo()" style="width:100%; border:none; cursor:pointer; background:#16a34a; color:#ffffff; font-weight:700; font-size:16px; padding:13px 18px; border-radius:12px; margin-bottom:10px; box-shadow:0 4px 10px rgba(22,163,74,0.3);">
+      💬 Hubungi Amanda Studio
+    </button>
+    <button type="button" onclick="tutupBannerDemo()" style="width:100%; border:1px solid #d1d5db; cursor:pointer; background:#f9fafb; color:#374151; font-weight:700; font-size:14px; padding:10px 16px; border-radius:12px; margin-bottom:12px;">
+      Tutup Sekarang
+    </button>
+    <div style="font-size:13px; font-weight:700; color:#4b5563;">
+      Menutup otomatis dalam <span id="demoCountdown" style="color:#dc2626; font-weight:800;">9</span> detik...
+    </div>
+  </div>
+</div>
+
+<!-- TOMBOL KECIL MELAYANG -->
+<button type="button" id="floatingDemoCta" onclick="bukaWaDemo()" style="display:none; cursor:pointer; position:fixed; bottom:66px; right:12px; z-index:9998; background:#111827; color:#ffffff; font-family:sans-serif; font-size:12px; font-weight:700; padding:9px 14px; border-radius:999px; box-shadow:0 4px 12px rgba(0,0,0,0.28); align-items:center; gap:7px; border:1px solid rgba(255,255,255,0.2);">
+  <span style="display:inline-block; width:9px; height:9px; background:#22c55e; border-radius:50%;"></span>
+  Buat Aplikasi Seperti Ini
+</button>
+
+<script>
+  let demoTimerInterval = null;
+
+  function bukaWaDemo() {
+    const nomorWa = '6289602682476';
+    const namaApp = document.title || window.location.hostname;
+    const pesan = encodeURIComponent('Halo Amanda Studio, saya tertarik membeli versi APK dari demo: ' + namaApp);
+    const domainWa = 'wa' + '.me';
+    window.open('https://' + domainWa + '/' + nomorWa + '?text=' + pesan, '_blank');
+  }
+
+  function tutupBannerDemo() {
+    if (demoTimerInterval) {
+      clearInterval(demoTimerInterval);
+      demoTimerInterval = null;
+    }
+    const banner = document.getElementById('demoBannerOverlay');
+    const floatingBtn = document.getElementById('floatingDemoCta');
+    if (banner) {
+      banner.style.opacity = '0';
+      setTimeout(function() {
+        banner.style.display = 'none';
+        if (floatingBtn) floatingBtn.style.display = 'flex';
+      }, 400);
+    }
+  }
+
+  (function() {
+    let sisaDetik = 9;
+    const teksDetik = document.getElementById('demoCountdown');
+
+    demoTimerInterval = setInterval(function() {
+      sisaDetik--;
+      if (teksDetik && sisaDetik > 0) {
+        teksDetik.textContent = sisaDetik;
+      }
+      if (sisaDetik <= 0) {
+        tutupBannerDemo();
+      }
+    }, 1000);
+  })();
+</script>
+<!-- AKHIR BANNER & TOMBOL MELAYANG -->
+
+</body>
+</html>
