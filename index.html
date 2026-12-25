@@ -1508,7 +1508,7 @@ function closeDescModal() {
           "name": app.name,
           "operatingSystem": "Android",
           "applicationCategory": app.category,
-          "description": (app.fullDesc || app.desc).replace(/<[^>]*>?/gm, ' ').trim(),
+          "description": (app.fullDesc || app.desc || app.description || '').replace(/<[^>]*>?/gm, ' ').trim(),
           "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": app.rating,
