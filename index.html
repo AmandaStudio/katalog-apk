@@ -941,7 +941,7 @@ function openDescModal(index) {
   if (!app) return;
 
   document.getElementById('descModalTitle').innerText = app.name;
-  document.getElementById('descModalBody').innerHTML = app.fullDesc || app.desc;
+  document.getElementById('descModalBody').innerHTML = app.fullDesc || app.desc || app.description || '';
   document.getElementById('descModal').style.display = 'flex';
 }
 
