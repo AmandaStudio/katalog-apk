@@ -1,1 +1,2141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>100 Solusi & Servis Yamaha NMAX</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --warning: #d97706;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #cbd5e1;
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg);
+      min-height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      padding-bottom: 60px;
+      position: relative;
+    }
+
+    @media (min-width: 500px) {
+      .app-container {
+        margin: 16px auto;
+        min-height: calc(100vh - 32px);
+        border-radius: 28px;
+        border: 8px solid #0f172a;
+        overflow: hidden;
+      }
+      .footer-marquee {
+        bottom: 24px;
+        max-width: 464px;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+      }
+    }
+    header {
+      position: relative;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 58, 138, 0.88), rgba(29, 78, 216, 0.84));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 20px 16px 16px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
+      overflow: hidden;
+    }
+
+    .header-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    header h1 { font-size: 1.25rem; font-weight: 800; color: #ffffff; }
+    header p { font-size: 0.8rem; color: #dbeafe; font-weight: 500; }
+
+    .search-box { position: relative; z-index: 2; }
+    .search-box input {
+      width: 100%;
+      padding: 11px 86px 11px 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 0.9rem;
+      outline: none;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    /* Tombol X Tutup Mencolok Berdenyut */
+    .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.65);
+      animation: btnPulse 1.1s infinite ease-in-out;
+    }
+
+    @keyframes btnPulse {
+      0%, 100% { transform: translateY(-50%) scale(1); box-shadow: 0 0 6px rgba(239, 68, 68, 0.6); }
+      50% { transform: translateY(-50%) scale(1.08); box-shadow: 0 0 14px rgba(239, 68, 68, 0.95); }
+    }
+
+    /* Pemisah Generasi: Semua | NMAX Old | NMAX New */
+    .gen-switch {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px 4px;
+    }
+
+    .gen-btn {
+      flex: 1;
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .gen-btn.active {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Kotak Persegi Kategori Komponen Berwarna Beda */
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 16px 6px;
+      scrollbar-width: none;
+    }
+    .filter-scroll::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .cat-all { background: #e2e8f0; color: #1e293b; border-color: #cbd5e1; }
+    .cat-all.active { background: #1e293b; color: #ffffff; }
+
+    .cat-mesin { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+    .cat-mesin.active { background: #dc2626; color: #ffffff; }
+
+    .cat-cvt { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .cat-cvt.active { background: #d97706; color: #ffffff; }
+
+    .cat-kelistrikan { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+    .cat-kelistrikan.active { background: #7e22ce; color: #ffffff; }
+
+    .cat-kaki { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .cat-kaki.active { background: #15803d; color: #ffffff; }
+
+    .cat-sensor { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+    .cat-sensor.active { background: #0284c7; color: #ffffff; }
+    .tabs {
+      display: flex;
+      padding: 8px 16px;
+      gap: 10px;
+      border-bottom: 1px solid #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 7px;
+      border: none;
+      background: transparent;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: #1e3a8a;
+      border-bottom-color: #1d4ed8;
+    }
+
+    .content-list {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #1d4ed8;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .card:active { transform: scale(0.98); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      gap: 6px;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-gen {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .gen-old { background: #1e293b; color: #f8fafc; }
+    .gen-new { background: #2563eb; color: #ffffff; }
+
+    .badge-brand {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 0.96rem;
+      margin-bottom: 5px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    /* Animasi Judul Berdenyut Saat Hasil Pencarian Muncul */
+    .title-pulse {
+      display: inline-block;
+      animation: titleHeartbeat 1.15s infinite ease-in-out;
+      transform-origin: left center;
+    }
+
+    @keyframes titleHeartbeat {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.035); opacity: 0.78; }
+    }
+
+    .card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* Kotak Rating Play Store */
+    .rate-box {
+      margin: 6px 16px 14px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .rate-box h4 { font-size: 0.92rem; color: #1e3a8a; margin-bottom: 4px; }
+    .rate-box p { font-size: 0.78rem; color: #475569; margin-bottom: 10px; }
+    .btn-rate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #1d4ed8;
+      color: white;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(29, 78, 216, 0.25);
+    }
+
+    .load-more-btn {
+      margin: 6px 16px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #1d4ed8;
+      background: white;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-reset-empty {
+      margin-top: 12px;
+      padding: 9px 18px;
+      background: #1d4ed8;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    /* Modal Detail */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-sheet {
+      background: white;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-title { font-size: 1.1rem; margin-bottom: 8px; line-height: 1.35; }
+    .cause-box {
+      background: #fffbeb;
+      border-left: 4px solid var(--warning);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      color: #78350f;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .step-num {
+      background: #1d4ed8;
+      color: white;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .btn-action {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-save { background: #e2e8f0; color: var(--text); }
+    .btn-save.saved { background: #fef08a; color: #854d0e; }
+    .btn-wa { background: #16a34a; color: white; }
+
+    /* Tab Pengembang */
+    .dev-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #bfdbfe;
+      text-align: center;
+    }
+    .dev-card h3 { font-size: 1.15rem; margin-bottom: 6px; color: #1e3a8a; }
+    .dev-card p { font-size: 0.85rem; color: #475569; line-height: 1.5; margin-bottom: 16px; }
+    .btn-dev-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #16a34a;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    /* Footer Running Text Diperlambat (22s) + CMYK Shimmer */
+    .footer-marquee {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 9px 0;
+      font-size: 0.78rem;
+      overflow: hidden;
+      white-space: nowrap;
+      z-index: 50;
+      border-top: 2px solid #2563eb;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scrollLeft 22s linear infinite;
+    }
+
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .cmyk-shimmer {
+      font-weight: 800;
+      background: linear-gradient(90deg, #00ffff 0%, #ff00ff 25%, #ffff00 50%, #ffffff 60%, #00ffff 75%, #ff00ff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: cmykShine 2.5s linear infinite;
+    }
+
+    @keyframes cmykShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <header>
+    <!-- Siluet Transparan Motor Yamaha NMAX (Maxi Scooter) -->
+    <svg viewBox="0 0 240 130" fill="none" style="position: absolute; right: -8px; top: 4px; width: 175px; height: 100px; pointer-events: none; opacity: 0.24; z-index: 1;">
+      <!-- Roda Belakang & Depan -->
+      <circle cx="48" cy="96" r="24" stroke="#ffffff" stroke-width="6" fill="#0f172a" fill-opacity="0.4"/>
+      <circle cx="48" cy="96" r="10" stroke="#ffffff" stroke-width="2.5"/>
+      <circle cx="192" cy="96" r="24" stroke="#ffffff" stroke-width="6" fill="#0f172a" fill-opacity="0.4"/>
+      <circle cx="192" cy="96" r="10" stroke="#ffffff" stroke-width="2.5"/>
+      <!-- Bodi Maxi NMAX, Jok Bertingkat & Dek Tengah -->
+      <path d="M26 74 L58 64 L96 64 L112 82 L144 82 L156 46 L186 58 L194 84 L168 88 L142 94 L94 94 L66 84 Z" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Visor Windshield Depan & Stang -->
+      <path d="M156 46 L172 18 L184 22 L176 52 Z" fill="#ffffff" fill-opacity="0.35" stroke="#ffffff" stroke-width="2.5"/>
+      <!-- Shockbreaker & Knalpot -->
+      <line x1="66" y1="68" x2="52" y2="92" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M72 90 L34 84" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      <line x1="172" y1="54" x2="190" y2="92" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>
+
+    <div class="header-top">
+      <div>
+        <h1>🛵 100 Solusi Yamaha NMAX</h1>
+        <p>Panduan Servis Mandiri NMAX Old &amp; NMAX New</p>
+      </div>
+      <span id="totalBadge" style="font-size: 0.72rem; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px;">100 Solusi</span>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Cari masalah NMAX (cth: kode 12, gredek, VVA, Y-Connect)...">
+      <button type="button" class="clear-search-btn" id="clearSearchBtn" onclick="resetSearch()">✕ Tutup</button>
+    </div>
+  </header>
+
+  <!-- Pemisah Kategori Generasi: Semua | NMAX Old | NMAX New -->
+  <div class="gen-switch" id="genFilter">
+    <button class="gen-btn active" data-gen="Semua">Semua (100)</button>
+    <button class="gen-btn" data-gen="NMAX Old">🏍️ NMAX Old (50)</button>
+    <button class="gen-btn" data-gen="NMAX New">🚀 NMAX New (50)</button>
+  </div>
+
+  <!-- Kotak Kategori Komponen Warna-Warni -->
+  <div class="filter-scroll" id="catFilter">
+    <button class="cat-btn cat-all active" data-cat="Semua">Semua Bagian</button>
+    <button class="cat-btn cat-mesin" data-cat="Mesin & VVA">Mesin &amp; VVA</button>
+    <button class="cat-btn cat-cvt" data-cat="CVT & Tarikan">CVT &amp; Tarikan</button>
+    <button class="cat-btn cat-kelistrikan" data-cat="Kelistrikan & Aki">Kelistrikan &amp; Aki</button>
+    <button class="cat-btn cat-kaki" data-cat="Kaki-Kaki & Rem">Kaki-Kaki &amp; Rem</button>
+    <button class="cat-btn cat-sensor" data-cat="Kode Error & Fitur">Kode Error &amp; Fitur</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabAll" onclick="switchTab('all')">Solusi (<span id="countAll">0</span>)</button>
+    <button class="tab-btn" id="tabSaved" onclick="switchTab('saved')">⭐ Simpan (<span id="countSaved">0</span>)</button>
+    <button class="tab-btn" id="tabDev" onclick="switchTab('dev')">ℹ️ Pengembang</button>
+  </div>
+
+  <div class="content-list" id="problemList"></div>
+  <button class="load-more-btn" id="loadMoreBtn" onclick="loadMore()" style="display:none;">Tampilkan Lebih Banyak ↓</button>
+
+  <div class="content-list" id="devSection" style="display:none;">
+    <div class="dev-card">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">💻</div>
+      <h3><span class="cmyk-shimmer" style="font-size: 1.3rem;">AmandaStudio</span></h3>
+      <p style="font-size: 0.78rem; color: #1d4ed8; font-weight: 700; margin-bottom: 10px;">Bekasi • Jasa Pembuatan Aplikasi Android &amp; Web</p>
+      <p>
+        Aplikasi <strong>100 Solusi Yamaha NMAX</strong> dikembangkan oleh <strong>AmandaStudio</strong> untuk membantu pengendara dan mekanik memahami perawatan NMAX Old (2015–2019) maupun NMAX New / Connected / Turbo.<br><br>
+        Ingin membuat aplikasi Android kustom untuk bengkel, toko sparepart, kasir, atau usaha Anda? Hubungi kami via WhatsApp:
+      </p>
+      <a href="https://wa.me/6289602682476?text=Halo%20Amanda%20Studio%2C%20saya%20ingin%20bertanya%20tentang%20Jasa%20Pembuatan%20Aplikasi." target="_blank" class="btn-dev-wa">
+        💬 Hubungi WhatsApp AmandaStudio
+      </a>
+    </div>
+  </div>
+
+  <div class="rate-box">
+    <h4>⭐ Suka dengan aplikasi ini?</h4>
+    <p>Berikan rating di Play Store agar kami terus semangat memperbarui panduan!</p>
+    <a href="https://google.com" target="_blank" class="btn-rate">
+      ⭐⭐⭐⭐⭐ Berikan Rating di Play Store
+    </a>
+  </div>
+
+  <div class="footer-marquee">
+    <div class="marquee-track">
+      ✨ Aplikasi ini dikembangkan oleh <span class="cmyk-shimmer">AmandaStudio</span> • Suka dengan aplikasi ini? Berikan rating di Play Store ✨
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-top">
+      <div class="badge-group">
+        <span class="badge-gen" id="modalGen">NMAX</span>
+        <span class="badge-brand" id="modalBrand">KOMPONEN</span>
+      </div>
+      <button class="close-btn" onclick="hideModal()">✕</button>
+    </div>
+    <h2 class="modal-title" id="modalTitle">Judul</h2>
+    <div class="cause-box" id="modalCause">Penyebab</div>
+    <ul class="step-list" id="modalSteps"></ul>
+    <div class="modal-actions">
+      <button class="btn-action btn-save" id="btnBookmark" onclick="toggleBookmark()">☆ Simpan</button>
+      <button class="btn-action btn-wa" onclick="shareWhatsApp()">📲 Bagikan WA</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const solutionsData = [
+  // ==================== BAGIAN 26-30: NMAX OLD (1 - 7) ====================
+  {
+    id: 1,
+    gen: "NMAX Old",
+    cat: "CVT & Tarikan",
+    title: "CVT NMAX Old Gredek / Bergetar Keras Saat Tarikan Awal",
+    summary: "Membersihkan tumpukan debu kampas ganda dan mangkok kopling CVT.",
+    cause: "Debu kampas ganda menumpuk di dalam mangkok kopling dan permukaan kampas mengeras (glazing).",
+    steps: [
+      "Buka cover CVT menggunakan kunci T8 dan kunci mur pulley ukuran 17mm/22mm.",
+      "Bersihkan bagian dalam mangkok ganda (clutch housing) dengan cairan pembersih rem (brake cleaner) atau amplas halus.",
+      "Amplas tipis permukaan sepatu kampas ganda agar daya cengkeram kembali kesat.",
+      "Semprot seluruh area dalam bak CVT dengan angin kompresor sebelum dipasang kembali."
+    ]
+  },
+  {
+    id: 2,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "Suara Mesin NMAX Old Kasar / Kemrosok di Bagian Blok Head (Tensioner)",
+    summary: "Memeriksa dan mengganti setelan keteng (tensioner) NMAX Old yang lemah.",
+    cause: "Per di dalam tensioner rantai keteng NMAX Old lemah sehingga rantai keteng kendor.",
+    steps: [
+      "Dengarkan sumber suara di sisi kanan blok silinder saat mesin langsam (idle).",
+      "Lepas baut penutup tengah tensioner, coba putar searah jarum jam dengan obeng min kecil untuk mengecek tekanan per.",
+      "Ganti unit tensioner otomatis dengan part original kode 2DP atau tensioner manual jika per sudah lemah."
+    ]
+  },
+  {
+    id: 3,
+    gen: "NMAX Old",
+    cat: "Kelistrikan & Aki",
+    title: "Aki NMAX Old Sering Tekor / Cepat Habis Meski Jarang Dipakai",
+    summary: "Mengecek arus bocor pada kiprok (regulator) dan sakelar lampu.",
+    cause: "Kiprok (rectifier) mulai melemah atau ada aksesori tambahan yang menyedot arus saat kontak OFF.",
+    steps: [
+      "Ukur tegangan aki saat mesin mati (normal 12,4V – 12,8V) dan saat mesin digas 5.000 RPM (normal 13,8V – 14,5V).",
+      "Jika tegangan pengisian di bawah 13,5V saat digas, periksa soket kiprok dari kotoran atau ganti kiprok.",
+      "Lepas sementara jalur aksesori tambahan (lampu tembak/alarm) untuk mengecek kebocoran arus."
+    ]
+  },
+  {
+    id: 4,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "VVA (Variable Valve Actuation) NMAX Old Tidak Aktif di 6.000 RPM",
+    summary: "Membersihkan soket solenoid VVA dan mengecek pin aktuator noken as.",
+    cause: "Kabel solenoid VVA putus/kotor atau selongsong pin VVA macet karena kerak oli.",
+    steps: [
+      "Periksa kabel dan soket solenoid VVA di sisi kiri head silinder dari gigitan tikus atau korosi.",
+      "Buka solenoid VVA (kunci 10mm), bersihkan ujung pin penekan dengan cairan pembersih.",
+      "Pastikan indikator 'VVA' di speedometer menyala saat putaran mesin melewati 6.000 RPM."
+    ]
+  },
+  {
+    id: 5,
+    gen: "NMAX Old",
+    cat: "Kaki-Kaki & Rem",
+    title: "Shockbreaker Belakang NMAX Old Terasa Sangat Keras dan Mantul",
+    summary: "Menyetel preload per (khusus versi Sub-Tank) atau menyetel ulang oli shock depan.",
+    cause: "Karakter suspensi bawaan NMAX generasi awal (2015-2017) cukup kaku untuk jalan bergelombang.",
+    steps: [
+      "Untuk NMAX Old 2018-2019 (tabung), putar ring setelan preload di bawah tabung ke posisi paling renggang (angka 1).",
+      "Periksa tekanan angin ban belakang agar tidak melebihi standar 36 psi.",
+      "Jika menggunakan versi 2015-2017 non-tabung, pertimbangkan mengganti shock tabung atau aftermarket."
+    ]
+  },
+  {
+    id: 6,
+    gen: "NMAX Old",
+    cat: "Kode Error & Fitur",
+    title: "Indikator 'OIL' Berkedip Terus di Speedometer NMAX Old Setelah Ganti Oli",
+    summary: "Cara mereset odometer pengingat ganti oli (Oil Trip) di speedometer NMAX Old.",
+    cause: "Pengingat jarak tempuh oli belum di-reset secara manual setelah penggantian oli.",
+    steps: [
+      "Putar kunci kontak ke posisi ON.",
+      "Tekan tombol 'SELECT' di speedometer berulang kali hingga layar berpindah ke mode 'OIL TRIP'.",
+      "Tekan dan tahan tombol 'RESET' selama 3-5 detik hingga angka trip oli berkedip.",
+      "Lepas tombol 'RESET', lalu tekan dan tahan kembali tombol 'RESET' selama 3 detik hingga angka berubah menjadi 0.0."
+    ]
+  },
+  {
+    id: 7,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "Oli Mesin NMAX Old Cepat Berkurang / Vampir Oli",
+    summary: "Mengecek kondisi ring piston, seal klep, dan jadwal penggantian oli.",
+    cause: "Ring seher mulai aus pada kilometer tinggi atau penguapan oli akibat suhu tinggi.",
+    steps: [
+      "Periksa dipstick oli setiap menempuh jarak 1.500 km.",
+      "Cek apakah keluar asap putih tipis dari knalpot saat mesin pertama kali dipanaskan pagi hari.",
+      "Gunakan oli dengan kekentalan 10W-40 full synthetic dan ganti rutin setiap 2.000–2.500 km."
+    ]
+  },
+  // ==================== BAGIAN 31-35: NMAX OLD (8 - 14) ====================
+  {
+    id: 8,
+    gen: "NMAX Old",
+    cat: "Kode Error & Fitur",
+    title: "Speedometer NMAX Old Sunburn / Layar LCD Buram & Tinta Meluber",
+    summary: "Mengganti lapisan polarizer film pada LCD speedometer NMAX Old.",
+    cause: "Paparan sinar matahari langsung terus-menerus merusak lapisan polarizer LCD.",
+    steps: [
+      "Buka batok kepala dan lepaskan unit speedometer dari dudukan.",
+      "Buka sekrup belakang rumah speedometer dan kelupas lapisan polarizer lama yang terbakar dengan hati-hati.",
+      "Bersihkan sisa lem menggunakan cairan pembersih lem/minyak kayu putih.",
+      "Tempelkan stiker polarizer baru dengan sudut kemiringan yang pas hingga angka tampil tajam kembali."
+    ]
+  },
+  {
+    id: 9,
+    gen: "NMAX Old",
+    cat: "Kelistrikan & Aki",
+    title: "Dynamo Starter NMAX Old Bunyi 'Cetek-Cetek' Saja Saat Ditekan",
+    summary: "Memeriksa tegangan aki, relay starter, dan arang (brush) dinamo starter.",
+    cause: "Arang dinamo starter (carbon brush) habis atau relay starter kotor.",
+    steps: [
+      "Pastikan tegangan aki minimal 12,4V dan lampu utama menyala terang.",
+      "Ketuk pelan bodi dinamo starter di atas crankcase menggunakan gagang obeng sambil menekan tombol starter.",
+      "Jika motor langsung menyala setelah diketuk, segera ganti carbon brush dinamo starter."
+    ]
+  },
+  {
+    id: 10,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "Air Radiator NMAX Old Cepat Habis dan Mesin Overheat",
+    summary: "Mengecek kebocoran seal water pump dan tutup radiator.",
+    cause: "Seal mekanis water pump aus sehingga air radiator bercampur oli atau menetes.",
+    steps: [
+      "Periksa kaca intip oli mesin; jika oli berubah warna menjadi putih susu (kopi susu), seal water pump bocor.",
+      "Cek lubang pembuangan kecil di bawah rumah water pump apakah ada tetesan coolant.",
+      "Ganti seal water pump set beserta bearing-nya dan kuras air radiator dengan coolant baru."
+    ]
+  },
+  {
+    id: 11,
+    gen: "NMAX Old",
+    cat: "CVT & Tarikan",
+    title: "Tarikan Atas NMAX Old Berat / Ngeden di Kecepatan 80 km/jam",
+    summary: "Memeriksa keausan roller, v-belt, dan per CVT.",
+    cause: "Roller sudah peyang (tidak bulat) atau V-Belt mulai melar/retak.",
+    steps: [
+      "Buka bak CVT dan periksa bentuk ke-6 butir roller (standar 13 gram).",
+      "Cek bagian dalam V-Belt apakah terdapat retakan pada gerigi karetnya.",
+      "Ganti roller yang peyang satu set dan lumasi jalur pin sliding sheave dengan gemuk khusus CVT."
+    ]
+  },
+  {
+    id: 12,
+    gen: "NMAX Old",
+    cat: "Kaki-Kaki & Rem",
+    title: "Komstir NMAX Old Bunyi 'Jeduk' Saat Melewati Polisi Tidur",
+    summary: "Menyetel ulang kekencangan mur komstir atau mengganti pelor/bearing.",
+    cause: "Mur pengikat komstir kendor atau mangkok pelor komstir sudah aus/berlekuk.",
+    steps: [
+      "Standar tengah motor, minta bantuan menekan bagian belakang agar roda depan terangkat.",
+      "Goyangkan garpu depan maju-mundur; jika terasa oblak, kencangkan mur komstir secukupnya.",
+      "Jika stang terasa berat atau menyangkut di tengah saat dibelokkan, ganti satu set komstir."
+    ]
+  },
+  {
+    id: 13,
+    gen: "NMAX Old",
+    cat: "Kelistrikan & Aki",
+    title: "Lampu Depan LED NMAX Old Mati Sebelah atau Redup Berkedip",
+    summary: "Memeriksa soket headlamp dan modul driver LED bawaan.",
+    cause: "Soket lampu kendor akibat getaran atau chip LED di dalam reflektor melemah.",
+    steps: [
+      "Buka cover depan bagian bawah visor untuk mengakses soket utama lampu depan.",
+      "Lepas soket, semprot dengan contact cleaner, lalu pasang kembali hingga mengunci rapat.",
+      "Jika tetap mati sebelah, periksakan modul driver LED ke spesialis lampu."
+    ]
+  },
+  {
+    id: 14,
+    gen: "NMAX Old",
+    cat: "Kode Error & Fitur",
+    title: "Muncul Kode Error 42 di Speedometer NMAX Old (Jarum Kecepatan Mati)",
+    summary: "Memperbaiki pembacaan sensor kecepatan (Speed Sensor) roda depan.",
+    cause: "Kabel sensor kecepatan putus/terjepit atau rotor magnet di tromol depan kotor/patah.",
+    steps: [
+      "Periksa jalur kabel sensor kecepatan dari kaliper/roda depan menuju ke atas batok.",
+      "Lepas baut sensor kecepatan di roda depan, bersihkan ujung magnet dari serpihan logam.",
+      "Periksa kondisi rotor magnet di dalam hub roda depan; ganti jika gigi magnetnya patah."
+    ]
+  },
+
+  // ==================== BAGIAN 36-40: NMAX OLD (15 - 21) ====================
+  {
+    id: 15,
+    gen: "NMAX Old",
+    cat: "Kaki-Kaki & Rem",
+    title: "Rem Belakang NMAX Old Bunyi Berdecit Keras Saat Ditekan",
+    summary: "Membersihkan kampas rem belakang dan melumasi pin kaliper.",
+    cause: "Debu kampas menumpuk di piringan cakram atau pin kaliper seret.",
+    steps: [
+      "Lepas kaliper rem belakang (2 baut kunci L bintang/12mm) dan keluarkan kampas rem.",
+      "Amplas tipis permukaan kampas rem dan buat alur miring pada tepian kampas.",
+      "Bersihkan pin kaliper dan beri sedikit gemuk silikon (silicone grease) agar kaliper bergerak bebas."
+    ]
+  },
+  {
+    id: 16,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "NMAX Old Susah Hidup di Pagi Hari / Mesin Dingin (Brebet Awal)",
+    summary: "Membersihkan throttle body dan setel ulang celah busi / ISC.",
+    cause: "Kerak karbon menyumbat saluran udara langsam pada throttle body.",
+    steps: [
+      "Buka jok dan bagasi untuk mengakses throttle body.",
+      "Semprotkan cairan throttle body cleaner ke dalam lubang intake sambil membuka katup gas perlahan.",
+      "Bersihkan sensor ISC (Idle Speed Control) dengan kain lembut dan cek jarak elektroda busi (0,8 – 0,9 mm)."
+    ]
+  },
+  {
+    id: 17,
+    gen: "NMAX Old",
+    cat: "Kelistrikan & Aki",
+    title: "Klakson NMAX Old Suara Sember atau Tidak Bunyi Saat Stang Dibelokkan",
+    summary: "Memeriksa kabel massa klakson dan konektor di balik tameng depan.",
+    cause: "Kabel klakson tertarik saat stang dibelokkan penuh atau soket berkarat.",
+    steps: [
+      "Buka cover depan bawah lampu utama untuk melihat posisi klakson.",
+      "Cabut kedua soket kabel klakson, bersihkan karatnya, lalu jepit sedikit soket betina dengan tang agar mencengkeram kuat.",
+      "Pastikan kabel memiliki kelonggaran yang cukup saat stang dibelokkan ke kiri dan kanan."
+    ]
+  },
+  {
+    id: 18,
+    gen: "NMAX Old",
+    cat: "CVT & Tarikan",
+    title: "Muncul Suara Mendengung / Berisik dari Gardan Belakang NMAX Old",
+    summary: "Mengganti oli gardan dan memeriksa kondisi bearing rasio.",
+    cause: "Oli gardan kemasukan air akibat selang hawa sobek atau bearing gardan aus.",
+    steps: [
+      "Buka baut pembuangan oli gardan di bagian bawah gearbox belakang (kunci 12mm).",
+      "Jika oli yang keluar berwarna abu-abu keruh, segera ganti dengan 2 botol oli gardan Yamaha (150 ml).",
+      "Periksa kondisi selang pernapasan (breather hose) gardan agar tidak sobek."
+    ]
+  },
+  {
+    id: 19,
+    gen: "NMAX Old",
+    cat: "Kaki-Kaki & Rem",
+    title: "Seal Shock Depan NMAX Old Bocor / Rembes Oli di Tabung Bawah",
+    summary: "Mengganti seal debu, seal oli shock depan, dan mengecek baret pada as shock.",
+    cause: "Debu kering menempel di as shock menggores karet seal saat suspensi memantul.",
+    steps: [
+      "Periksa permukaan as shock depan dengan jari; jika ada baret dalam, as shock wajib diganti agar seal baru tidak bocor lagi.",
+      "Lepas roda depan dan tabung shock, keluarkan oli lama, lalu ganti seal oli & seal debu original.",
+      "Isi ulang oli shock depan sesuai takaran standar (sekitar 62–65 ml per tabung)."
+    ]
+  },
+  {
+    id: 20,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "Langsam / Idle NMAX Old Naik Turun Tidak Stabil (Gas Gantung)",
+    summary: "Membersihkan katup ISC (Idle Speed Control) dan reset ECU.",
+    cause: "Karet seal plunger ISC mengeras atau kotor oleh kerak karbon.",
+    steps: [
+      "Lepas sensor ISC di sisi throttle body (2 sekrup bintang/obeng plus).",
+      "Bersihkan ujung plunger karet dan lubang dudukannya menggunakan cairan pembersih injeksi.",
+      "Pasang kembali, nyalakan mesin tanpa menarik gas selama 10 menit agar ECU mengkalibrasi ulang putaran langsam."
+    ]
+  },
+  {
+    id: 21,
+    gen: "NMAX Old",
+    cat: "Kelistrikan & Aki",
+    title: "Lampu Sein NMAX Old Berkedip Cepat Sebelah atau Mati Total",
+    summary: "Memeriksa bohlam sein putus dan kondisi flasher relay.",
+    cause: "Salah satu bohlam lampu sein putus atau flasher kemasukan air.",
+    steps: [
+      "Nyalakan sein kiri dan kanan, periksa lampu depan dan belakang mana yang tidak menyala.",
+      "Ganti bohlam T10 yang putus dengan daya yang sama (10W).",
+      "Jika kedua sisi mati total, periksa sekering 'SIGNAL' di kotak sekering dekat aki."
+    ]
+  },
+  // ==================== BAGIAN 41-45: NMAX OLD (22 - 28) ====================
+  {
+    id: 22,
+    gen: "NMAX Old",
+    cat: "Kode Error & Fitur",
+    title: "Lampu Indikator ABS NMAX Old Menyala Terus Saat Motor Berjalan",
+    summary: "Memeriksa sensor roda ABS, tonjolan pulser, dan sekering ABS.",
+    cause: "Sensor ABS kotor oleh lumpur/serpihan besi atau kabel sensor putus.",
+    steps: [
+      "Bersihkan piringan kisi-kisi pulser ABS di roda depan dan belakang menggunakan sikat dan air bersih.",
+      "Periksa jarak celah antara ujung sensor ABS dengan piringan pulser (tidak boleh menyentuh atau terlalu jauh).",
+      "Periksa sekering ABS di kotak sekering dekat aki dan ukur tegangan aki (ABS tidak aktif jika aki drop di bawah 11V)."
+    ]
+  },
+  {
+    id: 23,
+    gen: "NMAX Old",
+    cat: "CVT & Tarikan",
+    title: "Bunyi Berdecit / Mengi dari Dalam CVT NMAX Old Saat Gas Dilepas",
+    summary: "Melumasi bearing pulley belakang dan mengecek sil puli.",
+    cause: "Gemuk (grease) di dalam bearing bambu dan bearing bola pulley belakang sudah kering.",
+    steps: [
+      "Buka bak CVT dan lepaskan unit pulley belakang (secondary sliding sheave).",
+      "Periksa putaran bearing di dalam corong pulley; jika terasa kasar, ganti bearing bambu & bearing bola.",
+      "Isi gemuk khusus CVT tahan panas (high-temp grease) secukupnya dan pastikan sil karet tidak sobek."
+    ]
+  },
+  {
+    id: 24,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "Bensin NMAX Old Terasa Sangat Boros Dari Biasanya",
+    summary: "Membersihkan filter udara, injektor, dan mengecek tekanan ban.",
+    cause: "Filter udara tersumbat debu pekat atau semprotan injektor tidak mengabut sempurna.",
+    steps: [
+      "Buka box filter udara di sisi kiri CVT (kunci obeng plus), ganti elemen filter jika sudah hitam pekat (jangan disemprot angin jika tipe basah/viscous).",
+      "Bersihkan lubang injektor menggunakan cairan injector cleaner.",
+      "Pastikan tekanan angin ban depan 29 psi dan belakang 33–36 psi."
+    ]
+  },
+  {
+    id: 25,
+    gen: "NMAX Old",
+    cat: "Kaki-Kaki & Rem",
+    title: "Handle Rem Depan / Belakang NMAX Old Terasa Dalam atau Ngempos",
+    summary: "Membuang angin palsu (bleeding) dan mengganti minyak rem DOT 4.",
+    cause: "Minyak rem sudah jenuh/mengandung uap air atau terdapat gelembung udara di selang rem.",
+    steps: [
+      "Buka tutup master rem di stang (obeng plus), pastikan minyak rem tidak kosong.",
+      "Kocok tuas rem beberapa kali lalu tahan, buka baut nepel pembuangan di kaliper (kunci 8mm) sebentar untuk mengeluarkan gelembung udara, lalu tutup kembali.",
+      "Kuras dan ganti dengan minyak rem baru spesifikasi DOT 4."
+    ]
+  },
+  {
+    id: 26,
+    gen: "NMAX Old",
+    cat: "Kelistrikan & Aki",
+    title: "Kunci Kontak NMAX Old Macet / Susah Diputar ke Posisi ON atau Buka Jok",
+    summary: "Membersihkan lubang anak kunci dan melumasi mekanisme shutter key.",
+    cause: "Debu dan air hujan masuk ke dalam silinder kunci kontak.",
+    steps: [
+      "Semprotkan cairan pembersih kontak elektrik (contact cleaner) atau pelumas grafit ke dalam lubang kunci.",
+      "Masukkan anak kunci dan putar perlahan ke kiri-kanan berulang kali (hindari memakai oli bekas yang mengundang debu).",
+      "Jika kabel pembuka jok macet, lumasi bagian pengait kunci jok di bawah behel belakang."
+    ]
+  },
+  {
+    id: 27,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "Knalpot NMAX Old Nembak-Nembak Saat Tutup Gas di Turunan",
+    summary: "Memeriksa kebocoran paking knalpot dan selang AIS.",
+    cause: "Paking leher knalpot bocor sehingga udara luar terhisap masuk dan membakar sisa bensin.",
+    steps: [
+      "Periksa kekencangan dua mur leher knalpot di bawah blok silinder (kunci 12mm).",
+      "Ganti paking knalpot (gasket exhaust) dengan yang baru jika sudah gepeng.",
+      "Periksa selang karet sistem AIS (Air Induction System) dari box filter ke head silinder agar tidak retak."
+    ]
+  },
+  {
+    id: 28,
+    gen: "NMAX Old",
+    cat: "Kode Error & Fitur",
+    title: "Tombol SELECT / RESET di Speedometer NMAX Old Keras / Tidak Berfungsi",
+    summary: "Membersihkan karet tombol dan switch mikro pada papan PCB speedometer.",
+    cause: "Karet tombol getas atau kaki switch di dalam speedometer berkarat.",
+    steps: [
+      "Buka unit speedometer dan lepaskan penutup karet tombol bagian atas.",
+      "Semprotkan contact cleaner pada tombol mikro (tactile switch) di papan sirkuit sambil ditekan-tekan.",
+      "Ganti karet penutup luar jika sudah robek agar air hujan tidak masuk."
+    ]
+  },
+
+  // ==================== BAGIAN 46-50: NMAX OLD (29 - 35) ====================
+  {
+    id: 29,
+    gen: "NMAX Old",
+    cat: "Kaki-Kaki & Rem",
+    title: "Roda Belakang NMAX Old Oblak / Goyang Saat Digerakkan ke Kiri-Kanan",
+    summary: "Memeriksa kekencangan mur as roda belakang dan bearing roda.",
+    cause: "Mur pengikat as roda belakang kendor atau bearing roda/swing arm aus.",
+    steps: [
+      "Standar tengah motor dan pegang ban belakang bagian atas dan bawah, lalu goyangkan ke kiri-kanan.",
+      "Periksa kekencangan mur as roda belakang ukuran 24mm.",
+      "Jika mur sudah kencang tetapi roda tetap goyang, ganti bearing roda pada lengan ayun (swing arm) kanan."
+    ]
+  },
+  {
+    id: 30,
+    gen: "NMAX Old",
+    cat: "CVT & Tarikan",
+    title: "V-Belt NMAX Old Putus di Jalan atau Muncul Indikator V-BELT Berkedip",
+    summary: "Mengganti sabuk V-Belt setiap 25.000 km dan mereset indikator V-BELT.",
+    cause: "Usia pakai V-Belt sudah melewati batas 25.000 km.",
+    steps: [
+      "Ganti V-Belt dengan kode part original 2DP-E7641-00.",
+      "Untuk mereset kedipan 'V-BELT': putar kontak ON, tekan tombol SELECT hingga muncul tulisan 'V-BELT TRIP'.",
+      "Tekan dan tahan tombol RESET selama 3-5 detik hingga berkedip, lepas, lalu tekan tahan lagi 3 detik hingga menjadi 0.0."
+    ]
+  },
+  {
+    id: 31,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "NMAX Old Mendadak Mati Saat Hujan Deras atau Melewati Genangan Air",
+    summary: "Mengeringkan cop busi (ignition coil cap) yang kemasukan air.",
+    cause: "Karet penutup cop busi getas sehingga air memicu kebocoran percikan api ke massa.",
+    steps: [
+      "Buka penutup dek tengah di bawah jok bagian depan.",
+      "Cabut cop busi dari kepala busi, keringkan bagian dalam karet dan keramik busi menggunakan kain kering.",
+      "Ganti cop busi dengan yang baru jika karet silnya sudah longgar."
+    ]
+  },
+  {
+    id: 32,
+    gen: "NMAX Old",
+    cat: "Kelistrikan & Aki",
+    title: "Sekering Utama / Sekering Lampu NMAX Old Sering Putus",
+    summary: "Mencari kabel terkelupas yang menempel ke rangka (korsleting).",
+    cause: "Kabel bodi terjepit dudukan jok atau bergesekan dengan rangka besi di area leher stang.",
+    steps: [
+      "Buka penutup aki di bagian pijakan kaki atau dek depan, periksa kotak sekering (fuse box).",
+      "Periksa jalur kabel utama di sekitar komstir/leher stang apakah ada isolasi yang terkelupas.",
+      "Ganti sekering dengan ukuran Ampere yang sesuai standar (7.5A / 10A / 15A / 20A) dan jangan menjumper dengan kawat."
+    ]
+  },
+  {
+    id: 33,
+    gen: "NMAX Old",
+    cat: "Kaki-Kaki & Rem",
+    title: "Stang NMAX Old Terasa Berat Sebelah atau Narik ke Satu Sisi",
+    summary: "Mengecek tekanan angin ban, kelurusan segitiga shock, dan oli shock depan.",
+    cause: "Volume oli shock depan kiri dan kanan tidak seimbang atau tekanan ban kurang.",
+    steps: [
+      "Periksa tekanan angin ban depan (standar 29 psi) dan pastikan ban tidak benjol/aus sebelah.",
+      "Kuras dan isi ulang oli kedua tabung shock depan dengan takaran volume yang sama persis."
+    ]
+  },
+  {
+    id: 34,
+    gen: "NMAX Old",
+    cat: "Kode Error & Fitur",
+    title: "Muncul Kode Error 12 di Speedometer NMAX Old (Crankshaft Position Sensor)",
+    summary: "Memeriksa soket kabel pulser / spul di bawah jok.",
+    cause: "Soket kabel spul/CKP NMAX Old terbakar/meleleh akibat panas arus pengisian atau kabel putus.",
+    steps: [
+      "Buka jok dan bagasi, periksa soket kabel spul/CKP berwarna putih di sisi kanan bawah.",
+      "Jika soket terlihat meleleh atau berkerak, potong dan sambung ulang kabel secara langsung dengan solder dan selongsong bakar.",
+      "Putar kontak ON-OFF 3 kali untuk mengecek apakah kode 12 hilang."
+    ]
+  },
+  {
+    id: 35,
+    gen: "NMAX Old",
+    cat: "CVT & Tarikan",
+    title: "NMAX Old Bergetar Kasar di Dek Kaki Saat Kecepatan Menengah",
+    summary: "Memeriksa kondisi karet engine mounting dan bos arm.",
+    cause: "Karet damper engine mounting sudah pecah atau getas.",
+    steps: [
+      "Standar tengah motor dan periksa posisi mesin apakah miring ke salah satu sisi.",
+      "Periksa kondisi karet bantalan engine mounting di bawah rangka tengah; ganti karet damper jika sudah retak."
+    ]
+  },
+  // ==================== BAGIAN 51-55: NMAX OLD (36 - 42) ====================
+  {
+    id: 36,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "Tarikan NMAX Old Mbrebet di Putaran Atas (Seperti Kehabisan Bensin)",
+    summary: "Membersihkan saringan (pampers) fuel pump di dalam tangki bensin.",
+    cause: "Filter fuel pump kotor oleh endapan kerak tangki atau tekanan pompa bensin lemah.",
+    steps: [
+      "Buka penutup dek tengah di antara pijakan kaki untuk mengakses tangki bahan bakar.",
+      "Lepas soket selang bensin dan mur pengikat unit fuel pump dengan hati-hati.",
+      "Ganti saringan kain (pampers) fuel pump dengan yang baru dan bersihkan dasar tangki."
+    ]
+  },
+  {
+    id: 37,
+    gen: "NMAX Old",
+    cat: "Kelistrikan & Aki",
+    title: "Lampu Rem Belakang NMAX Old Menyala Terus Meski Tuas Tidak Ditekan",
+    summary: "Menyetel atau mengganti switch rem di dekat tuas rem kiri/kanan.",
+    cause: "Pin switch rem macet atau tuas rem tidak kembali penuh karena kotoran.",
+    steps: [
+      "Periksa kedua tuas rem (kiri dan kanan); pastikan tuas kembali ke posisi paling depan saat dilepas.",
+      "Semprotkan contact cleaner ke celah switch rem di bawah dudukan master rem.",
+      "Ganti switch rem yang macet agar aki tidak cepat tekor."
+    ]
+  },
+  {
+    id: 38,
+    gen: "NMAX Old",
+    cat: "Kaki-Kaki & Rem",
+    title: "Cakram Depan / Belakang NMAX Old Terasa Nyangkut / Roda Berat Diputar",
+    summary: "Membersihkan piston kaliper rem yang macet oleh kotoran lumpur.",
+    cause: "Debu dan karat menempel di dinding piston kaliper sehingga piston sulit mundur.",
+    steps: [
+      "Lepas kaliper rem dari dudukannya dan keluarkan kampas rem.",
+      "Tekan tuas rem perlahan hingga piston keluar sedikit (jangan sampai lepas), lalu bersihkan dinding piston dengan cairan pembersih rem dan sikat lembut.",
+      "Oleskan sedikit gemuk karet rem (rubber grease) sebelum mendorong piston masuk kembali."
+    ]
+  },
+  {
+    id: 39,
+    gen: "NMAX Old",
+    cat: "Kode Error & Fitur",
+    title: "Lampu Check Engine (MIL) NMAX Old Menyala Kuning Terus Tanpa Kode",
+    summary: "Membaca riwayat kerusakan menggunakan scanner diagnostik Yamaha.",
+    cause: "Tersimpan kode gangguan sensor pada memori ECU (seperti sensor O2 atau suhu mesin).",
+    steps: [
+      "Periksa soket sensor O2 di leher knalpot dan soket sensor suhu (ECT) di blok silinder.",
+      "Bawa ke bengkel yang memiliki alat scanner diagnostik untuk membaca dan menghapus histori error ECU."
+    ]
+  },
+  {
+    id: 40,
+    gen: "NMAX Old",
+    cat: "CVT & Tarikan",
+    title: "Selip Pada CVT NMAX Old Saat Hujan / Melewati Banjir",
+    summary: "Mengeringkan bagian dalam bak CVT dan mengecek seal karet cover.",
+    cause: "Air masuk ke ruang CVT melalui lubang selang hawa atau paking cover CVT yang sobek.",
+    steps: [
+      "Standar tengah motor, nyalakan mesin dan tahan gas sedang selama 2–3 menit agar panas mesin menguapkan sisa air di dalam CVT.",
+      "Periksa kondisi karet paking (gasket) cover CVT dan ganti jika sudah getas."
+    ]
+  },
+  {
+    id: 41,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "Suara Ngelitik / Kasar Saat Mesin NMAX Old Digas Mendadak",
+    summary: "Membersihkan kerak ruang bakar dan menggunakan BBM oktan sesuai.",
+    cause: "Penumpukan kerak karbon di kepala piston atau pemakaian bensin oktan rendah (RON 88/90).",
+    steps: [
+      "Gunakan bahan bakar dengan nilai oktan minimal RON 92 sesuai rasio kompresi mesin NMAX.",
+      "Gunakan cairan pembersih ruang bakar (carbon cleaner) saat servis berkala untuk merontokkan kerak piston."
+    ]
+  },
+  {
+    id: 42,
+    gen: "NMAX Old",
+    cat: "Kelistrikan & Aki",
+    title: "Standar Samping NMAX Old Sudah Dinaikkan Tapi Mesin Tetap Tidak Bisa Distarter",
+    summary: "Membersihkan atau mengganti switch standar samping (Side Stand Switch).",
+    cause: "Switch standar samping kotor oleh lumpur atau kabelnya putus.",
+    steps: [
+      "Periksa posisi sakelar di pangkal engsel standar samping saat standar dinaikkan.",
+      "Semprotkan cairan pembersih ke bagian engsel switch dan cek jalur kabelnya dari gigitan tikus."
+    ]
+  },
+
+  // ==================== BAGIAN 56-60: NMAX OLD (43 - 50) ====================
+  {
+    id: 43,
+    gen: "NMAX Old",
+    cat: "Kaki-Kaki & Rem",
+    title: "Ban Belakang NMAX Old Cepat Habis di Bagian Tengah atau Pinggir",
+    summary: "Mengatur tekanan angin ban sesuai beban berkendara harian atau boncengan.",
+    cause: "Tekanan angin terlalu kempes (habis di pinggir) atau terlalu keras (habis di tengah).",
+    steps: [
+      "Isi tekanan ban depan standar 29 psi dan ban belakang 33 psi (solo) atau 36 psi (boncengan).",
+      "Gunakan pengisian angin nitrogen agar tekanan lebih stabil terhadap perubahan suhu jalan."
+    ]
+  },
+  {
+    id: 44,
+    gen: "NMAX Old",
+    cat: "Kode Error & Fitur",
+    title: "Indikator Bensin di Speedometer NMAX Old Kedip-Kedip Padahal Tangki Penuh",
+    summary: "Memeriksa pelampung bensin (fuel sender) di dalam tangki.",
+    cause: "Kabel pelampung bensin putus atau tuas pelampung tersangkut di dalam tangki.",
+    steps: [
+      "Periksa soket kabel di atas unit fuel pump apakah terpasang rapat.",
+      "Angkat unit fuel pump perlahan dan pastikan gerakan pelampung bensin naik-turun dengan lancar."
+    ]
+  },
+  {
+    id: 45,
+    gen: "NMAX Old",
+    cat: "CVT & Tarikan",
+    title: "Suara Klotok-Klotok di CVT NMAX Old Saat Mesin Langsam (Idle)",
+    summary: "Mengganti karet damper kampas ganda dan piece slide rumah roller.",
+    cause: "Piece slide (3 klip plastik tutup rumah roller) sudah longgar/aus.",
+    steps: [
+      "Buka tutup rumah roller di puli depan.",
+      "Ganti ke-3 buah piece slide dengan part original Yamaha agar tutup rumah roller tidak bergetar."
+    ]
+  },
+  {
+    id: 46,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "Oli Rembes di Bagian Tutup Klep / Head Silinder NMAX Old",
+    summary: "Mengganti paking karet tutup klep (gasket cylinder head cover).",
+    cause: "Karet paking tutup klep sudah mengeras akibat panas mesin.",
+    steps: [
+      "Buka 4 baut tutup head silinder (kunci 10mm).",
+      "Ganti karet paking tutup klep dengan yang baru dan oleskan sedikit lem paking (threebond) di sudut lengkungan."
+    ]
+  },
+  {
+    id: 47,
+    gen: "NMAX Old",
+    cat: "Kelistrikan & Aki",
+    title: "Lampu Speedometer NMAX Old Mati Gelap Saat Malam Hari",
+    summary: "Memeriksa sekering meter dan jalur lampu latar (backlight) PCB.",
+    cause: "Sekering meter putus atau jalur LED backlight di dalam speedometer korosi karena kemasukan air.",
+    steps: [
+      "Periksa sekering bertuliskan 'METER' / 'BACKUP' di kotak sekering.",
+      "Jika sekering aman dan angka LCD tetap terlihat tipis saat disenter, perbaiki jalur LED backlight di spesialis speedometer."
+    ]
+  },
+  {
+    id: 48,
+    gen: "NMAX Old",
+    cat: "Kaki-Kaki & Rem",
+    title: "Standar Tengah NMAX Old Keras / Berat Saat Dipakai",
+    summary: "Membersihkan karat pada as standar tengah dan memberi pelumas.",
+    cause: "As standar tengah berkarat akibat sering terkena air hujan dan lumpur.",
+    steps: [
+      "Semprotkan cairan penetran (WD-40) pada kedua ujung as standar tengah sambil digerakkan naik-turun.",
+      "Oleskan gemuk (grease) di bagian engsel dan per standar tengah."
+    ]
+  },
+  {
+    id: 49,
+    gen: "NMAX Old",
+    cat: "Mesin & VVA",
+    title: "NMAX Old Terasa Ngempos Saat Menanjak Curam",
+    summary: "Memeriksa kompresi mesin, filter udara, dan keausan kampas ganda.",
+    cause: "Kampas ganda sudah tipis sehingga selip saat beban berat atau filter udara kotor.",
+    steps: [
+      "Periksa ketebalan kampas ganda (ganti jika tebal kampas sudah mendekati 1,5 mm).",
+      "Ganti filter udara yang kotor dan pastikan penyetelan celah klep sesuai standar (In: 0,10–0,14 mm, Ex: 0,20–0,24 mm)."
+    ]
+  },
+  {
+    id: 50,
+    gen: "NMAX Old",
+    cat: "Kode Error & Fitur",
+    title: "Jam di Speedometer NMAX Old Selalu Kembali ke 1:00 Setelah Kontak OFF",
+    summary: "Memeriksa sekering Backup dan kondisi tegangan aki.",
+    cause: "Sekering 'BACKUP' putus atau aki sudah sangat lemah sehingga memori jam ter-reset.",
+    steps: [
+      "Periksa dan ganti sekering 'BACKUP' di kotak sekering.",
+      "Untuk mengatur jam: putar kontak ON, tahan tombol SELECT + RESET bersamaan 3 detik hingga angka jam berkedip, atur dengan RESET dan konfirmasi dengan SELECT."
+    ]
+  },
+  // ==================== BAGIAN 61-65: NMAX NEW (51 - 57) ====================
+  {
+    id: 51,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Muncul Kode Error 12 di NMAX New (Crankshaft Position Sensor / Spul)",
+    summary: "Memeriksa soket spul SGCU dan sambungan kabel CKP NMAX New.",
+    cause: "Soket kabel spul/CKP di sisi kanan bawah mengalami panas berlebih hingga meleleh atau terbakar.",
+    steps: [
+      "Buka jok dan bagasi, periksa soket besar penghubung kabel spul menuju SGCU (Starter Generator Control Unit).",
+      "Jika soket terlihat gosong atau meleleh, potong soket tersebut dan sambung langsung kabel menggunakan solder dan selongsong bakar tahan panas.",
+      "Putar kenop keyless ke ON-OFF 3 kali untuk mengecek apakah kode 12 hilang."
+    ]
+  },
+  {
+    id: 52,
+    gen: "NMAX New",
+    cat: "Kelistrikan & Aki",
+    title: "Keyless (Smart Key) NMAX New Tidak Merespons / Kenop Tidak Bisa Diputar",
+    summary: "Mengganti baterai remote CR2032 atau menyalakan motor dengan PIN darurat.",
+    cause: "Baterai remote habis, tombol remote dalam posisi OFF, atau terganggu gelombang sinyal kuat.",
+    steps: [
+      "Pastikan indikator lampu di remote berkedip cepat (bukan lambat) saat tombol ditekan; jika lambat/mati, ganti baterai CR2032 baru.",
+      "Pindahkan motor sejauh 5–10 meter jika berada di dekat menara pemancar/BTS yang mengganggu frekuensi remote.",
+      "Jika remote hilang/rusak, gunakan mode darurat dengan menekan kenop sesuai 6 digit kode PIN bawaan motor."
+    ]
+  },
+  {
+    id: 53,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Stop & Start System (SSS) NMAX New Tidak Berfungsi / Mesin Tidak Mati Otomatis",
+    summary: "Memenuhi syarat kerja sistem SSS pada NMAX New.",
+    cause: "Sakelar SSS di stang kanan mati, tegangan aki di bawah 12,4V, atau motor belum mencapai kecepatan 10 km/jam.",
+    steps: [
+      "Pastikan tombol 'SSS' di sakelar stang sebelah kanan berada pada posisi ON (huruf A menyala hijau di speedometer).",
+      "Jalankan motor melewati kecepatan 10 km/jam terlebih dahulu dan pastikan suhu mesin sudah normal.",
+      "Periksa tegangan aki; sistem SSS otomatis nonaktif sementara jika tegangan aki lemah."
+    ]
+  },
+  {
+    id: 54,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Aplikasi Y-Connect Gagal Tersambung ke Speedometer NMAX New",
+    summary: "Mereset modul CCU (Communication Control Unit) dan Bluetooth HP.",
+    cause: "Cache Bluetooth di HP menumpuk atau modul CCU di motor mengalami hang.",
+    steps: [
+      "Hapus perangkat 'Yamaha CCU' dari daftar Bluetooth HP Anda.",
+      "Lepas kabel negatif (-) aki motor selama 1 menit untuk me-reset modul CCU, lalu pasang kembali.",
+      "Buka aplikasi Y-Connect, pindai ulang QR Code CCU di dekat aki atau masukkan nomor rangka."
+    ]
+  },
+  {
+    id: 55,
+    gen: "NMAX New",
+    cat: "CVT & Tarikan",
+    title: "CVT NMAX New Gredek / Bergetar Saat Tarikan Awal",
+    summary: "Membersihkan area mangkok ganda dan mengganti roller standar.",
+    cause: "Tumpukan debu kampas ganda dan roller standar (13 gram) mulai peyang.",
+    steps: [
+      "Buka cover CVT dan semprot seluruh bagian dalam dengan angin kompresor.",
+      "Amplas tipis permukaan kampas ganda dan bersihkan bagian dalam mangkok ganda dengan brake cleaner.",
+      "Periksa bentuk roller dan lumasi jalur sliding sheave dengan gemuk khusus CVT."
+    ]
+  },
+  {
+    id: 56,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Indikator TCS (Traction Control System) NMAX New Menyala Kuning Terus",
+    summary: "Memeriksa sensor kecepatan roda depan-belakang dan pengaturan TCS.",
+    cause: "Fitur TCS dimatikan secara manual melalui tombol MENU atau sensor roda kotor.",
+    steps: [
+      "Tekan tombol 'MENU' di sakelar stang kiri hingga layar speedometer menampilkan 'TCS ON / OFF'.",
+      "Tahan tombol 'MENU' 3 detik untuk mengubah status kembali ke 'TCS ON'.",
+      "Jika lampu TCS tetap menyala kuning saat motor berjalan, bersihkan piringan sensor roda depan dan belakang."
+    ]
+  },
+  {
+    id: 57,
+    gen: "NMAX New",
+    cat: "Kelistrikan & Aki",
+    title: "Aki NMAX New Cepat Drop / Tekor Saat Motor Jarang Dipakai",
+    summary: "Mematikan Bluetooth Y-Connect atau mencabut soket CCU saat parkir lama.",
+    cause: "Modul CCU Y-Connect tetap aktif mencari sinyal Bluetooth meski kunci kontak OFF.",
+    steps: [
+      "Jika motor tidak dipakai lebih dari 1 minggu, cabut soket kecil modul CCU di kompartemen aki depan.",
+      "Pastikan kenop keyless diputar penuh ke posisi OFF (bukan posisi terbuka/ACC).",
+      "Periksa tegangan aki secara berkala melalui tampilan 'BATT' di layar speedometer."
+    ]
+  },
+
+  // ==================== BAGIAN 66-70: NMAX NEW (58 - 64) ====================
+  {
+    id: 58,
+    gen: "NMAX New",
+    cat: "Mesin & VVA",
+    title: "Suara Mesin NMAX New Kasar / Kemrosok di Head Silinder (Tensioner)",
+    summary: "Mengecek dan mengganti setelan tensioner rantai keteng NMAX New.",
+    cause: "Per di dalam tensioner otomatis rantai keteng mulai lemah.",
+    steps: [
+      "Periksa suara dari sisi kanan blok silinder saat mesin stasioner.",
+      "Lepas baut penutup tensioner dan periksa tekanan per otomatisnya.",
+      "Ganti unit tensioner dengan part original kode B6H agar rantai keteng kembali kencang."
+    ]
+  },
+  {
+    id: 59,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Cara Reset Indikator 'OIL' Berkedip di Speedometer NMAX New",
+    summary: "Mengatur ulang hitungan jarak ganti oli menggunakan tombol MENU di stang kiri.",
+    cause: "Pengingat jarak tempuh oli belum di-reset setelah servis.",
+    steps: [
+      "Putar kenop kontak ke posisi ON.",
+      "Tekan tombol 'MENU' pada sakelar stang kiri berulang kali hingga layar berpindah ke tulisan 'OIL'.",
+      "Tekan dan tahan tombol 'MENU' selama 3–5 detik hingga angka berkedip, lepas, lalu tekan tahan lagi 3 detik hingga berubah menjadi 0 km."
+    ]
+  },
+  {
+    id: 60,
+    gen: "NMAX New",
+    cat: "Kelistrikan & Aki",
+    title: "SMG (Smart Motor Generator) NMAX New Gagal Starter / Bunyi 'Cetek' Saja",
+    summary: "Memeriksa tegangan aki, soket spul SGCU, dan switch rem.",
+    cause: "Tegangan aki di bawah 12V atau soket besar SGCU berkarat/kendor.",
+    steps: [
+      "Cek indikator 'BATT' di layar speedometer; jika di bawah 12,0V, cas atau ganti aki (tipe YTZ7V).",
+      "Pastikan tuas rem ditekan penuh hingga lampu rem belakang menyala saat menekan tombol starter.",
+      "Periksa soket spul 3 fasa di bawah jok dari kotoran atau kerak terbakar."
+    ]
+  },
+  {
+    id: 61,
+    gen: "NMAX New",
+    cat: "Kaki-Kaki & Rem",
+    title: "Shockbreaker Tabung Belakang NMAX New Terasa Keras / Kurang Empuk",
+    summary: "Menyetel ring preload sub-tank sesuai bobot pengendara.",
+    cause: "Setelan preload bawaan pabrik berada di posisi keras atau tekanan ban berlebih.",
+    steps: [
+      "Gunakan kunci kait (hook spanner) untuk memutar ring setelan di bawah tabung shockbreaker belakang.",
+      "Putar ke arah posisi nomor 1 (paling renggang) untuk bantingan yang lebih empuk saat berkendara sendiri.",
+      "Atur tekanan ban belakang di angka 33 psi."
+    ]
+  },
+  {
+    id: 62,
+    gen: "NMAX New",
+    cat: "Mesin & VVA",
+    title: "VVA NMAX New Tidak Aktif Saat Putaran Mesin Melewati 6.000 RPM",
+    summary: "Memeriksa soket solenoid VVA dan kelancaran pin aktuator.",
+    cause: "Soket solenoid VVA kotor/kendor atau pin aktuator tertahan kerak oli.",
+    steps: [
+      "Periksa kabel solenoid VVA di sisi kiri head silinder dari kotoran atau gigitan tikus.",
+      "Lepas solenoid VVA dengan kunci 10mm dan bersihkan ujung pin dengan cairan pembersih.",
+      "Pastikan indikator VVA muncul di speedometer saat RPM melewati 6.000."
+    ]
+  },
+  {
+    id: 63,
+    gen: "NMAX New",
+    cat: "Kelistrikan & Aki",
+    title: "Power Outlet (Soket Charger HP) di Laci Depan NMAX New Tidak Mengisi",
+    summary: "Memeriksa sekering Accessory / Terminal dan adaptor charger.",
+    cause: "Sekering terminal 2A/7.5A putus atau adaptor pemantik api (lighter) kendor.",
+    steps: [
+      "Buka penutup aki di bagian bawah depan jok dan periksa sekering bertuliskan 'TERMINAL' / 'ACC'.",
+      "Pastikan mesin motor dalam keadaan hidup saat mencoba mengisi daya HP.",
+      "Gunakan kepala charger mobil berkualitas baik yang menancap kuat di soket."
+    ]
+  },
+  {
+    id: 64,
+    gen: "NMAX New",
+    cat: "Kaki-Kaki & Rem",
+    title: "Komstir NMAX New Bunyi 'Jeduk' Saat Mengerem Mendadak atau Lewat Polisi Tidur",
+    summary: "Menyetel ulang mur komstir atau mengganti bearing bambu/pelor.",
+    cause: "Mur pengikat komstir kendor akibat benturan jalan berlubang.",
+    steps: [
+      "Standar tengah motor dan angkat roda depan untuk mengecek kelonggaran garpu depan.",
+      "Kencangkan mur pengikat komstir secukupnya agar tidak oblak namun stang tetap ringan dibelokkan."
+    ]
+  },
+  // ==================== BAGIAN 71-75: NMAX NEW (65 - 71) ====================
+  {
+    id: 65,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Layar LCD Negative Display NMAX New Sunburn / Buram Terbakar Matahari",
+    summary: "Mengganti lapisan polarizer film pada speedometer digital NMAX New.",
+    cause: "Paparan sinar UV matahari langsung merusak film polarizer pada layar LCD negative.",
+    steps: [
+      "Lepas unit speedometer dari batok kepala dan buka penutup belakangnya.",
+      "Kelupas film polarizer yang terbakar secara perlahan dan bersihkan sisa lem dengan cairan pembersih lem.",
+      "Pasang film polarizer baru dengan sudut negatif (latar hitam angka putih) agar kembali terbaca jelas."
+    ]
+  },
+  {
+    id: 66,
+    gen: "NMAX New",
+    cat: "Mesin & VVA",
+    title: "Air Radiator NMAX New Cepat Berkurang dan Suhu Mesin Tinggi",
+    summary: "Memeriksa kebocoran seal mekanis water pump dan selang radiator.",
+    cause: "Seal water pump aus atau klem selang radiator kendor.",
+    steps: [
+      "Cek lubang intip di bawah rumah water pump; jika menetes cairan hijau/biru atau oli berwarna putih susu, ganti seal water pump set.",
+      "Kuras air radiator lama dan isi kembali dengan Yamaha Yamacoolant serta buang angin palsu (bleeding)."
+    ]
+  },
+  {
+    id: 67,
+    gen: "NMAX New",
+    cat: "CVT & Tarikan",
+    title: "Tarikan Atas NMAX New Berat dan Top Speed Menurun",
+    summary: "Memeriksa keausan roller, V-Belt, dan kebersihan rumah roller.",
+    cause: "Roller standar 13 gram sudah peyang (tidak bulat) atau V-Belt mulai aus.",
+    steps: [
+      "Buka bak CVT dan periksa ke-6 butir roller; ganti satu set jika sudah rata di satu sisi.",
+      "Cek ketebalan dan keretakan pada gerigi dalam V-Belt (ganti setiap 25.000 km).",
+      "Bersihkan jalur pin sliding sheave dan beri gemuk CVT tahan panas secukupnya."
+    ]
+  },
+  {
+    id: 68,
+    gen: "NMAX New",
+    cat: "Kelistrikan & Aki",
+    title: "Kenop Keyless NMAX New Macet / Berat Diputar ke Posisi OPEN atau SEAT",
+    summary: "Membersihkan debu di sela-sela kenop putar Smart Key.",
+    cause: "Debu dan air hujan mengering di celah cincin putar kenop keyless.",
+    steps: [
+      "Semprotkan cairan pembersih kontak elektrik (contact cleaner) di sela-sela kenop putar sambil diputar perlahan.",
+      "Jika tombol 'SEAT' atau 'FUEL' keras ditekan, semprotkan sedikit pelumas silikon di celah tombolnya."
+    ]
+  },
+  {
+    id: 69,
+    gen: "NMAX New",
+    cat: "Kaki-Kaki & Rem",
+    title: "Rem Depan / Belakang NMAX New Berdecit Keras Saat Direm Pelan",
+    summary: "Membersihkan debu kampas rem dan melumasi pin kaliper.",
+    cause: "Tumpukan debu kampas mengeras pada piringan cakram atau pin kaliper seret.",
+    steps: [
+      "Lepas kaliper rem dan keluarkan kampas rem.",
+      "Amplas tipis permukaan kampas dan bersihkan piringan cakram dengan brake cleaner.",
+      "Oleskan sedikit gemuk silikon pada pin kaliper sebelum dipasang kembali."
+    ]
+  },
+  {
+    id: 70,
+    gen: "NMAX New",
+    cat: "Mesin & VVA",
+    title: "NMAX New Susah Langsam / Mesin Mati Sendiri Saat Berhenti di Lampu Merah",
+    summary: "Membersihkan throttle body dan reset ISC melalui scanner.",
+    cause: "Kerak karbon menyumbat lubang bypass udara langsam pada throttle body.",
+    steps: [
+      "Buka jok dan bagasi, bersihkan lubang throttle body dan sensor ISC dengan cairan throttle body cleaner.",
+      "Ganti busi (tipe CPR8EA-9) jika elektroda sudah aus.",
+      "Lakukan reset nilai belajar ISC/ECU di bengkel jika putaran langsam masih terlalu rendah."
+    ]
+  },
+  {
+    id: 71,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Tombol MENU di Stang Kiri NMAX New Tidak Berfungsi / Macet",
+    summary: "Membersihkan sakelar kiri dari air hujan dan debu.",
+    cause: "Air hujan atau debu masuk ke dalam sakelar tombol MENU di stang kiri.",
+    steps: [
+      "Semprotkan cairan contact cleaner ke celah tombol MENU sambil ditekan berulang kali.",
+      "Jika masih tidak merespons, buka baut rumah sakelar kiri dan bersihkan lempengan kuningan kontaknya."
+    ]
+  },
+  // ==================== BAGIAN 76-80: NMAX NEW (72 - 78) ====================
+  {
+    id: 72,
+    gen: "NMAX New",
+    cat: "Kelistrikan & Aki",
+    title: "Lampu Depan LED NMAX New Mati Sebelah / Lampu Jauh Tidak Menyala",
+    summary: "Memeriksa soket headlamp LED dan sekering Headlight.",
+    cause: "Soket konektor lampu utama kendor akibat getaran atau sekering putus.",
+    steps: [
+      "Periksa sekering bertuliskan 'HEAD' di kotak sekering kompartemen aki.",
+      "Buka cover depan di bawah windshield, lepas soket lampu utama, semprot contact cleaner, lalu pasang rapat kembali."
+    ]
+  },
+  {
+    id: 73,
+    gen: "NMAX New",
+    cat: "CVT & Tarikan",
+    title: "Muncul Suara Dengung Kasar dari Gardan Belakang NMAX New",
+    summary: "Mengganti oli gardan dan memeriksa selang pernapasan gearbox.",
+    cause: "Oli gardan kemasukan air saat menerjang banjir atau telat ganti oli gardan.",
+    steps: [
+      "Kuras oli gardan melalui baut bawah (kunci 12mm) dan ganti dengan oli gardan Yamaha (150 ml).",
+      "Periksa selang karet pernapasan gardan yang mengarah ke box filter udara agar tidak sobek."
+    ]
+  },
+  {
+    id: 74,
+    gen: "NMAX New",
+    cat: "Kaki-Kaki & Rem",
+    title: "Seal Shock Depan NMAX New Rembes Oli / Kotor",
+    summary: "Membersihkan kotoran di bibir seal debu atau mengganti seal shock.",
+    cause: "Pasir halus menempel di as shock depan saat suspensi bekerja.",
+    steps: [
+      "Congkel perlahan karet seal debu paling atas dengan obeng min tipis yang dibalut kain, bersihkan kotoran di bawahnya.",
+      "Jika rembesan oli terus keluar, ganti seal oli & seal debu shock depan serta isi ulang oli shock."
+    ]
+  },
+  {
+    id: 75,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Lampu Indikator ABS NMAX New Menyala Kuning Terus Saat Berkendara",
+    summary: "Membersihkan sensor roda ABS dan mengecek tegangan aki.",
+    cause: "Kisi-kisi sensor pulser ABS di roda tertutup lumpur atau tegangan aki drop.",
+    steps: [
+      "Bersihkan piringan kisi-kisi ABS di roda depan dan belakang menggunakan sikat dan air.",
+      "Pastikan kabel sensor ABS tidak terjepit atau terkelupas dan tegangan aki di atas 12,4V."
+    ]
+  },
+  {
+    id: 76,
+    gen: "NMAX New",
+    cat: "Mesin & VVA",
+    title: "Bensin NMAX New Terasa Boros (Konsumsi BBM Turun Drastis)",
+    summary: "Membersihkan filter udara, injektor, dan mengecek tekanan angin ban.",
+    cause: "Filter udara tersumbat debu tebal atau cara berkendara selalu menarik gas mendadak.",
+    steps: [
+      "Ganti elemen filter udara di sisi kiri CVT setiap 12.000–15.000 km.",
+      "Pastikan tekanan angin ban depan 29 psi dan belakang 33–36 psi."
+    ]
+  },
+  {
+    id: 77,
+    gen: "NMAX New",
+    cat: "Kaki-Kaki & Rem",
+    title: "Tuas Rem Belakang / Depan NMAX New Terasa Dalam atau Ngempos",
+    summary: "Membuang angin palsu (bleeding) dan mengganti minyak rem DOT 4.",
+    cause: "Minyak rem sudah jenuh atau terdapat udara terjebak di dalam sistem hidrolik.",
+    steps: [
+      "Kocok tuas rem beberapa kali lalu tahan, buka baut nepel pembuangan di kaliper (kunci 8mm) sebentar untuk membuang angin palsu, lalu tutup kembali.",
+      "Kuras dan isi minyak rem baru spesifikasi DOT 4."
+    ]
+  },
+  {
+    id: 78,
+    gen: "NMAX New",
+    cat: "Kelistrikan & Aki",
+    title: "Lampu Hazard & Sein NMAX New Mati Total atau Berkedip Cepat",
+    summary: "Memeriksa sekering Signal dan soket sakelar kanan/kiri.",
+    cause: "Sekering Signal putus atau tombol hazard kemasukan air hujan.",
+    steps: [
+      "Periksa sekering 'SIGNAL' di kotak sekering dekat aki.",
+      "Semprotkan contact cleaner ke celah sakelar sein kiri dan tombol hazard di stang kanan."
+    ]
+  },
+  // ==================== BAGIAN 81-85: NMAX NEW (79 - 85) ====================
+  {
+    id: 79,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Indikator 'V-BELT' Berkedip di Speedometer NMAX New Setelah 25.000 km",
+    summary: "Mengganti sabuk V-Belt B6H dan mereset pengingat V-Belt di speedometer.",
+    cause: "Jarak tempuh V-Belt sudah mencapai batas pengingat perawatan berkala 25.000 km.",
+    steps: [
+      "Ganti V-Belt baru dengan kode part original Yamaha B6H-E7641-00.",
+      "Putar kenop kontak ON, tekan tombol 'MENU' di stang kiri hingga muncul tulisan 'V-BELT'.",
+      "Tekan dan tahan tombol 'MENU' selama 3–5 detik hingga berkedip, lepas, lalu tekan tahan lagi 3 detik hingga menjadi 0 km."
+    ]
+  },
+  {
+    id: 80,
+    gen: "NMAX New",
+    cat: "Mesin & VVA",
+    title: "NMAX New Mendadak Mati Saat Hujan Deras atau Melewati Genangan Banjir",
+    summary: "Mengeringkan cop busi dan memeriksa sambungan soket koil.",
+    cause: "Air masuk ke celah karet penutup cop busi sehingga pengapian bocor ke massa.",
+    steps: [
+      "Buka penutup dek tengah di bawah jok bagian depan.",
+      "Cabut cop busi, keringkan bagian dalam karet dan keramik busi dengan lap kering.",
+      "Oleskan sedikit dielectric grease di bibir karet cop busi agar kedap air."
+    ]
+  },
+  {
+    id: 81,
+    gen: "NMAX New",
+    cat: "CVT & Tarikan",
+    title: "Suara Berdecit dari Dalam CVT NMAX New Saat Tutup Gas",
+    summary: "Melumasi bearing pulley belakang dan mengecek sil karet puli.",
+    cause: "Gemuk (grease) di dalam bearing bambu pulley belakang sudah kering.",
+    steps: [
+      "Buka bak CVT dan lepaskan unit pulley belakang (secondary sliding sheave).",
+      "Periksa kelancaran bearing bambu & bearing bola di dalam corong pulley; ganti jika terasa kasar.",
+      "Isi gemuk CVT tahan panas (high-temp grease) secukupnya."
+    ]
+  },
+  {
+    id: 82,
+    gen: "NMAX New",
+    cat: "Kelistrikan & Aki",
+    title: "Buzzer / Bunyi 'Tit-Tit' Remote Keyless NMAX New Hilang",
+    summary: "Mengaktifkan kembali suara buzzer answer back system.",
+    cause: "Mode senyap (mute) pada sistem Smart Key tidak sengaja teraktifkan.",
+    steps: [
+      "Putar kenop kontak ke posisi OFF.",
+      "Tekan tombol pada remote Smart Key selama 2–3 detik hingga lampu indikator remote berkedip untuk mengaktifkan kembali suara buzzer."
+    ]
+  },
+  {
+    id: 83,
+    gen: "NMAX New",
+    cat: "Kaki-Kaki & Rem",
+    title: "Roda Belakang NMAX New Oblak / Goyang Saat Digerakkan ke Samping",
+    summary: "Memeriksa mur as roda belakang dan bearing pada lengan ayun (swing arm).",
+    cause: "Mur pengikat as roda belakang kendor atau bearing arm kanan aus.",
+    steps: [
+      "Standar tengah motor dan goyangkan ban belakang ke kiri-kanan.",
+      "Kencangkan mur as roda belakang ukuran 24mm.",
+      "Jika mur sudah kencang namun tetap oblak, ganti bearing pada swing arm kanan."
+    ]
+  },
+  {
+    id: 84,
+    gen: "NMAX New",
+    cat: "Mesin & VVA",
+    title: "Oli Mesin NMAX New Cepat Berkurang Saat Dipakai Touring Jarak Jauh",
+    summary: "Memeriksa kekentalan oli dan jalur pernapasan crankcase (PCV).",
+    cause: "Penguapan oli akibat suhu tinggi putaran mesin konstan atau ring piston mulai aus.",
+    steps: [
+      "Gunakan oli full synthetic 10W-40 (Yamalube Super Matic) dengan kapasitas 900 ml.",
+      "Periksa level oli melalui dipstick setiap menempuh jarak 2.000 km."
+    ]
+  },
+  {
+    id: 85,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Notifikasi Telepon & Pesan HP Tidak Muncul di Layar Speedometer NMAX New",
+    summary: "Memberi izin akses notifikasi dan kontak pada aplikasi Y-Connect.",
+    cause: "Izin akses notifikasi aplikasi Y-Connect di pengaturan HP diblokir.",
+    steps: [
+      "Buka Pengaturan HP > Aplikasi > Y-Connect > Izin > aktifkan 'Telepon', 'Kontak', dan 'Log Panggilan'.",
+      "Buka aplikasi Y-Connect > Pengaturan > Notifikasi > aktifkan notifikasi panggilan dan pesan masuk."
+    ]
+  },
+  // ==================== BAGIAN 86-95: NMAX NEW (86 - 100) ====================
+  {
+    id: 86,
+    gen: "NMAX New",
+    cat: "Kelistrikan & Aki",
+    title: "Alarm / Buzzer Keyless NMAX New Bunyi Terus Saat Parkir",
+    summary: "Mengatasi alarm anti-maling yang berbunyi terus-menerus.",
+    cause: "Kenop keyless lupa diputar ke posisi OFF saat pengendara menjauh membawa remote.",
+    steps: [
+      "Periksa posisi kenop kunci kontak; pastikan panah mengarah tepat ke tulisan 'OFF' atau ikon gembok.",
+      "Tekan tombol pada remote Smart Key 1 kali untuk mematikan bunyi peringatan."
+    ]
+  },
+  {
+    id: 87,
+    gen: "NMAX New",
+    cat: "CVT & Tarikan",
+    title: "Suara Klotok-Klotok di Area CVT NMAX New Saat Mesin Stasioner",
+    summary: "Mengganti karet damper kampas ganda dan piece slide rumah roller.",
+    cause: "Piece slide (3 klip plastik tutup rumah roller) sudah longgar/aus.",
+    steps: [
+      "Buka bak CVT dan lepaskan rumah roller puli depan.",
+      "Ganti ke-3 buah piece slide dengan part original Yamaha kode B6H."
+    ]
+  },
+  {
+    id: 88,
+    gen: "NMAX New",
+    cat: "Kaki-Kaki & Rem",
+    title: "Stang NMAX New Terasa Berat Sebelah atau Narik ke Kiri/Kanan",
+    summary: "Mengecek tekanan angin ban depan dan keseimbangan oli shock depan.",
+    cause: "Tekanan angin ban kurang atau volume oli shock depan kiri-kanan tidak seimbang.",
+    steps: [
+      "Isi tekanan angin ban depan sesuai standar 29 psi.",
+      "Periksa apakah ada rembesan oli di salah satu tabung shock depan; kuras dan isi ulang oli shock dengan volume yang sama."
+    ]
+  },
+  {
+    id: 89,
+    gen: "NMAX New",
+    cat: "Mesin & VVA",
+    title: "Knalpot NMAX New Nembak-Nembak Saat Tutup Gas",
+    summary: "Memeriksa kekencangan mur leher knalpot dan paking knalpot.",
+    cause: "Paking leher knalpot bocor atau selang sistem AIS retak.",
+    steps: [
+      "Kencangkan 2 mur leher knalpot di bawah blok silinder (kunci 12mm).",
+      "Ganti paking knalpot (exhaust gasket) baru jika sudah gepeng."
+    ]
+  },
+  {
+    id: 90,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Muncul Kode Error 37 di Speedometer NMAX New (ISC / Langsam Tinggi)",
+    summary: "Membersihkan sensor katup ISC pada throttle body.",
+    cause: "Plunger katup ISC macet oleh kerak karbon sehingga putaran stasioner terlalu tinggi.",
+    steps: [
+      "Buka jok dan bagasi, lepas sensor ISC di sisi throttle body.",
+      "Bersihkan ujung plunger dan lubang dudukannya memakai cairan throttle body cleaner, lalu pasang kembali."
+    ]
+  },
+  {
+    id: 91,
+    gen: "NMAX New",
+    cat: "Kelistrikan & Aki",
+    title: "Jok NMAX New Tidak Mau Terbuka Saat Tombol SEAT Ditekan",
+    summary: "Membuka jok secara darurat dan melumasi kabel pengait jok.",
+    cause: "Kabel penarik kunci jok kendor atau pengait di bawah behel macet.",
+    steps: [
+      "Tekan bagian belakang jok ke bawah dengan tangan kiri sambil menekan tombol 'SEAT' dengan tangan kanan.",
+      "Setelah jok terbuka, lumasi mekanisme pengait kunci jok menggunakan gemuk/pelumas rantai."
+    ]
+  },
+  {
+    id: 92,
+    gen: "NMAX New",
+    cat: "Mesin & VVA",
+    title: "Tarikan NMAX New Mbrebet / Tersendat Saat Bensin Tinggal 1 Bar",
+    summary: "Membersihkan saringan fuel pump dan menguras endapan air di tangki.",
+    cause: "Filter (pampers) fuel pump kotor atau ada endapan air di dasar tangki bensin.",
+    steps: [
+      "Buka penutup dek tengah di antara pijakan kaki untuk mengakses unit fuel pump.",
+      "Ganti saringan kain fuel pump baru dan bersihkan dasar tangki bensin."
+    ]
+  },
+  {
+    id: 93,
+    gen: "NMAX New",
+    cat: "Kaki-Kaki & Rem",
+    title: "Cakram Depan / Belakang NMAX New Terasa Seret / Nyangkut",
+    summary: "Membersihkan dinding piston kaliper rem yang kotor.",
+    cause: "Debu kampas dan lumpur kering menghambat piston kaliper untuk mundur.",
+    steps: [
+      "Lepas kaliper rem dan keluarkan kampas rem.",
+      "Bersihkan dinding piston kaliper menggunakan cairan pembersih rem dan sikat lembut, lalu beri sedikit gemuk karet rem."
+    ]
+  },
+  {
+    id: 94,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Jam di Speedometer NMAX New Tidak Sesuai / Selalu Berubah",
+    summary: "Mengatur jam secara manual atau menyinkronkan lewat Y-Connect.",
+    cause: "Sinkronisasi jam otomatis aplikasi Y-Connect aktif dengan zona waktu yang berbeda.",
+    steps: [
+      "Sambungkan aplikasi Y-Connect agar jam otomatis mengikuti waktu HP.",
+      "Atau atur manual: tahan tombol MENU saat layar menampilkan jam hingga berkedip, lalu sesuaikan angka jam dan menit."
+    ]
+  },
+  {
+    id: 95,
+    gen: "NMAX New",
+    cat: "CVT & Tarikan",
+    title: "NMAX New Bergetar Kasar di Dek Kaki Saat Kecepatan 40–60 km/jam",
+    summary: "Memeriksa kondisi karet engine mounting dan bos arm.",
+    cause: "Karet damper engine mounting sudah pecah atau aus.",
+    steps: [
+      "Standar tengah motor dan periksa kelurusan roda belakang terhadap sepatbor.",
+      "Ganti karet bantalan engine mounting jika terlihat retak atau pecah."
+    ]
+  },
+  {
+    id: 96,
+    gen: "NMAX New",
+    cat: "Mesin & VVA",
+    title: "Oli Rembes di Tutup Klep / Head Silinder NMAX New",
+    summary: "Mengganti karet paking tutup klep (cylinder head cover).",
+    cause: "Karet paking tutup klep mengeras akibat siklus panas mesin.",
+    steps: [
+      "Buka baut tutup head silinder (kunci 10mm).",
+      "Ganti karet paking tutup klep original baru dan oleskan sedikit lem paking di sudut lengkungannya."
+    ]
+  },
+  {
+    id: 97,
+    gen: "NMAX New",
+    cat: "Kelistrikan & Aki",
+    title: "Lampu Rem Belakang NMAX New Menyala Terus Tanpa Ditekan",
+    summary: "Membersihkan atau mengganti switch rem kiri/kanan di stang.",
+    cause: "Pin switch rem macet oleh debu atau tuas rem tidak kembali penuh.",
+    steps: [
+      "Pastikan kedua tuas rem kembali penuh ke posisi depan saat dilepas.",
+      "Semprotkan contact cleaner ke celah switch rem di bawah master rem atau ganti switch baru."
+    ]
+  },
+  {
+    id: 98,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Indikator 'BATT' di Speedometer NMAX New Berkedip / Angka Di Bawah 11,8V",
+    summary: "Mengisi ulang daya aki atau mengganti aki kering tipe YTZ7V.",
+    cause: "Daya aki melemah akibat umur pakai atau kebocoran arus.",
+    steps: [
+      "Lakukan pengisian daya (charging) aki menggunakan charger aki motor otomatis selama 2–3 jam.",
+      "Jika tegangan kembali turun di bawah 12V keesokan harinya, ganti aki baru spesifikasi 12V 6Ah (YTZ7V)."
+    ]
+  },
+  {
+    id: 99,
+    gen: "NMAX New",
+    cat: "Kaki-Kaki & Rem",
+    title: "Standar Tengah NMAX New Macet / Berat Ditekan",
+    summary: "Membersihkan karat pada as standar tengah dan melumasi engselnya.",
+    cause: "As standar tengah berkarat akibat cipratan air hujan dan lumpur.",
+    steps: [
+      "Semprotkan cairan penetran (WD-40) ke kedua ujung as standar tengah sambil digerakkan naik-turun.",
+      "Oleskan gemuk (grease) tahan air pada engsel standar tengah."
+    ]
+  },
+  {
+    id: 100,
+    gen: "NMAX New",
+    cat: "Kode Error & Fitur",
+    title: "Lampu Check Engine (MIL) NMAX New Menyala Kuning Setelah Bongkar Throttle Body",
+    summary: "Menghapus histori kode kerusakan ECU menggunakan scanner diagnostik.",
+    cause: "Kunci kontak sempat diputar ON saat soket sensor dilepas sehingga ECU menyimpan kode error.",
+    steps: [
+      "Pastikan seluruh soket sensor (TPS, ISC, O2, ECT) sudah terpasang rapat hingga berbunyi klik.",
+      "Bawa ke bengkel dengan alat scanner diagnostik Yamaha untuk menghapus kode histori (clear DTC) di ECU."
+    ]
+  }
+];
+// ==================== BAGIAN 96-100: MESIN & PENUTUP ====================
+const uniqueSolutions = Array.from(new Map(solutionsData.map(item => [item.id, item])).values());
+
+// Palet warna lembut & elegan untuk variasi 100 judul masalah
+const titleColors = [
+  "#1e3a8a", // Biru Yamaha Racing
+  "#6d28d9", // Ungu Indigo
+  "#047857", // Hijau Zamrud
+  "#1d4ed8", // Biru Royal
+  "#be123c", // Merah Mawar
+  "#0369a1", // Biru Laut
+  "#b45309", // Kuning Emas Gelap
+  "#0f766e"  // Toska Gelap
+];
+
+// Warna lencana kategori serasi dengan tombol kategori di atas
+function getCategoryBadgeStyle(cat) {
+  switch (cat) {
+    case "Mesin & VVA":
+      return "background:#fee2e2;color:#991b1b;border:1px solid #fecaca;";
+    case "CVT & Tarikan":
+      return "background:#fef3c7;color:#92400e;border:1px solid #fde68a;";
+    case "Kelistrikan & Aki":
+      return "background:#f3e8ff;color:#6b21a8;border:1px solid #e9d5ff;";
+    case "Kaki-Kaki & Rem":
+      return "background:#dcfce7;color:#166534;border:1px solid #bbf7d0;";
+    case "Kode Error & Fitur":
+      return "background:#e0f2fe;color:#075985;border:1px solid #bae6fd;";
+    default:
+      return "background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1;";
+  }
+}
+
+let currentGen = "Semua";
+let currentCat = "Semua";
+let currentTab = "all";
+let searchQuery = "";
+let visibleLimit = 20;
+let savedIds = JSON.parse(localStorage.getItem("saved_nmax_solutions") || "[]");
+let activeSolution = null;
+
+const listEl = document.getElementById("problemList");
+const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+function getFilteredData() {
+  return uniqueSolutions.filter(item => {
+    const matchGen = currentGen === "Semua" || item.gen === currentGen;
+    const matchCat = currentCat === "Semua" || item.cat === currentCat;
+    const matchTab = currentTab === "all" || savedIds.includes(item.id);
+    const q = searchQuery.toLowerCase();
+    const matchSearch = item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q);
+    return matchGen && matchCat && matchTab && matchSearch;
+  });
+}
+
+function resetSearch() {
+  searchQuery = "";
+  const inputEl = document.getElementById("searchInput");
+  const clearBtn = document.getElementById("clearSearchBtn");
+  if (inputEl) inputEl.value = "";
+  if (clearBtn) clearBtn.style.display = "none";
+  visibleLimit = 20;
+  renderList();
+}
+
+function renderList() {
+  const filtered = getFilteredData();
+  document.getElementById("totalBadge").textContent = uniqueSolutions.length + " Solusi";
+  document.getElementById("countAll").textContent = filtered.length;
+  document.getElementById("countSaved").textContent = savedIds.length;
+
+  const toShow = filtered.slice(0, visibleLimit);
+  loadMoreBtn.style.display = filtered.length > visibleLimit ? "block" : "none";
+
+  if (toShow.length === 0) {
+    const emptyMsg = currentTab === "saved" && !searchQuery
+      ? "⭐ Belum ada solusi NMAX yang Anda simpan."
+      : `🔍 Tidak ada solusi ditemukan untuk kata kunci "<strong>${searchQuery}</strong>".`;
+
+    const resetBtnHtml = searchQuery
+      ? `<br><button class="btn-reset-empty" onclick="resetSearch()">🔄 Tampilkan Semua Solusi</button>`
+      : "";
+
+    listEl.innerHTML = `<div style="text-align:center;padding:40px 20px;color:#64748b;font-size:0.88rem;line-height:1.5;">${emptyMsg}${resetBtnHtml}</div>`;
+    return;
+  }
+
+  // Aktifkan animasi berdenyut khusus saat hasil pencarian muncul
+  const isSearching = searchQuery.trim().length > 0;
+  const pulseClass = isSearching ? "title-pulse" : "";
+
+  listEl.innerHTML = toShow.map(item => {
+    const titleColor = titleColors[(item.id - 1) % titleColors.length];
+    const badgeStyle = getCategoryBadgeStyle(item.cat);
+    const genClass = item.gen === "NMAX Old" ? "gen-old" : "gen-new";
+    return `
+      <div class="card" style="border-left-color: ${titleColor};" onclick="openModal(${item.id})">
+        <div class="card-header">
+          <div class="badge-group">
+            <span class="badge-gen ${genClass}">${item.gen}</span>
+            <span class="badge-brand" style="${badgeStyle}">${item.cat}</span>
+          </div>
+          <span>${savedIds.includes(item.id) ? "⭐" : ""}</span>
+        </div>
+        <h3 class="${pulseClass}" style="color: ${titleColor};">${item.title}</h3>
+        <p>${item.summary}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+function loadMore() {
+  visibleLimit += 20;
+  renderList();
+}
+
+// Listener Tombol Pemisah NMAX Old / NMAX New
+document.querySelectorAll("#genFilter .gen-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#genFilter .gen-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentGen = btn.dataset.gen;
+    if (getFilteredData().length === 0 && searchQuery !== "") {
+      resetSearch();
+      return;
+    }
+    visibleLimit = 20;
+    renderList();
+  });
+});
+
+// Listener Kotak Kategori Komponen
+document.querySelectorAll("#catFilter .cat-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#catFilter .cat-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentCat = btn.dataset.cat;
+    if (getFilteredData().length === 0 && searchQuery !== "") {
+      resetSearch();
+      return;
+    }
+    visibleLimit = 20;
+    renderList();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  const clearBtn = document.getElementById("clearSearchBtn");
+  if (clearBtn) clearBtn.style.display = searchQuery.length > 0 ? "flex" : "none";
+  visibleLimit = 20;
+  renderList();
+});
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById("tabAll").classList.toggle("active", tab === "all");
+  document.getElementById("tabSaved").classList.toggle("active", tab === "saved");
+  document.getElementById("tabDev").classList.toggle("active", tab === "dev");
+
+  const isDev = tab === "dev";
+  document.getElementById("genFilter").style.display = isDev ? "none" : "flex";
+  document.getElementById("catFilter").style.display = isDev ? "none" : "flex";
+  document.getElementById("problemList").style.display = isDev ? "none" : "flex";
+  document.getElementById("devSection").style.display = isDev ? "flex" : "none";
+
+  if (isDev) {
+    loadMoreBtn.style.display = "none";
+  } else {
+    if (getFilteredData().length === 0 && searchQuery !== "") {
+      resetSearch();
+      return;
+    }
+    renderList();
+  }
+}
+
+function openModal(id) {
+  activeSolution = uniqueSolutions.find(s => s.id === id);
+  if (!activeSolution) return;
+
+  const genBadge = document.getElementById("modalGen");
+  genBadge.textContent = activeSolution.gen;
+  genBadge.className = "badge-gen " + (activeSolution.gen === "NMAX Old" ? "gen-old" : "gen-new");
+
+  const badge = document.getElementById("modalBrand");
+  badge.textContent = activeSolution.cat;
+  badge.style = getCategoryBadgeStyle(activeSolution.cat);
+
+  document.getElementById("modalTitle").textContent = activeSolution.title;
+  document.getElementById("modalCause").innerHTML = `<strong>Penyebab:</strong> ${activeSolution.cause}`;
+  document.getElementById("modalSteps").innerHTML = activeSolution.steps.map((s, i) => `
+    <li class="step-item"><span class="step-num">${i + 1}</span><span>${s}</span></li>
+  `).join("");
+  updateBookmarkBtn();
+  document.getElementById("detailModal").classList.add("open");
+}
+
+function hideModal() {
+  document.getElementById("detailModal").classList.remove("open");
+}
+
+function closeModal(e) {
+  if (e.target.id === "detailModal") hideModal();
+}
+
+function updateBookmarkBtn() {
+  const btn = document.getElementById("btnBookmark");
+  const isSaved = savedIds.includes(activeSolution.id);
+  btn.textContent = isSaved ? "⭐ Tersimpan" : "☆ Simpan";
+  btn.classList.toggle("saved", isSaved);
+}
+
+function toggleBookmark() {
+  if (!activeSolution) return;
+  savedIds = savedIds.includes(activeSolution.id)
+    ? savedIds.filter(id => id !== activeSolution.id)
+    : [...savedIds, activeSolution.id];
+  localStorage.setItem("saved_nmax_solutions", JSON.stringify(savedIds));
+  updateBookmarkBtn();
+  renderList();
+}
+
+function shareWhatsApp() {
+  if (!activeSolution) return;
+  const stepsText = activeSolution.steps.map((s, i) => `${i + 1}. ${s}`).join("\n");
+  const text = `*SOLUSI YAMAHA ${activeSolution.gen.toUpperCase()}*\n*${activeSolution.title}*\n\n*Penyebab:* ${activeSolution.cause}\n\n*Cara Mengatasi:*\n${stepsText}`;
+  window.open(`https://wa.me{encodeURIComponent(text)}`, "_blank");
+}
+
+renderList();
+</script>
+</body>
+</html>
