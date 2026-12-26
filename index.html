@@ -1708,9 +1708,10 @@ function closeDescModal() {
         card.className = app.isPremium ? 'app-card premium-card' : 'app-card';
         card.innerHTML = `
          <div>
-            <div class="card-top" onclick="openPreview(${originalIndex})">
-              <img src="${app.icon}" alt="${app.name}" class="app-icon" onerror="this.outerHTML='<div class=\\'app-icon\\'>${app.initials}</div>'">
+           <div class="card-top" onclick="openPreview(${originalIndex})">
+              <img src="${app.icon}" alt="${app.name}" class="app-icon" data-initials="${app.initials}" onerror="this.outerHTML='<div class=&quot;app-icon&quot;>' + this.dataset.initials + '</div>'">
               <div class="app-info">
+
                 <h3>${app.name}</h3>
                 <div class="tag-row" style="flex-wrap:wrap; gap:5px;">
                   ${getCategoryBadge(app.category)}
