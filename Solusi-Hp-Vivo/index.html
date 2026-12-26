@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>50 Solusi & Servis HP VIVO</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --bg: #eff6ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --warning: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #cbd5e1;
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg);
+      min-height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding-bottom: 60px;
+      position: relative;
+    }
+
+    @media (min-width: 500px) {
+      .app-container {
+        margin: 16px auto;
+        min-height: calc(100vh - 32px);
+        border-radius: 28px;
+        border: 8px solid #1e293b;
+        overflow: hidden;
+      }
+      .footer-marquee {
+        bottom: 24px;
+        max-width: 464px;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+      }
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb, #3b82f6);
+      color: white;
+      padding: 20px 16px 16px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    header h1 { font-size: 1.25rem; font-weight: 700; }
+    header p { font-size: 0.8rem; opacity: 0.92; }
+
+    .search-box { position: relative; }
+    .search-box input {
+      width: 100%;
+      padding: 11px 36px 11px 38px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.9rem;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e2e8f0;
+      color: #475569;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Kotak Persegi Kategori Berwarna Beda */
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px 6px;
+      scrollbar-width: none;
+    }
+    .filter-scroll::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .cat-all { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+    .cat-all.active { background: #4338ca; color: #ffffff; }
+
+    .cat-sistem { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+    .cat-sistem.active { background: #7e22ce; color: #ffffff; }
+
+    .cat-baterai { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .cat-baterai.active { background: #d97706; color: #ffffff; }
+
+    .cat-layar { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .cat-layar.active { background: #15803d; color: #ffffff; }
+
+    .cat-sinyal { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+    .cat-sinyal.active { background: #0284c7; color: #ffffff; }
+
+    .cat-kamera { background: #ffe4e6; color: #9f1239; border-color: #fecdd3; }
+    .cat-kamera.active { background: #e11d48; color: #ffffff; }
+
+    .tabs {
+      display: flex;
+      padding: 8px 16px;
+      gap: 10px;
+      border-bottom: 1px solid #bfdbfe;
+      margin-top: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 7px;
+      border: none;
+      background: transparent;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .content-list {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #dbeafe;
+      border-left: 5px solid #3b82f6;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.04);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .card:active { transform: scale(0.98); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .badge-brand {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 0.96rem;
+      margin-bottom: 5px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* Kotak Rating Play Store */
+    .rate-box {
+      margin: 6px 16px 14px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1.5px solid #93c5fd;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .rate-box h4 { font-size: 0.92rem; color: #1e3a8a; margin-bottom: 4px; }
+    .rate-box p { font-size: 0.78rem; color: #475569; margin-bottom: 10px; }
+    .btn-rate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .load-more-btn {
+      margin: 6px 16px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--primary);
+      background: white;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-reset-empty {
+      margin-top: 12px;
+      padding: 9px 18px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Modal Detail */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-sheet {
+      background: white;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-title { font-size: 1.1rem; margin-bottom: 8px; line-height: 1.35; }
+    .cause-box {
+      background: #fffbeb;
+      border-left: 4px solid var(--warning);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      color: #78350f;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .step-num {
+      background: var(--primary);
+      color: white;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .btn-action {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-save { background: #e2e8f0; color: var(--text); }
+    .btn-save.saved { background: #fef08a; color: #854d0e; }
+    .btn-wa { background: #16a34a; color: white; }
+
+    /* Tab Pengembang */
+    .dev-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #bfdbfe;
+      text-align: center;
+    }
+    .dev-card h3 { font-size: 1.15rem; margin-bottom: 6px; color: #1e3a8a; }
+    .dev-card p { font-size: 0.85rem; color: #475569; line-height: 1.5; margin-bottom: 16px; }
+    .btn-dev-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #16a34a;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    /* Footer Running Text Diperlambat (22s) + CMYK Shimmer */
+    .footer-marquee {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 9px 0;
+      font-size: 0.78rem;
+      overflow: hidden;
+      white-space: nowrap;
+      z-index: 50;
+      border-top: 2px solid #2563eb;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scrollLeft 22s linear infinite;
+    }
+
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .cmyk-shimmer {
+      font-weight: 800;
+      background: linear-gradient(90deg, #00ffff 0%, #ff00ff 25%, #ffff00 50%, #ffffff 60%, #00ffff 75%, #ff00ff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: cmykShine 2.5s linear infinite;
+    }
+
+    @keyframes cmykShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>📱 50 Solusi HP VIVO</h1>
+        <p>Panduan Perbaikan Mandiri Funtouch OS</p>
+      </div>
+      <span id="totalBadge" style="font-size: 0.72rem; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px;">50 Solusi</span>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Cari masalah Vivo (cth: FlashCharge, WA, layar)...">
+      <button type="button" class="clear-search-btn" id="clearSearchBtn" onclick="resetSearch()">✕</button>
+    </div>
+  </header>
+
+  <div class="filter-scroll" id="catFilter">
+    <button class="cat-btn cat-all active" data-cat="Semua">Semua Kategori</button>
+    <button class="cat-btn cat-sistem" data-cat="Sistem & Lemot">Sistem & Lemot</button>
+    <button class="cat-btn cat-baterai" data-cat="Baterai & Cas">Baterai & Cas</button>
+    <button class="cat-btn cat-layar" data-cat="Layar & Sentuh">Layar & Sentuh</button>
+    <button class="cat-btn cat-sinyal" data-cat="Sinyal & WiFi">Sinyal & WiFi</button>
+    <button class="cat-btn cat-kamera" data-cat="Kamera & Audio">Kamera & Audio</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabAll" onclick="switchTab('all')">Solusi (<span id="countAll">0</span>)</button>
+    <button class="tab-btn" id="tabSaved" onclick="switchTab('saved')">⭐ Simpan (<span id="countSaved">0</span>)</button>
+    <button class="tab-btn" id="tabDev" onclick="switchTab('dev')">ℹ️ Pengembang</button>
+  </div>
+
+  <div class="content-list" id="problemList"></div>
+  <button class="load-more-btn" id="loadMoreBtn" onclick="loadMore()" style="display:none;">Tampilkan Lebih Banyak ↓</button>
+
+  <div class="content-list" id="devSection" style="display:none;">
+    <div class="dev-card">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">💻</div>
+      <h3><span class="cmyk-shimmer" style="font-size: 1.3rem;">AmandaStudio</span></h3>
+      <p style="font-size: 0.78rem; color: #2563eb; font-weight: 600; margin-bottom: 10px;">Bekasi • Jasa Pembuatan Aplikasi Android & Web</p>
+      <p>
+        Aplikasi <strong>50 Solusi HP VIVO</strong> dikembangkan oleh <strong>AmandaStudio</strong> untuk membantu pengguna mengatasi kendala ringan secara mandiri.<br><br>
+        Ingin membuat aplikasi Android kustom untuk usaha, toko, kasir, sekolah, atau katalog produk Anda? Hubungi kami via WhatsApp:
+      </p>
+      <a href="https://wa.me/6289602682476?text=Halo%20Amanda%20Studio%2C%20saya%20ingin%20bertanya%20tentang%20Jasa%20Pembuatan%20Aplikasi." target="_blank" class="btn-dev-wa">
+        💬 Hubungi WhatsApp AmandaStudio
+      </a>
+
+    </div>
+  </div>
+
+  <div class="rate-box">
+    <h4>⭐ Suka dengan aplikasi ini?</h4>
+    <p>Berikan rating di Play Store agar kami terus semangat memperbarui panduan!</p>
+    <a href="https://google.com" target="_blank" class="btn-rate">
+      ⭐⭐⭐⭐⭐ Berikan Rating di Play Store
+    </a>
+  </div>
+
+  <div class="footer-marquee">
+    <div class="marquee-track">
+      ✨ Aplikasi ini dikembangkan oleh <span class="cmyk-shimmer">AmandaStudio</span> • Suka dengan aplikasi ini? Berikan rating di Play Store ✨
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-top">
+      <span class="badge-brand" id="modalBrand">VIVO</span>
+      <button class="close-btn" onclick="hideModal()">✕</button>
+    </div>
+    <h2 class="modal-title" id="modalTitle">Judul</h2>
+    <div class="cause-box" id="modalCause">Penyebab</div>
+    <ul class="step-list" id="modalSteps"></ul>
+    <div class="modal-actions">
+      <button class="btn-action btn-save" id="btnBookmark" onclick="toggleBookmark()">☆ Simpan</button>
+      <button class="btn-action btn-wa" onclick="shareWhatsApp()">📲 Bagikan WA</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const solutionsData = [
+  // ==================== BAGIAN 26-35: VIVO (1 - 7) ====================
+  {
+    id: 1,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "HP Vivo Lemot dan Memori Cepat Penuh",
+    summary: "Membersihkan file sampah tersembunyi di Funtouch OS.",
+    cause: "Cache aplikasi menumpuk dan fitur Extended RAM membebani penyimpanan internal.",
+    steps: [
+      "Buka aplikasi bawaan 'iManager' di layar utama Vivo.",
+      "Pilih menu 'Pembersihan Ruang' lalu hapus semua file sampah dan cache.",
+      "Buka Pengaturan > RAM dan ruang penyimpanan > matikan Extended RAM jika sisa penyimpanan di bawah 15%.",
+      "Buka File Manager > folder Android > media > com.whatsapp > WhatsApp > Media, hapus video/gambar duplikat di folder 'Sent'.",
+      "Restart HP Vivo Anda agar sistem kembali segar."
+    ]
+  },
+  {
+    id: 2,
+    brand: "Vivo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Vivo Macet Total / Freeze",
+    summary: "Force restart aman tanpa menghapus data di HP Vivo.",
+    cause: "Sistem Funtouch OS mengalami crash sementara saat menjalankan aplikasi berat.",
+    steps: [
+      "Jangan membongkar baterai tanam.",
+      "Tekan dan tahan tombol Power + tombol Volume Bawah secara bersamaan.",
+      "Tahan kedua tombol selama 10 hingga 15 detik hingga layar mati.",
+      "Lepaskan tombol saat logo Vivo muncul di layar."
+    ]
+  },
+  {
+    id: 3,
+    brand: "Vivo",
+    cat: "Baterai & Cas",
+    title: "Fast Charging / FlashCharge Vivo Tidak Muncul",
+    summary: "Mengatasi pengisian daya yang berubah menjadi lambat.",
+    cause: "Kabel data kotor, suhu HP panas, atau fitur pengisian optimal aktif.",
+    steps: [
+      "Bersihkan lubang port charger dengan tusuk gigi kayu secara perlahan.",
+      "Pastikan menggunakan kepala charger dan kabel original Vivo.",
+      "Buka Pengaturan > Baterai > matikan sementara Pengisian Daya Optimal.",
+      "Diamkan HP 10 menit jika suhu terasa panas sebelum mengecas."
+    ]
+  },
+  {
+    id: 4,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "Notifikasi WhatsApp di HP Vivo Sering Terlambat",
+    summary: "Mengatur izin latar belakang di Funtouch OS.",
+    cause: "Sistem membatasi konsumsi baterai aplikasi saat layar terkunci.",
+    steps: [
+      "Tahan ikon WhatsApp > pilih Info Aplikasi > Baterai.",
+      "Pilih opsi 'Tidak dibatasi' (Unrestricted).",
+      "Buka iManager > Manajemen Aplikasi > Mulai Otomatis > aktifkan untuk WhatsApp."
+    ]
+  },
+  {
+    id: 5,
+    brand: "Vivo",
+    cat: "Sinyal & WiFi",
+    title: "Sinyal 4G/5G HP Vivo Sering Hilang atau Silang",
+    summary: "Menyegarkan jaringan seluler pada perangkat Vivo.",
+    cause: "Bug pembacaan kartu SIM atau konfigurasi APN operator tertahan.",
+    steps: [
+      "Tarik panel atas dan aktifkan Mode Pesawat selama 15 detik lalu matikan kembali.",
+      "Buka Pengaturan > Jaringan & Internet > Kartu SIM > Nama Titik Akses (APN) > Reset ke default.",
+      "Keluarkan slot SIM, bersihkan bagian kuningan kartu SIM, lalu pasang ulang."
+    ]
+  },
+  {
+    id: 6,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "Menghilangkan Iklan dan Rekomendasi Aplikasi di HP Vivo",
+    summary: "Mematikan V-Appstore dan saran aplikasi di layar utama.",
+    cause: "Fitur rekomendasi konten bawaan Funtouch OS aktif.",
+    steps: [
+      "Buka Pengaturan > Layar beranda, layar kunci & wallpaper > Pengaturan layar beranda.",
+      "Matikan opsi 'Saran aplikasi' dan 'Rekomendasi panas'.",
+      "Buka aplikasi V-Appstore > Saya > Pengaturan > matikan Pemberitahuan push."
+    ]
+  },
+  {
+    id: 7,
+    brand: "Vivo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Vivo Berkedip / Flicker",
+    summary: "Menstabilkan refresh rate dan kecerahan layar Vivo.",
+    cause: "Bug kecerahan adaptif atau refresh rate otomatis.",
+    steps: [
+      "Buka Pengaturan > Tampilan & Kecerahan > matikan Kecerahan Adaptif.",
+      "Ubah Kecepatan Refresh Layar dari Pintar ke 60Hz.",
+      "Restart perangkat Vivo Anda."
+    ]
+  },
+  // ==================== BAGIAN 36-45: VIVO (8 - 14) ====================
+  {
+    id: 8,
+    brand: "Vivo",
+    cat: "Kamera & Audio",
+    title: "Kamera HP Vivo Buram atau Gagal Fokus",
+    summary: "Mengatasi lensa kamera Vivo yang lambat menangkap fokus.",
+    cause: "Kaca lensa kotor atau cache aplikasi kamera menumpuk.",
+    steps: [
+      "Lap kaca lensa belakang menggunakan kain mikrofiber lembut.",
+      "Tahan ikon Kamera > pilih Info Aplikasi > Penyimpanan & Cache > Hapus Cache.",
+      "Lepas pelindung lensa (ring camera) tambahan jika terpasang."
+    ]
+  },
+  {
+    id: 9,
+    brand: "Vivo",
+    cat: "Kamera & Audio",
+    title: "Suara Speaker HP Vivo Kecil atau Pecah",
+    summary: "Membersihkan sumbatan debu dan menyegarkan audio.",
+    cause: "Lubang speaker bawah tertutup debu atau fitur audio terganggu.",
+    steps: [
+      "Bersihkan lubang speaker bawah dengan sikat gigi kering berbulu halus.",
+      "Putar audio pembersih debu speaker di volume maksimal selama 30 detik.",
+      "Restart HP Vivo untuk menyegarkan chip audio."
+    ]
+  },
+  {
+    id: 10,
+    brand: "Vivo",
+    cat: "Layar & Sentuh",
+    title: "Sensor Sidik Jari di Layar Vivo Tidak Merespons",
+    summary: "Memperbaiki pembacaan fingerprint under-display Vivo.",
+    cause: "Tempered glass terlalu tebal atau permukaan jari basah/berminyak.",
+    steps: [
+      "Hapus data sidik jari lama di Pengaturan > Keamanan > Sidik Jari.",
+      "Bersihkan permukaan layar dan keringkan ujung jari.",
+      "Daftarkan ulang sidik jari dengan menekan sedikit lebih kuat dari berbagai sudut."
+    ]
+  },
+  {
+    id: 11,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "HP Vivo Masuk Mode Aman (Safe Mode) di Pojok Layar",
+    summary: "Mengembalikan aplikasi pihak ketiga yang hilang akibat Safe Mode.",
+    cause: "Tombol Volume Bawah tertekan saat HP dinyalakan.",
+    steps: [
+      "Lepas casing HP untuk memastikan tombol volume tidak terjepit.",
+      "Tekan tombol Power lalu pilih 'Mulai Ulang' (Restart).",
+      "Tunggu hingga HP menyala normal kembali."
+    ]
+  },
+  {
+    id: 12,
+    brand: "Vivo",
+    cat: "Baterai & Cas",
+    title: "HP Vivo Cepat Panas Saat Dipakai Media Sosial",
+    summary: "Menurunkan suhu perangkat Vivo agar tetap adem.",
+    cause: "Sinkronisasi otomatis, GPS aktif, dan kecerahan layar tinggi.",
+    steps: [
+      "Buka iManager > Pendinginan Ponsel untuk menutup aplikasi pemanas.",
+      "Turunkan kecerahan layar di bawah 60%.",
+      "Matikan GPS/Lokasi dan Bluetooth saat tidak digunakan."
+    ]
+  },
+  {
+    id: 13,
+    brand: "Vivo",
+    cat: "Sinyal & WiFi",
+    title: "WiFi HP Vivo Tersambung Tapi Tidak Ada Internet",
+    summary: "Mengatasi koneksi WiFi mentok atau sering putus.",
+    cause: "Konflik alamat IP atau cache DNS router.",
+    steps: [
+      "Buka Pengaturan > Jaringan & Internet > WiFi.",
+      "Ketuk ikon gerigi di samping nama WiFi > pilih Lupakan (Forget).",
+      "Restart HP Vivo lalu sambungkan ulang dengan memasukkan sandi WiFi."
+    ]
+  },
+  {
+    id: 14,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "Aplikasi Sering Keluar Sendiri (Force Close) di Vivo",
+    summary: "Memperbaiki aplikasi yang tertutup tiba-tiba.",
+    cause: "Pembaruan Android System WebView bermasalah atau RAM penuh.",
+    steps: [
+      "Buka Play Store, cari 'Android System WebView' lalu ketuk Update.",
+      "Bersihkan aplikasi di Recent Apps sebelum membuka aplikasi berat.",
+      "Hapus cache aplikasi yang sering force close melalui Info Aplikasi."
+    ]
+  },
+  // ==================== BAGIAN 46-55: VIVO (15 - 21) ====================
+  {
+    id: 15,
+    brand: "Vivo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Vivo Mati Sendiri Saat Menelepon / Dengar Voice Note",
+    summary: "Mengatasi sensor proximity yang terlalu sensitif.",
+    cause: "Sensor jarak di bagian atas layar tertutup debu atau anti gores.",
+    steps: [
+      "Bersihkan area bezel atas dekat lubang speaker telinga.",
+      "Pastikan tempered glass tidak menutupi lubang sensor proximity.",
+      "Uji sensor melalui aplikasi iManager > Pengujian Perangkat Keras."
+    ]
+  },
+  {
+    id: 16,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "HP Vivo Stuck di Logo atau Bootloop Ringan",
+    summary: "Memulihkan sistem Vivo yang gagal masuk ke layar utama.",
+    cause: "Sistem operasi mengalami error saat booting.",
+    steps: [
+      "Matikan HP dengan menahan tombol Power 15 detik.",
+      "Tekan Power + Volume Atas bersamaan hingga masuk ke Fastboot Mode.",
+      "Gunakan tombol Volume untuk memilih 'Recovery Mode' lalu tekan Power.",
+      "Pilih 'Restart' tanpa memilih Wipe Data agar data tetap aman."
+    ]
+  },
+  {
+    id: 17,
+    brand: "Vivo",
+    cat: "Baterai & Cas",
+    title: "Persentase Baterai HP Vivo Loncat atau Tidak Akurat",
+    summary: "Kalibrasi ulang indikator baterai Vivo.",
+    cause: "Pembacaan IC baterai tidak sinkron dengan kapasitas asli.",
+    steps: [
+      "Gunakan HP hingga baterai habis dan mati sendiri.",
+      "Cas HP dalam keadaan mati hingga penuh 100%, lalu diamkan 30 menit.",
+      "Cabut charger dan nyalakan HP seperti biasa."
+    ]
+  },
+  {
+    id: 18,
+    brand: "Vivo",
+    cat: "Kamera & Audio",
+    title: "Mikrofon HP Vivo Tidak Terdengar Saat Telepon atau Rekam Suara",
+    summary: "Memperbaiki input suara mic pada perangkat Vivo.",
+    cause: "Lubang mic tertutup debu atau izin mikrofon aplikasi mati.",
+    steps: [
+      "Periksa lubang kecil mic di samping port charger, bersihkan perlahan.",
+      "Buka Pengaturan > Privasi > Pengelola Izin > Mikrofon > pastikan aplikasi diizinkan.",
+      "Matikan Bluetooth agar suara tidak dialihkan ke headset Bluetooth."
+    ]
+  },
+  {
+    id: 19,
+    brand: "Vivo",
+    cat: "Sinyal & WiFi",
+    title: "Bluetooth HP Vivo Gagal Terhubung ke TWS atau Speaker",
+    summary: "Mengatasi pairing Bluetooth yang sering gagal.",
+    cause: "Cache Bluetooth penuh atau terlalu banyak perangkat tersimpan.",
+    steps: [
+      "Buka Pengaturan > Bluetooth > hapus daftar perangkat lama yang tidak dipakai.",
+      "Buka Pengaturan > Sistem > Opsi Reset > Reset WiFi, seluler & Bluetooth.",
+      "Restart HP dan ulangi proses pairing."
+    ]
+  },
+  {
+    id: 20,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "Tombol Navigasi Bawah / Gestur HP Vivo Tidak Berfungsi",
+    summary: "Mengembalikan tombol kembali dan home yang macet.",
+    cause: "Bug pada peluncur sistem (Funtouch Launcher).",
+    steps: [
+      "Buka Pengaturan > Aplikasi > Lihat semua aplikasi.",
+      "Cari 'Peluncur Sistem' (System Launcher) > Paksa Berhenti > Hapus Cache.",
+      "Atur ulang navigasi di Pengaturan > Sistem > Navigasi sistem."
+    ]
+  },
+  {
+    id: 21,
+    brand: "Vivo",
+    cat: "Baterai & Cas",
+    title: "HP Vivo Tidak Mengisi Daya Sama Sekali Saat Dicolok",
+    summary: "Pengecekan bertahap saat HP Vivo mati total saat dicas.",
+    cause: "Kabel putus, adaptor rusak, atau baterai deep discharge.",
+    steps: [
+      "Coba gunakan kabel dan kepala charger lain yang dipastikan normal.",
+      "Colokkan ke stopkontak dinding langsung (hindari colokan cabang/laptop).",
+      "Biarkan tercolok selama 30 menit sebelum menekan tombol Power."
+    ]
+  },
+
+  // ==================== BAGIAN 56-65: VIVO (22 - 28) ====================
+  {
+    id: 22,
+    brand: "Vivo",
+    cat: "Kamera & Audio",
+    title: "Aplikasi Kamera Vivo Muncul Pesan 'Kamera Error'",
+    summary: "Mengatasi aplikasi kamera bawaan yang tidak bisa dibuka.",
+    cause: "Kamera masih digunakan oleh aplikasi lain di latar belakang.",
+    steps: [
+      "Tutup semua aplikasi di Recent Apps.",
+      "Buka Info Aplikasi Kamera > Paksa Berhenti > Hapus Data.",
+      "Restart HP Vivo untuk me-reset modul kamera."
+    ]
+  },
+  {
+    id: 23,
+    brand: "Vivo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Vivo Terkunci Fitur TalkBack (Suara Wanita & Kotak Hijau)",
+    summary: "Mematikan mode aksesibilitas tunanetra yang tidak sengaja aktif.",
+    cause: "Tombol Volume Atas dan Bawah tertekan bersamaan selama 3 detik.",
+    steps: [
+      "Tekan dan tahan tombol Volume Atas + Volume Bawah bersamaan selama 3 detik.",
+      "Jika belum mati, ketuk menu Pengaturan 1x lalu ketuk 2x cepat untuk membuka.",
+      "Gunakan dua jari untuk menggulir layar ke Pintasan & Aksesibilitas > Aksesibilitas > TalkBack > Matikan."
+    ]
+  },
+  {
+    id: 24,
+    brand: "Vivo",
+    cat: "Sinyal & WiFi",
+    title: "Hotspot Pribadi HP Vivo Tidak Bisa Tersambung ke Perangkat Lain",
+    summary: "Memperbaiki tethering WiFi Vivo yang bermasalah.",
+    cause: "Batas koneksi tercapai atau pita frekuensi 5GHz tidak didukung perangkat penerima.",
+    steps: [
+      "Buka Pengaturan > Jaringan & Internet > Hotspot & tethering > Hotspot WiFi.",
+      "Ubah Pita AP (AP Band) dari 5.0 GHz ke 2.4 GHz.",
+      "Ubah batas koneksi maksimum menjadi tidak terbatas."
+    ]
+  },
+  {
+    id: 25,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "Play Store di HP Vivo Tidak Bisa Download / Menunggu Download",
+    summary: "Mengatasi unduhan aplikasi yang macet di Google Play Store.",
+    cause: "Cache Play Store korup atau pembatasan data latar belakang.",
+    steps: [
+      "Buka Info Aplikasi Google Play Store > Penyimpanan > Hapus Cache dan Hapus Data.",
+      "Lakukan hal yang sama pada 'Layanan Google Play' (Hapus Cache saja).",
+      "Buka Play Store kembali dan ulangi unduhan."
+    ]
+  },
+  {
+    id: 26,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "HP Vivo Tidak Bisa Screenshot Menggunakan 3 Jari",
+    summary: "Mengaktifkan kembali fitur tangkapan layar usap 3 jari.",
+    cause: "Fitur S-Capture tidak aktif atau layar terhalang aplikasi sensitif.",
+    steps: [
+      "Buka Pengaturan > Pintasan & Aksesibilitas > S-Capture.",
+      "Aktifkan opsi 'Geser ke bawah dengan tiga jari untuk mengambil tangkapan layar'.",
+      "Gunakan kombinasi tombol Power + Volume Bawah jika aplikasi memblokir screenshot."
+    ]
+  },
+  {
+    id: 27,
+    brand: "Vivo",
+    cat: "Baterai & Cas",
+    title: "Baterai HP Vivo Terkuras Drastis Saat Malam / Tidur",
+    summary: "Menghentikan konsumsi baterai siaga (standby drain) di Vivo.",
+    cause: "Aplikasi latar belakang dan jaringan 5G aktif mencari sinyal saat tidur.",
+    steps: [
+      "Buka Pengaturan > Baterai > Konsumsi daya latar belakang.",
+      "Batasi aplikasi media sosial dan belanja online agar tidak berjalan saat layar mati.",
+      "Aktifkan mode Jangan Ganggu atau Mode Pesawat saat tidur."
+    ]
+  },
+  {
+    id: 28,
+    brand: "Vivo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Vivo Terlalu Redup Meski Kecerahan Sudah Penuh",
+    summary: "Mengatasi layar redup otomatis akibat suhu atau pengaturan.",
+    cause: "Suhu perangkat tinggi atau fitur Redup Ekstra aktif.",
+    steps: [
+      "Tarik pusat kontrol atas, pastikan ikon 'Redup Ekstra' (Extra Dim) dalam keadaan mati.",
+      "Diamkan HP di ruangan sejuk jika perangkat terasa hangat.",
+      "Matikan Kecerahan Adaptif di Pengaturan > Tampilan & Kecerahan."
+    ]
+  },
+
+  // ==================== BAGIAN 66-75: VIVO (29 - 35) ====================
+  {
+    id: 29,
+    brand: "Vivo",
+    cat: "Kamera & Audio",
+    title: "Hasil Foto Kamera Depan Vivo Terbalik (Mirror)",
+    summary: "Mengatur agar tulisan di foto selfie terbaca normal.",
+    cause: "Pengaturan cermin selfie aktif secara bawaan.",
+    steps: [
+      "Buka aplikasi Kamera > beralih ke kamera depan.",
+      "Ketuk ikon gerigi (Pengaturan) di pojok kanan atas.",
+      "Matikan opsi 'Selfie cermin' (Mirrored selfie)."
+    ]
+  },
+  {
+    id: 30,
+    brand: "Vivo",
+    cat: "Sinyal & WiFi",
+    title: "GPS / Google Maps di HP Vivo Tidak Akurat atau Melenceng",
+    summary: "Kalibrasi kompas dan akurasi lokasi pada Vivo.",
+    cause: "Akurasi lokasi tinggi belum aktif atau kompas terganggu magnet casing.",
+    steps: [
+      "Buka Pengaturan > Lokasi > Layanan Lokasi > Akurasi Lokasi Google > Aktifkan.",
+      "Lepas casing yang memiliki magnet.",
+      "Buka Google Maps, ketuk titik biru lokasi Anda, lalu pilih 'Kalibrasi' dan gerakkan HP membentuk angka 8."
+    ]
+  },
+  {
+    id: 31,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "Keyboard HP Vivo Hilang atau Tidak Muncul Saat Mengetik",
+    summary: "Memulihkan papan ketik Gboard yang error di Vivo.",
+    cause: "Aplikasi Gboard mengalami crash atau terhenti.",
+    steps: [
+      "Buka Pengaturan > Sistem > Bahasa & Masukan > Keyboard di layar.",
+      "Pilih Gboard > Penyimpanan > Hapus Cache.",
+      "Restart HP Vivo Anda."
+    ]
+  },
+  {
+    id: 32,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "HP Vivo Tidak Bisa Instal Aplikasi APK dari Luar Play Store",
+    summary: "Memberi izin instalasi sumber tidak dikenal di Funtouch OS.",
+    cause: "Keamanan sistem memblokir file APK dari browser atau WhatsApp.",
+    steps: [
+      "Buka Pengaturan > Aplikasi > Akses aplikasi khusus > Instal aplikasi yang tidak dikenal.",
+      "Pilih Chrome atau File Manager, lalu aktifkan 'Izinkan dari sumber ini'.",
+      "Ulangi proses instalasi file APK."
+    ]
+  },
+  {
+    id: 33,
+    brand: "Vivo",
+    cat: "Kamera & Audio",
+    title: "Suara Video Rekam Layar di HP Vivo Tidak Ada",
+    summary: "Mengatur sumber audio pada perekam layar Vivo.",
+    cause: "Pengaturan perekaman suara disetel ke 'Tidak ada'.",
+    steps: [
+      "Tarik panel notifikasi, tekan dan tahan ikon 'Rekam Layar'.",
+      "Ketuk 'Rekam suara' lalu pilih 'Audio sistem' atau 'Audio sistem dan suara mikrofon'.",
+      "Mulai perekaman layar kembali."
+    ]
+  },
+  {
+    id: 34,
+    brand: "Vivo",
+    cat: "Layar & Sentuh",
+    title: "Layar Sentuh HP Vivo Bergerak Sendiri (Ghost Touch)",
+    summary: "Menghentikan sentuhan acak pada layar Vivo.",
+    cause: "Charger palsu (arus bocor), layar lembap, atau anti gores rusak.",
+    steps: [
+      "Cabut kabel charger segera jika terjadi saat mengecas.",
+      "Matikan layar, bersihkan seluruh permukaan kaca dengan tisu kering.",
+      "Lepas tempered glass yang retak atau terangkat di bagian pinggir."
+    ]
+  },
+  {
+    id: 35,
+    brand: "Vivo",
+    cat: "Sinyal & WiFi",
+    title: "Kartu SIM Tidak Terbaca di HP Vivo (No SIM Card)",
+    summary: "Mengatasi slot SIM Vivo yang gagal mendeteksi kartu.",
+    cause: "Posisi kartu bergeser atau chip SIM sudah usang.",
+    steps: [
+      "Keluarkan tray SIM menggunakan SIM ejector.",
+      "Lap bagian chip emas kartu SIM menggunakan penghapus pensil lembut.",
+      "Pasang kembali kartu hingga rata dengan tray dan restart HP."
+    ]
+  },
+
+  // ==================== BAGIAN 76-85: VIVO (36 - 42) ====================
+  {
+    id: 36,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "Layar Kunci HP Vivo Berubah-ubah Wallpaper Sendiri",
+    summary: "Mematikan fitur Poster Layar Kunci yang menyedot kuota.",
+    cause: "Fitur Lock Screen Poster aktif secara default.",
+    steps: [
+      "Buka Pengaturan > Layar beranda, layar kunci & wallpaper > Pengaturan layar kunci.",
+      "Pilih 'Poster layar kunci' > matikan sakelar 'Putar wallpaper'."
+    ]
+  },
+  {
+    id: 37,
+    brand: "Vivo",
+    cat: "Baterai & Cas",
+    title: "Muncul Peringatan Suhu Baterai Terlalu Rendah / Tinggi di Vivo",
+    summary: "Mengatasi proteksi pengisian daya akibat sensor suhu.",
+    cause: "Suhu lingkungan ekstrem atau konektor baterai longgar.",
+    steps: [
+      "Pindahkan HP ke ruangan dengan suhu ruang normal (20-28°C).",
+      "Lepas casing HP dan diamkan 15 menit tanpa digunakan.",
+      "Jika peringatan muncul terus meski HP dingin, periksa konektor baterai di tempat servis."
+    ]
+  },
+  {
+    id: 38,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "Gagal Update Sistem (Funtouch OS) di HP Vivo",
+    summary: "Mengatasi pembaruan perangkat lunak yang berhenti di tengah jalan.",
+    cause: "Ruang penyimpanan internal kurang atau koneksi WiFi terputus.",
+    steps: [
+      "Pastikan sisa penyimpanan internal minimal 5 GB.",
+      "Gunakan jaringan WiFi yang stabil (hindari hotspot dari HP lain).",
+      "Buka Pengaturan > Pembaruan Sistem > ketuk ikon gerigi > ulangi pengunduhan."
+    ]
+  },
+  {
+    id: 39,
+    brand: "Vivo",
+    cat: "Kamera & Audio",
+    title: "Headset Kabel Tidak Terdeteksi di HP Vivo",
+    summary: "Memperbaiki jack audio 3.5mm atau adapter Type-C Vivo.",
+    cause: "Debu menumpuk di dalam lubang jack audio atau fitur OTG belum aktif.",
+    steps: [
+      "Bersihkan lubang jack headset dengan cotton bud tipis kering.",
+      "Jika memakai adapter Type-C, buka Pengaturan > Bluetooth & perangkat > aktifkan 'OTG'.",
+      "Putar colokan headset perlahan saat terpasang."
+    ]
+  },
+  {
+    id: 40,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "Layar Beranda Vivo Berantakan dan Ikon Hilang",
+    summary: "Mengatur ulang tata letak layar utama Vivo.",
+    cause: "Pengaturan tata letak beranda berubah atau mode laci aplikasi aktif.",
+    steps: [
+      "Cubit layar utama dengan dua jari > pilih Pengaturan beranda.",
+      "Pilih 'Gaya layar beranda' dan sesuaikan antara Standar atau Laci.",
+      "Susun ulang ikon aplikasi sesuai keinginan."
+    ]
+  },
+  {
+    id: 41,
+    brand: "Vivo",
+    cat: "Sinyal & WiFi",
+    title: "Jaringan 5G Tidak Muncul di HP Vivo 5G",
+    summary: "Mengaktifkan mode jaringan 5G pada HP Vivo yang mendukung.",
+    cause: "Jenis jaringan pilihan masih terkunci di 4G/LTE atau kartu SIM belum mendukung.",
+    steps: [
+      "Buka Pengaturan > Jaringan & Internet > Kartu SIM > Jenis jaringan pilihan.",
+      "Pilih opsi '5G/4G/3G/2G (Otomatis)'.",
+      "Pastikan area Anda sudah tercakup sinyal 5G operator."
+    ]
+  },
+  {
+    id: 42,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "HP Vivo Lag / Patah-Patah Saat Bermain Game Berat",
+    summary: "Mengoptimalkan Mode Ultra Game di HP Vivo.",
+    cause: "Aplikasi latar belakang memakan RAM dan suhu meningkat.",
+    steps: [
+      "Buka Pengaturan > Mode Ultra Game > tambahkan game Anda.",
+      "Saat di dalam game, usap dari sisi layar untuk membuka panel game dan pilih mode 'Performa' atau 'Boost'.",
+      "Turunkan pengaturan grafis dalam game ke Medium dengan FPS High."
+    ]
+  },
+  // ==================== BAGIAN 86-95: VIVO (43 - 50) ====================
+  {
+    id: 43,
+    brand: "Vivo",
+    cat: "Layar & Sentuh",
+    title: "Warna Layar HP Vivo Terlihat Kekuningan",
+    summary: "Mengembalikan suhu warna layar Vivo agar putih natural.",
+    cause: "Fitur Perlindungan Mata (Eye Protection) aktif otomatis.",
+    steps: [
+      "Tarik pusat kontrol dari atas layar.",
+      "Matikan ikon 'Perlindungan Mata'.",
+      "Buka Pengaturan > Tampilan & Kecerahan > Warna layar > geser pengatur suhu warna ke posisi tengah (Default)."
+    ]
+  },
+  {
+    id: 44,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "File Foto dan Video di Galeri Vivo Hilang Tiba-Tiba",
+    summary: "Memeriksa folder tersembunyi dan tempat sampah di Album Vivo.",
+    cause: "File terhapus tidak sengaja atau tersimpan di folder aman.",
+    steps: [
+      "Buka aplikasi Album > gulir ke bawah ke bagian 'Baru Dihapus' (Recently Deleted).",
+      "Pulihkan foto/video yang masih berada dalam masa 30 hari.",
+      "Periksa File Manager > Brankas (Safe Box) jika sempat disembunyikan."
+    ]
+  },
+  {
+    id: 45,
+    brand: "Vivo",
+    cat: "Baterai & Cas",
+    title: "Charger Original Vivo Berbunyi Mendengung Halus",
+    summary: "Memastikan keamanan adaptor pengisi daya cepat Vivo.",
+    cause: "Getaran komponen induktor saat arus daya tinggi mengalir (coil whine).",
+    steps: [
+      "Pastikan steker menancap kuat dan tidak longgar di stopkontak.",
+      "Jika disertai panas berlebih atau bau hangus, segera hentikan pemakaian dan ganti adaptor.",
+      "Gunakan stabilizer jika tegangan listrik rumah tidak stabil."
+    ]
+  },
+  {
+    id: 46,
+    brand: "Vivo",
+    cat: "Kamera & Audio",
+    title: "Video Perekaman Kamera Vivo Terasa Patah-Patah",
+    summary: "Menstabilkan frame rate perekaman video di HP Vivo.",
+    cause: "Penyimpanan hampir penuh atau stabilisasi video aktif di kondisi kurang cahaya.",
+    steps: [
+      "Pastikan memori internal tersisa minimal 3 GB sebelum merekam video panjang.",
+      "Buka Kamera > Video > ubah resolusi dari 4K ke 1080p 30fps/60fps.",
+      "Matikan fitur Super Anti-Shake saat merekam di malam hari."
+    ]
+  },
+  {
+    id: 47,
+    brand: "Vivo",
+    cat: "Sinyal & WiFi",
+    title: "HP Vivo Tidak Bisa Terhubung ke PC / Laptop Lewat Kabel USB",
+    summary: "Mengaktifkan mode transfer file MTP pada HP Vivo.",
+    cause: "Mode USB default hanya diatur untuk mengisi daya.",
+    steps: [
+      "Sambungkan HP ke laptop dengan kabel data yang mendukung transfer file.",
+      "Tarik panel notifikasi HP > ketuk 'Mengisi daya perangkat ini melalui USB'.",
+      "Ubah pilihan menjadi 'Transfer File'."
+    ]
+  },
+  {
+    id: 48,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "Lupa Sandi Kunci Aplikasi / Enkripsi Aplikasi di Vivo",
+    summary: "Memulihkan akses ke aplikasi yang terkunci di iManager.",
+    cause: "Lupa kata sandi privasi yang dibuat sebelumnya.",
+    steps: [
+      "Buka aplikasi yang terkunci, lalu ketuk tulisan 'Lupa kata sandi' di layar input.",
+      "Jawab dua pertanyaan keamanan yang Anda buat saat pertama kali mengatur kunci.",
+      "Buat sandi privasi baru setelah verifikasi berhasil."
+    ]
+  },
+  {
+    id: 49,
+    brand: "Vivo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Vivo Tidak Menyala Saat Ada Panggilan Masuk",
+    summary: "Memperbaiki notifikasi panggilan masuk yang hanya berdering.",
+    cause: "Izin tampilan layar penuh aplikasi Telepon terblokir.",
+    steps: [
+      "Buka Info Aplikasi 'Telepon' (Phone) > Pemberitahuan.",
+      "Pastikan semua kategori notifikasi panggilan masuk diaktifkan.",
+      "Hapus cache aplikasi Telepon lalu restart HP."
+    ]
+  },
+  {
+    id: 50,
+    brand: "Vivo",
+    cat: "Sistem & Lemot",
+    title: "HP Vivo Restart Sendiri Berulang Kali Saat Membuka Aplikasi",
+    summary: "Mengatasi crash sistem akibat aplikasi korup di Vivo.",
+    cause: "Konflik perangkat lunak atau memori sistem penuh.",
+    steps: [
+      "Hapus aplikasi terakhir yang baru saja diinstal sebelum masalah muncul.",
+      "Buka Pengaturan > Sistem > Opsi Reset > Reset semua pengaturan (tidak menghapus foto/file).",
+      "Lakukan pencadangan data ke Google Drive untuk berjaga-jaga."
+    ]
+  }
+];
+// ==================== BAGIAN 96-100: MESIN & PENUTUP ====================
+const uniqueSolutions = Array.from(new Map(solutionsData.map(item => [item.id, item])).values());
+
+// Palet warna lembut & elegan untuk variasi 50 judul masalah
+const titleColors = [
+  "#1d4ed8", // Biru Royal
+  "#6d28d9", // Ungu Indigo
+  "#047857", // Hijau Zamrud
+  "#b45309", // Kuning Emas Gelap
+  "#be123c", // Merah Mawar
+  "#0369a1", // Biru Laut
+  "#4338ca", // Nila
+  "#0f766e"  // Toska Gelap
+];
+
+// Warna lencana kategori serasi dengan tombol kategori di atas
+function getCategoryBadgeStyle(cat) {
+  switch (cat) {
+    case "Sistem & Lemot":
+      return "background:#f3e8ff;color:#6b21a8;border:1px solid #e9d5ff;";
+    case "Baterai & Cas":
+      return "background:#fef3c7;color:#92400e;border:1px solid #fde68a;";
+    case "Layar & Sentuh":
+      return "background:#dcfce7;color:#166534;border:1px solid #bbf7d0;";
+    case "Sinyal & WiFi":
+      return "background:#e0f2fe;color:#075985;border:1px solid #bae6fd;";
+    case "Kamera & Audio":
+      return "background:#ffe4e6;color:#9f1239;border:1px solid #fecdd3;";
+    default:
+      return "background:#e0e7ff;color:#3730a3;border:1px solid #c7d2fe;";
+  }
+}
+
+let currentCat = "Semua";
+let currentTab = "all";
+let searchQuery = "";
+let visibleLimit = 15;
+let savedIds = JSON.parse(localStorage.getItem("saved_vivo_solutions") || "[]");
+let activeSolution = null;
+
+const listEl = document.getElementById("problemList");
+const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+function getFilteredData() {
+  return uniqueSolutions.filter(item => {
+    const matchCat = currentCat === "Semua" || item.cat === currentCat;
+    const matchTab = currentTab === "all" || savedIds.includes(item.id);
+    const q = searchQuery.toLowerCase();
+    const matchSearch = item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q);
+    return matchCat && matchTab && matchSearch;
+  });
+}
+
+function resetSearch() {
+  searchQuery = "";
+  const inputEl = document.getElementById("searchInput");
+  const clearBtn = document.getElementById("clearSearchBtn");
+  if (inputEl) inputEl.value = "";
+  if (clearBtn) clearBtn.style.display = "none";
+  visibleLimit = 15;
+  renderList();
+}
+
+function renderList() {
+  const filtered = getFilteredData();
+  document.getElementById("totalBadge").textContent = uniqueSolutions.length + " Solusi";
+  document.getElementById("countAll").textContent = filtered.length;
+  document.getElementById("countSaved").textContent = savedIds.length;
+
+  const toShow = filtered.slice(0, visibleLimit);
+  loadMoreBtn.style.display = filtered.length > visibleLimit ? "block" : "none";
+
+  if (toShow.length === 0) {
+    const emptyMsg = currentTab === "saved" && !searchQuery
+      ? "⭐ Belum ada solusi yang Anda simpan."
+      : `🔍 Tidak ada solusi ditemukan untuk kata kunci "<strong>${searchQuery}</strong>".`;
+
+    const resetBtnHtml = searchQuery
+      ? `<br><button class="btn-reset-empty" onclick="resetSearch()">🔄 Tampilkan Semua Solusi</button>`
+      : "";
+
+    listEl.innerHTML = `<div style="text-align:center;padding:40px 20px;color:#64748b;font-size:0.88rem;line-height:1.5;">${emptyMsg}${resetBtnHtml}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = toShow.map(item => {
+    const titleColor = titleColors[(item.id - 1) % titleColors.length];
+    const badgeStyle = getCategoryBadgeStyle(item.cat);
+    return `
+      <div class="card" style="border-left-color: ${titleColor};" onclick="openModal(${item.id})">
+        <div class="card-header">
+          <span class="badge-brand" style="${badgeStyle}">VIVO • ${item.cat}</span>
+          <span>${savedIds.includes(item.id) ? "⭐" : ""}</span>
+        </div>
+        <h3 style="color: ${titleColor};">${item.title}</h3>
+        <p>${item.summary}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+function loadMore() {
+  visibleLimit += 15;
+  renderList();
+}
+
+document.querySelectorAll("#catFilter .cat-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#catFilter .cat-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentCat = btn.dataset.cat;
+    if (getFilteredData().length === 0 && searchQuery !== "") {
+      resetSearch();
+      return;
+    }
+    visibleLimit = 15;
+    renderList();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  const clearBtn = document.getElementById("clearSearchBtn");
+  if (clearBtn) clearBtn.style.display = searchQuery.length > 0 ? "flex" : "none";
+  visibleLimit = 15;
+  renderList();
+});
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById("tabAll").classList.toggle("active", tab === "all");
+  document.getElementById("tabSaved").classList.toggle("active", tab === "saved");
+  document.getElementById("tabDev").classList.toggle("active", tab === "dev");
+
+  const isDev = tab === "dev";
+  document.getElementById("catFilter").style.display = isDev ? "none" : "flex";
+  document.getElementById("problemList").style.display = isDev ? "none" : "flex";
+  document.getElementById("devSection").style.display = isDev ? "flex" : "none";
+
+  if (isDev) {
+    loadMoreBtn.style.display = "none";
+  } else {
+    if (getFilteredData().length === 0 && searchQuery !== "") {
+      resetSearch();
+      return;
+    }
+    renderList();
+  }
+}
+
+function openModal(id) {
+  activeSolution = uniqueSolutions.find(s => s.id === id);
+  if (!activeSolution) return;
+  const badge = document.getElementById("modalBrand");
+  badge.textContent = "VIVO • " + activeSolution.cat;
+  badge.style = getCategoryBadgeStyle(activeSolution.cat);
+
+  document.getElementById("modalTitle").textContent = activeSolution.title;
+  document.getElementById("modalCause").innerHTML = `<strong>Penyebab:</strong> ${activeSolution.cause}`;
+  document.getElementById("modalSteps").innerHTML = activeSolution.steps.map((s, i) => `
+    <li class="step-item"><span class="step-num">${i + 1}</span><span>${s}</span></li>
+  `).join("");
+  updateBookmarkBtn();
+  document.getElementById("detailModal").classList.add("open");
+}
+
+function hideModal() {
+  document.getElementById("detailModal").classList.remove("open");
+}
+
+function closeModal(e) {
+  if (e.target.id === "detailModal") hideModal();
+}
+
+function updateBookmarkBtn() {
+  const btn = document.getElementById("btnBookmark");
+  const isSaved = savedIds.includes(activeSolution.id);
+  btn.textContent = isSaved ? "⭐ Tersimpan" : "☆ Simpan";
+  btn.classList.toggle("saved", isSaved);
+}
+
+function toggleBookmark() {
+  if (!activeSolution) return;
+  savedIds = savedIds.includes(activeSolution.id)
+    ? savedIds.filter(id => id !== activeSolution.id)
+    : [...savedIds, activeSolution.id];
+  localStorage.setItem("saved_vivo_solutions", JSON.stringify(savedIds));
+  updateBookmarkBtn();
+  renderList();
+}
+
+function shareWhatsApp() {
+  if (!activeSolution) return;
+  const stepsText = activeSolution.steps.map((s, i) => `${i + 1}. ${s}`).join("\n");
+  const text = `*SOLUSI HP VIVO*\n*${activeSolution.title}*\n\n*Penyebab:* ${activeSolution.cause}\n\n*Cara Mengatasi:*\n${stepsText}`;
+  window.open(`https://wa.me{encodeURIComponent(text)}`, "_blank");
+}
+
+renderList();
+</script>
+</body>
+</html>
