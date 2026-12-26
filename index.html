@@ -1,40 +1,1921 @@
-/* Wadah deretan tombol kategori */
-.category-bar {
-  display: flex !important;
-  flex-wrap: nowrap !important;          /* Paksa tetap 1 baris di HP */
-  justify-content: flex-start !important; /* Mulai dari kiri agar tidak terpotong */
-  overflow-x: auto !important;           /* Bisa digeser ke samping dengan jari */
-  -webkit-overflow-scrolling: touch;
-  gap: 8px !important;
-  padding: 12px 16px !important;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APK Android Store - Download Aplikasi Android Gratis &amp; Premium</title>
+  <meta name="description" content="Download kumpulan aplikasi Android gratis &amp; premium orisinal dan ringan: aplikasi kasir UMKM, kuliner, edukasi sekolah, jadwal sholat &amp; religi, tools &amp; AI, panduan service, hingga game." />
+  <meta name="keywords" content="download apk android, aplikasi android gratis, aplikasi umkm kasir, aplikasi edukasi android, aplikasi religi jadwal sholat, tools ai android, panduan service, game android" />
+  <meta name="author" content="APK Android Store" />
+  <meta name="robots" content="index, follow" />
 
-.category-bar::-webkit-scrollbar {
-  display: none;
-}
+  <!-- Open Graph / Media Sosial -->
+  <meta property="og:site_name" content="APK Android Store" />
+  <meta property="og:title" content="APK Android Store - Download Aplikasi Android Gratis &amp; Premium" />
+  <meta property="og:description" content="Direktori aplikasi Android ringan, aman, dan siap pakai untuk bisnis UMKM, kasir offline, kuliner, edukasi, religi, tools &amp; AI, panduan service, hingga game." />
+  <meta property="og:url" content="https://apkandroid.web.id" />
+  <meta property="og:type" content="website" />
 
-/* Desain tiap tombol kategori (.cat-btn) */
-.cat-btn {
-  flex: 0 0 auto !important;
-  white-space: nowrap !important;
-  display: inline-flex !important;
+  <!-- Canonical URL (Sudah diperbaiki) -->
+  <link rel="canonical" href="https://apkandroid.web.id" />
+  <style>
+/* Tombol CTA Cek Deskripsi di Kartu */
+.btn-cek-deskripsi {
+  width: 100%;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px !important;
-  border-radius: 999px;
-  font-size: 13px !important;
+  justify-content: space-between;
+  padding: 10px 14px;
+  margin: 12px 0;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1.5px dashed #93c5fd;
+  border-radius: 10px;
+  color: #1d4ed8;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: all 0.2s ease;
 }
 
-/* Di layar desktop yang lebar, tombol kembali rata tengah */
-@media (min-width: 768px) {
-  .category-bar {
-    justify-content: center !important;
-    flex-wrap: wrap !important;
+.btn-cek-deskripsi:hover {
+  background: #dbeafe;
+  border-style: solid;
+  transform: translateY(-1px);
+}
+
+.btn-cek-deskripsi .cta-badge {
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* Popup Modal Deskripsi Lengkap */
+.desc-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(3px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.desc-modal-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 460px;
+  max-height: 82vh;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.desc-modal-header {
+  padding: 16px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.desc-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.desc-modal-close {
+  background: #e2e8f0;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: bold;
+  color: #475569;
+  cursor: pointer;
+}
+
+.desc-modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #334155;
+  white-space: pre-line; /* Menjaga enter/baris baru tetap rapi */
+}
+
+.desc-modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  text-align: right;
+}
+
+.btn-tutup-modal {
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+    :root {
+      --bg-dark: #0f172a;
+      --bg-light: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --btn-grad: linear-gradient(135deg, #00c853 0%, #00bfa5 50%, #0091ea 100%);
+      --btn-shadow: 0 8px 20px -4px rgba(0, 200, 83, 0.5);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #1e1b4b 0%, #312e81 45%, #4f46e5 100%);
+      color: #ffffff;
+      padding: 56px 20px 68px;
+      text-align: center;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+      box-shadow: 0 12px 30px rgba(30, 27, 75, 0.25);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      padding: 6px 16px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+         .hero h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .hero-main-title {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub-title {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #e0e7ff;
+    }
+
+    /* Teks AmandaStudio: Gradasi CMYK + Efek Kilatan Cahaya */
+    .text-cmyk {
+      background: linear-gradient(
+        110deg,
+        #00ffff 0%,     /* Cyan */
+        #ff00ff 28%,    /* Magenta */
+        #ffff00 52%,    /* Yellow */
+        #ffffff 60%,    /* Kilatan Cahaya Putih */
+        #1e293b 68%,    /* Key / Hitam */
+        #00ffff 85%,    /* Cyan */
+        #ff00ff 100%    /* Magenta */
+      );
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 3.5s linear infinite;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    @keyframes textShimmer {
+      0% {
+        background-position: 200% center;
+      }
+      100% {
+        background-position: -200% center;
+      }
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto;
+      color: #dbeafe;
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    /* Penyesuaian Khusus Layar HP agar Rapi */
+    @media (max-width: 600px) {
+      .hero {
+        padding: 42px 16px 56px;
+        border-bottom-left-radius: 26px;
+        border-bottom-right-radius: 26px;
+      }
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+      .hero-sub-title {
+        font-size: 1.12rem;
+        margin-top: 2px;
+      }
+      .hero p {
+        font-size: 0.88rem;
+        line-height: 1.6;
+      }
+    }
+
+    .search-wrapper {
+      max-width: 680px;
+      margin: -28px auto 24px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 99px;
+      border: 2px solid #ffffff;
+      background: #ffffff;
+      font-size: 1rem;
+      color: var(--text-main);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 12px 30px rgba(79, 70, 229, 0.2);
+    }
+
+    .category-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0 16px;
+      margin-bottom: 30px;
+    }
+
+    .cat-btn {
+      padding: 8px 18px;
+      border-radius: 99px;
+      border: none;
+      background: #ffffff;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(79, 70, 229, 0.3);
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 60px;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .app-card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.1);
+      border-color: #c7d2fe;
+    }
+
+    .app-card.premium-card {
+      border: 1.5px solid #eab308;
+      background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.14);
+    }
+
+    .app-card.premium-card:hover {
+      border-color: #ca8a04;
+      box-shadow: 0 18px 36px rgba(234, 179, 8, 0.24);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .app-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.15);
+    }
+
+    .app-info h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tag-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #eef2ff;
+      color: #4338ca;
+    }
+
+    .app-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-preview {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #c7d2fe;
+      background: #eef2ff;
+      color: #4338ca;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-preview:hover {
+      background: #e0e7ff;
+      border-color: #818cf8;
+    }
+
+    .btn-apk {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--btn-grad);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: var(--btn-shadow);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-apk:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 26px -4px rgba(0, 200, 83, 0.65);
+    }
+
+    .btn-apk::after,
+    .btn-premium::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-25deg);
+      animation: shine 3.4s infinite;
+    }
+
+    @keyframes shine {
+      0% { left: -100%; }
+      40% { left: 150%; }
+      100% { left: 150%; }
+    }
+
+    .btn-premium {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fde047 0%, #eab308 35%, #ca8a04 70%, #a16207 100%);
+      color: #1c1917;
+      border: 1.5px solid #fef08a;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 22px -4px rgba(234, 179, 8, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-premium:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 28px -4px rgba(234, 179, 8, 0.75), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 640px;
+      border-radius: 24px;
+      padding: 24px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .premium-modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+      border: 2px solid #eab308;
+    }
+
+    .premium-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #fef3c7;
+      color: #d97706;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .btn-wa-order {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 18px;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 1.3rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .screenshot-gallery {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 12px 4px 16px;
+      margin: 14px 0 18px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .screenshot-item {
+      width: 190px;
+      height: 340px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid #e2e8f0;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      background: #f8fafc;
+    }
+
+    .screenshot-placeholder {
+      width: 190px;
+      height: 340px;
+      border-radius: 16px;
+      border: 2px dashed #cbd5e1;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: #64748b;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .install-banner {
+      max-width: 1120px;
+      margin: 0 auto 30px;
+      padding: 0 18px;
+    }
+
+    .install-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #92400e;
+      font-size: 0.88rem;
+    }
+
+    .wa-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 99px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.45);
+      z-index: 99;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 26px 16px;
+      font-size: 0.86rem;
+    }
+
+   /* Meringkas paragraf di header menjadi 2 baris khusus di layar HP */
+@media (max-width: 768px) {
+  header > p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Ubah ke angka 1 jika ingin lebih ringkas lagi (1 baris) */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
+ @media (max-width: 768px) {
+  .wa-btn {
+    bottom: 10px;
+    right: 10px;
+    padding: 7px 12px;
+    font-size: 12px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+}
+
+  </style>
+  <!-- Schema Markup JSON-LD untuk SEO Google (100% Valid & Aman) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Katalog Aplikasi Android - APK Android Store",
+    "description": "Kumpulan aplikasi Android gratis dan premium orisinal untuk bisnis UMKM, kasir toko offline, kuliner, edukasi, ibadah religi, tools & AI, panduan service, dan game.",
+    "url": "https://apkandroid.web.id",
+    "numberOfItems": 5,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "100 Resep Kue Nusantara",
+          "operatingSystem": "ANDROID",
+          "applicationCategory": "LifestyleApplication",
+          "softwareVersion": "1.0.5",
+          "fileSize": "3.6MB",
+          "description": "Kumpulan 100 resep kue tradisional Nusantara lengkap dengan panduan bahan, langkah pembuatan, dan fitur simpan resep favorit.",
+          "downloadUrl": "https://apkandroid.web.id",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "IDR"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Aplikasi PAI Kelas 5 SD",
+          "operatingSystem": "ANDROID",
+          "applicationCategory": "EducationalApplication",
+          "softwareVersion": "1.0.0",
+          "fileSize": "15.7MB",
+          "description": "Media pembelajaran Pendidikan Agama Islam (PAI) untuk siswa kelas 5 Sekolah Dasar lengkap dengan rangkuman materi dan latihan soal interaktif.",
+          "downloadUrl": "https://apkandroid.web.id",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "IDR"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Jadwal Sholat",
+          "operatingSystem": "ANDROID",
+          "applicationCategory": "LifestyleApplication",
+          "softwareVersion": "1.0.0",
+          "fileSize": "13.6MB",
+          "description": "Aplikasi jadwal waktu sholat 5 waktu akurat untuk seluruh wilayah Indonesia dilengkapi pengingat adzan dan penunjuk arah kiblat.",
+          "downloadUrl": "https://apkandroid.web.id",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "IDR"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Kumpulan Soal Psikotes Kerja",
+          "operatingSystem": "ANDROID",
+          "applicationCategory": "EducationalApplication",
+          "softwareVersion": "1.0.0",
+          "fileSize": "3.67MB",
+          "description": "Latihan lengkap soal psikotes kerja (tes logika, numerik, verbal, dan kepribadian) beserta pembahasan untuk persiapan melamar kerja.",
+          "offers": {
+            "@type": "Offer",
+            "price": "50000",
+            "priceCurrency": "IDR"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Matematika SMA Kelas 12",
+          "operatingSystem": "ANDROID",
+          "applicationCategory": "EducationalApplication",
+          "softwareVersion": "1.0.0",
+          "fileSize": "3.72MB",
+          "description": "Modul belajar matematika SMA kelas 12 lengkap dengan rangkuman rumus, contoh soal, dan pembahasan yang dapat diakses offline.",
+          "downloadUrl": "https://apkandroid.web.id",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "IDR"
+          }
+        }
+      }
+    ]
+  }
+  </script>
+
+
+</head>
+
+
+<body>
+
+ <header class="hero">
+    <div class="hero-badge">OFFICIAL &amp; ORIGINAL ANDROID APK DIRECTORY</div>
+    <h1>
+      <span class="hero-main-title">
+        <span class="text-cmyk">APK Android</span> Store
+      </span>
+      <span class="hero-sub-title">
+        Direktori Aplikasi Android Gratis &amp; Premium
+      </span>
+    </h1>
+    <p>
+      Temukan dan unduh kumpulan aplikasi Android ringan, aman, dan siap pakai untuk menunjang bisnis UMKM, kasir toko offline, kuliner, edukasi, ibadah religi, tools &amp; AI, panduan service, hingga game hiburan. Tersedia versi gratis maupun pilihan aplikasi <strong class="text-cmyk" style="font-size: 1.05rem; letter-spacing: 0.5px;">PREMIUM</strong> berfitur lengkap dan orisinal dengan harga terjangkau untuk memaksimalkan kebutuhan harian Anda.
+    </p>
+  </header>
+
+
+
+
+
+
+  <div class="search-wrapper">
+    <input type="text" id="searchInput" class="search-input" placeholder="Ketik nama aplikasi yang dicari..." onkeyup="filterApps()" />
+  </div>
+
+     <div class="category-bar">
+    <button class="cat-btn active" onclick="selectCategory('all', this)" style="border: 1.5px solid #4f46e5;">
+      &#128241; Semua Aplikasi
+    </button>
+    <button class="cat-btn" onclick="selectCategory('Premium', this)" style="border: 1.5px solid #eab308; color: #b45309; background: #fefce8;">
+      &#128081; Premium
+    </button>
+    <button class="cat-btn" onclick="selectCategory('Bisnis', this)" style="border: 1.5px solid #0284c7; color: #0369a1; background: #f0f9ff;">
+      &#127978; Bisnis
+    </button>
+    <button class="cat-btn" onclick="selectCategory('Edukasi', this)" style="border: 1.5px solid #16a34a; color: #15803d; background: #f0fdf4;">
+      &#127891; Edukasi
+    </button>
+    <button class="cat-btn" onclick="selectCategory('Kuliner', this)" style="border: 1.5px solid #ea580c; color: #c2410c; background: #fff7ed;">
+      &#127856; Kuliner
+    </button>
+    <button class="cat-btn" onclick="selectCategory('Religi', this)" style="border: 1.5px solid #0d9488; color: #0f766e; background: #f0fdfa;">
+      &#128332; Religi
+    </button>
+    <button class="cat-btn" onclick="selectCategory('Tools', this)" style="border: 1.5px solid #9333ea; color: #7e22ce; background: #faf5ff;">
+      &#129302; Tools &amp; AI
+    </button>
+ <button class="cat-btn" onclick="selectCategory('Panduan', this)" style="border: 1.5px solid #9333ea; color: #7e22ce; background: #faf5ff;">
+  🛠️ Panduan &amp; Service
+</button>
+
+    <button class="cat-btn" onclick="selectCategory('Game', this)" style="border: 1.5px solid #e11d48; color: #be123c; background: #fff1f2;">
+      &#127918; Game
+    </button>
+        <button class="cat-btn" onclick="selectCategory('Otomotif', this)" style="border: 1.5px solid #e11d48; color: #be123c; background: #fff1f2;">
+      &#127918; Otomotif
+    </button>
+  </div>
+
+
+
+  <div class="install-banner">
+    <div class="install-card">
+      <div style="font-size:1.7rem;">&#128242;</div>
+      <div>
+        <strong>Panduan Singkat Instalasi APK:</strong>
+        Klik tombol <b>Download APK</b> &rarr; Buka file di folder Unduhan HP Anda &rarr; Pilih <b>Izinkan dari sumber ini</b> jika muncul peringatan keamanan Android &rarr; Klik <b>Instal</b>.
+      </div>
+    </div>
+  </div>
+  <main class="container">
+    <div class="app-grid" id="appGrid"></div>
+  </main>
+
+  <!-- Pop-up Preview Screenshot -->
+  <div class="modal-overlay" id="previewModal" onclick="closeModalOnBg(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="modalHeader" style="display:flex; align-items:center; gap:14px; margin-bottom:10px;"></div>
+      <p id="modalDesc" style="font-size:0.92rem; color:#475569; line-height:1.55;"></p>
+      <h4 style="margin-top:16px; font-size:0.95rem; color:#1e293b;">Tampilan Layar Aplikasi (Geser ke samping &rarr;):</h4>
+      <div class="screenshot-gallery" id="modalScreenshots"></div>
+      <div id="modalDownloadBtn"></div>
+    </div>
+  </div>
+
+   <!-- Pop-up Peringatan APK Premium -->
+  <div class="modal-overlay" id="premiumModal" onclick="closePremiumOnBg(event)">
+    <div class="premium-modal-box">
+      <button class="modal-close" onclick="closePremiumModal()">&times;</button>
+      <div class="premium-icon">👑</div>
+      <h3 style="font-size:1.25rem; color:#0f172a; margin-bottom:8px;">Aplikasi Versi Premium</h3>
+      <p id="premiumAppName" style="font-weight:700; color:#b45309; font-size:1rem; margin-bottom:10px;"></p>
+      <p style="font-size:0.9rem; color:#475569; line-height:1.6;">
+        Ini adalah <strong>APK Premium (Full Version)</strong>. Anda harus membeli lisensi resmi terlebih dahulu untuk mendapatkan file instalasi dan akses penuh tanpa batas.
+      </p>
+      <div style="background:#ef4444; color:#ffffff; font-weight:800; font-size:1.05rem; padding:10px 16px; border-radius:12px; margin-top:14px; box-shadow:0 4px 12px rgba(239,68,68,0.35);">
+        Cuma 50rb kok!
+      </div>
+     <a id="premiumWaLink" href="#" class="btn-wa-order">
+  💬 Beli Sekarang via WhatsApp
+</a>
+
+    </div>
+  </div>
+
+
+ <a href="https://wa.me/6289602682476?text=Halo%20Amanda%20Studio%2C%20saya%20ingin%20bertanya%20tentang%20Jasa%20Pembuatan%20Aplikasi." class="wa-btn" target="_blank" rel="noopener noreferrer">
+  💬 Jasa Buat Aplikasi
+</a>
+
+
+  <footer>
+    &copy; 2026 <strong style="color:#fff;">AmandaStudio - Bekasi</strong>. Katalog Aplikasi Android.
+  </footer>
+    <script>
+function openDescModal(index) {
+  const app = appList[index];
+  if (!app) return;
+
+  document.getElementById('descModalTitle').innerText = app.name;
+  document.getElementById('descModalBody').innerHTML = app.fullDesc || app.desc || app.description || '';
+  document.getElementById('descModal').style.display = 'flex';
+}
+
+function closeDescModal() {
+  document.getElementById('descModal').style.display = 'none';
+}
+
+
+      
+    const WA_NUMBER = "6289602682476";
+    const BASE_DL = "https://github.com" + "/AmandaStudio/katalog-apk/releases/download/v1.0/";
+
+    const appList = [
+      {
+        id: "resep-kue",
+        name: "100 Resep Kue Nusantara",
+        category: "Kuliner",
+        version: "v1.0.5",
+        size: "3.6 MB",
+        rating: "4.9",
+        baseDownloads: 890,
+        isPremium: false,
+        icon: "100 Resep-Kue-Nusantara/icon.png",
+        initials: "RK",
+        desc: "Kumpulan 100 resep kue tradisional Nusantara lengkap dengan panduan bahan, langkah pembuatan, dan fitur simpan resep favorit.",
+                fullDesc: `<b>100 Resep Kue Nusantara</b> adalah aplikasi buku resep digital lengkap yang merangkum aneka jajanan pasar, kue basah, hingga kue kering tradisional khas berbagai daerah di Indonesia.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>100 Resep Lengkap dari Berbagai Daerah:</b> Dikelompokkan berdasarkan asal daerah mulai dari kue tradisional Jawa, Sumatra, Kalimantan, Sulawesi, hingga Indonesia Timur.
+• <b>Takaran Bahan & Cara Membuat Jelas:</b> Panduan langkah demi langkah yang mudah diikuti pemula maupun pelaku usaha kuliner rumahan.
+• <b>Fitur Favorit & Resep Pribadi:</b> Simpan resep kesukaan agar mudah dibuka kembali serta catat kreasi resep kue Anda sendiri di dalam aplikasi.
+• <b>Bagikan Resep ke WhatsApp:</b> Kirim daftar bahan dan langkah pembuatan langsung ke teman atau keluarga dalam satu klik.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Dapat dibuka 100% secara offline di dapur tanpa kuota internet
+• Cocok untuk ibu rumah tangga, pemula belajar baking, maupun ide jualan takjil dan snack box`,
+
+        apkUrl: BASE_DL + "100.Resep-Kue-Nusantara.apk",
+        screenshots: ["100 Resep-Kue-Nusantara/splash.png"]
+      },
+      {
+        id: "pai-kls5sd",
+        name: "Aplikasi PAI Kelas 5 SD",
+        category: "Edukasi",
+        version: "v1.0.0",
+        size: "15.7 MB",
+        rating: "4.9",
+        baseDownloads: 740,
+        isPremium: false,
+        icon: "Aplikasi-PAI-Kls5sd/icon-Aplikasi-PAI-Kls5sd-192.png",
+        initials: "PAI",
+        desc: "Media pembelajaran Pendidikan Agama Islam (PAI) untuk siswa kelas 5 Sekolah Dasar lengkap dengan rangkuman materi dan latihan soal interaktif.",
+        fullDesc: `<b>PAI Kelas 5 SD</b> adalah aplikasi edukasi dan media pembelajaran interaktif Pendidikan Agama Islam (PAI) dan Budi Pekerti untuk siswa kelas 5 Sekolah Dasar sesuai kurikulum pembelajaran sekolah.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Ringkasan Materi Lengkap per Bab:</b> Membahas hafalan dan arti surat pendek Al-Qur'an, Asmaul Husna, kisah keteladanan Nabi dan Rasul, akhlak terpuji, hingga tata cara ibadah.
+• <b>Latihan Soal & Evaluasi Mandiri:</b> Dilengkapi soal pilihan ganda interaktif untuk menguji pemahaman siswa sebelum menghadapi ulangan harian maupun ujian semester.
+• <b>Tampilan Ramah Anak & Mudah Dipahami:</b> Disusun dengan bahasa yang ringkas dan jelas agar siswa betah belajar mandiri di rumah bersama orang tua.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Dapat digunakan 100% offline tanpa kuota internet sehingga aman dari gangguan saat anak belajar
+• Ukuran aplikasi ringan dan berjalan lancar di berbagai tipe HP Android`,
+
+        apkUrl: BASE_DL + "Aplikasi-PAI-Kls5sd.apk",
+        screenshots: ["Aplikasi-PAI-Kls5sd/splash-Aplikasi-PAI-Kls5sd.png"]
+      },
+      {
+        id: "jadwal-sholat",
+        name: "Jadwal Sholat",
+        category: "Religi",
+        version: "v1.0.0",
+        size: "13.6 MB",
+        rating: "4.9",
+        baseDownloads: 960,
+        isPremium: false,
+        icon: "Jadwal-Sholat/icon-jadwal-sholat-192.png",
+        initials: "JS",
+        desc: "Aplikasi jadwal waktu sholat 5 waktu akurat untuk seluruh wilayah Indonesia dilengkapi pengingat adzan dan penunjuk arah kiblat.",
+                fullDesc: `<b>Jadwal Sholat Lengkap</b> adalah aplikasi penunjuk waktu sholat harian otomatis untuk seluruh wilayah Indonesia yang dilengkapi fitur spesial <b>Bedug Maghrib</b> dan <b>Alarm Bangunin Sahur</b> untuk menemani ibadah harian maupun bulan Ramadhan.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Jadwal Sholat 5 Waktu Akurat:</b> Menampilkan waktu Imsak, Subuh, Terbit, Dzuhur, Ashar, Maghrib, dan Isya sesuai lokasi kota/kabupaten.
+• <b>Menu Khusus Bedug Maghrib:</b> Dilengkapi suara bedug tradisional dan adzan Maghrib yang merdu sebagai penanda waktu berbuka puasa.
+• <b>Menu Khusus Bangunin Sahur:</b> Fitur pengingat dan audio bangunin sahur yang lantang agar tidak terlewat makan sahur.
+• <b>Hitung Mundur Waktu Sholat:</b> Menampilkan sisa waktu menuju adzan berikutnya secara real-time.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Jadwal sholat berjalan otomatis secara offline tanpa perlu koneksi internet terus-menerus
+• Tampilan bersih, mudah dibaca, dan hemat baterai`,
+
+        apkUrl: BASE_DL + "Jadwal-Sholat.apk",
+        screenshots: ["Jadwal-Sholat/splash-Jadwal-Sholat.png"]
+      },
+      {
+        id: "psikotes-kerja",
+        name: "Kumpulan Soal Psikotes Kerja",
+        category: "Edukasi",
+        version: "v1.0.0",
+        size: "3.67 MB",
+        rating: "4.8",
+        baseDownloads: 1120,
+        isPremium: false,
+        icon: "KumpulanSoal-Psikotes-Kerja/icon-KumpulanSoal-Psikotes-Kerja-192.png",
+        initials: "PK",
+        desc: "Latihan lengkap soal psikotes kerja (tes logika, numerik, verbal, dan kepribadian) beserta pembahasan untuk persiapan melamar kerja.",
+        fullDesc: `<b>Kumpulan Soal Psikotes Kerja</b> adalah aplikasi latihan dan simulasi tes seleksi masuk kerja (perusahaan swasta, BUMN, bank, hingga CPNS) yang dilengkapi pembahasan logika untuk meningkatkan peluang lolos tahap psikotes.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Materi Tes Lengkap & Terstruktur:</b> Mencakup Tes Kemampuan Verbal (Sinonim, Antonim, Analogi), Tes Numerik & Deret Angka, Tes Logika Penalaran, hingga Tes Spasial/Gambar.
+• <b>Panduan Tes Kepribadian & Ketelitian:</b> Tips mengerjakan Tes Wartegg, Pauli/Kraepelin (tes koran), dan EPPS agar hasil penilaian konsisten.
+• <b>Simulasi Latihan & Pembahasan Jawaban:</b> Dilengkapi kunci jawaban beserta cara cepat menyelesaikan hitungan dalam batas waktu singkat.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Dapat digunakan secara offline untuk berlatih kapan saja sebelum jadwal panggilan interview dan psikotes
+• Membantu pelamar kerja melatih kecepatan berpikir, konsentrasi, dan ketelitian`,
+
+        apkUrl: "https://github.com/AmandaStudio/katalog-apk/releases/download/v1.0/KumpulanSoal-Psikotes-Kerja.apk",
+        screenshots: ["KumpulanSoal-Psikotes-Kerja/splash-KumpulanSoal-Psikotes-Kerja.png"]
+      },
+      {
+        id: "mtk-sma12",
+        name: "Matematika SMA Kelas 12",
+        category: "Edukasi",
+        version: "v1.0.0",
+        size: "3.72 MB",
+        rating: "4.9",
+        baseDownloads: 810,
+        isPremium: false,
+        icon: "Matematika-SMA-Kls12/icon-Matematika-SMA-Kls12-192.png",
+        initials: "M12",
+        desc: "Modul belajar matematika SMA kelas 12 lengkap dengan rangkuman rumus, contoh soal, dan pembahasan yang dapat diakses offline.",
+        fullDesc: `<b>Matematika SMA Kelas 12</b> adalah aplikasi panduan belajar komprehensif yang memuat rangkuman materi inti, kumpulan rumus cepat, pembahasan contoh soal, serta latihan persiapan ujian masuk Perguruan Tinggi Negeri (SNBT/UTBK dan Ujian Mandiri).
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Rangkuman Materi & Rumus Lengkap:</b> Mencakup Dimensi Tiga (Jarak & Sudut), Statistika, Kaidah Pencacahan & Peluang, Limit Fungsi Trigonometri, Turunan, hingga Integral.
+• <b>Contoh Soal & Pembahasan Langkah demi Langkah:</b> Penjelasan cara pengerjaan soal dari tingkat dasar hingga tipe soal HOTS agar mudah dipahami.
+• <b>Latihan Persiapan Masuk Perguruan Tinggi:</b> Kumpulan bank soal latihan penalaran matematika dan kuantitatif untuk menghadapi seleksi masuk PTN.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Praktis dibawa sebagai buku saku rumus yang bisa dibuka kapan saja secara offline tanpa internet
+• Cocok untuk siswa kelas 12 SMA/MA/SMK maupun peserta bimbingan belajar yang sedang mengejar target kampus impian`,
+
+        apkUrl: BASE_DL + "Matematika-SMA-Kls12.apk",
+        screenshots: ["Matematika-SMA-Kls12/splash-Matematika-SMA-Kls12.png"]
+      },
+
+    {
+      id: "kamus-istilah-kedokteran",
+      name: "Kamus Istilah Kedokteran",
+      category: "Edukasi",
+      version: "v1.0.0",
+      size: "4.2 MB",
+      rating: "4.9",
+      baseDownloads: 410,
+      isPremium: false,
+      icon: "Kamus-Istilah-Kedokteran/icon.png",
+      initials: "KK",
+      desc: "Referensi 66 istilah medis umum & spesialisasi lengkap dengan fitur pengucapan suara (TTS), bookmark, catatan pribadi, dan kuis pemahaman.",
+              fullDesc: `<b>Kamus Istilah Kedokteran</b> adalah aplikasi referensi istilah medis dan kesehatan lengkap dalam bahasa Indonesia untuk membantu mahasiswa, tenaga kesehatan, maupun masyarakat umum memahami bahasa medis dengan mudah.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Ribuan Istilah Medis & Kesehatan:</b> Mencakup istilah anatomi tubuh, nama penyakit, tindakan medis, farmasi, hingga hasil pemeriksaan laboratorium.
+• <b>Penjelasan Bahasa Sederhana:</b> Setiap istilah dijelaskan dengan bahasa Indonesia yang lugas dan mudah dipahami oleh orang awam sekalipun.
+• <b>Pencarian Cepat & Instan:</b> Temukan arti istilah medis hanya dalam hitungan detik cukup dengan mengetik kata kuncinya.
+• <b>Bookmark Istilah Penting:</b> Tandai istilah medis yang sering dicari agar mudah dipelajari kembali kapan saja.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Berjalan 100% offline tanpa kuota internet
+• Cocok untuk mahasiswa kedokteran, keperawatan, kebidanan, farmasi, dan masyarakat umum`,
+
+      apkUrl: "https://github.com/AmandaStudio/katalog-apk/releases/download/v1.0/kamus-istilah-kedokteran.apk",
+      screenshots: ["Kamus-Kedokteran/splash.png"]
+    },
+
+           {
+        id: "solusi-hp-xiaomi",
+        name: "Solusi HP Xiaomi",
+        category: "Panduan",
+        version: "v1.0.0",
+        size: "4.6 MB",
+        rating: "4.9",
+        baseDownloads: 540,
+        isPremium: false,
+        icon: "Solusi-Hp-Xiaomi/icon.png",
+        initials: "SX",
+        desc: "Panduan lengkap diagnosa & solusi perbaikan berbagai kendala HP Xiaomi, Redmi, dan POCO (MIUI/HyperOS bug, bootloop, sinyal, baterai, dan layar).",
+                fullDesc: `<b>Panduan Solusi HP Xiaomi</b> adalah aplikasi panduan troubleshooting lengkap untuk pengguna smartphone Xiaomi, Redmi, dan POCO (MIUI & HyperOS) dalam menangani gangguan sistem maupun hardware ringan.
+
+<b>🔥 Materi & Panduan Lengkap di Dalamnya:</b>
+• <b>Solusi Stuck Fastboot & Bootloop:</b> Cara keluar dari mode Fastboot Xiaomi dan mengatasi perangkat macet di logo Mi/Redmi/POCO.
+• <b>Perbaikan Baterai & Mi Turbo Charge:</b> Mengatasi pengisian daya cepat tidak aktif, baterai cepat terkuras, dan HP panas berlebih.
+• <b>Membersihkan Penyimpanan & Iklan Sistem:</b> Tips mengurangi file "Lainnya" (Others) yang menumpuk serta menonaktifkan notifikasi iklan bawaan.
+• <b>Tes Hardware CIT & Sensor Proximity:</b> Panduan mengecek layar, speaker, sinyal, dan sensor jarak saat menelepon.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Dapat dibaca 100% secara offline tanpa koneksi internet
+• Langkah-langkah jelas, aman, dan mudah diikuti oleh semua pengguna Xiaomi`,
+     
+        apkUrl: "#",
+        screenshots: ["Solusi-Hp-Xiaomi/splash.png"]
+      },
+      {
+        id: "solusi-hp-samsung",
+        name: "Solusi HP Samsung",
+       category: "Panduan",
+        version: "v1.0.0",
+        size: "4.7 MB",
+        rating: "4.9",
+        baseDownloads: 510,
+        isPremium: false,
+        icon: "Solusi-Hp-Samsung/icon.png",
+        initials: "SS",
+        desc: "Kumpulan solusi praktis mengatasi masalah HP Samsung Galaxy seri A, M, dan S (One UI lag, pengisian daya lambat, sensor, dan pembaruan sistem).",
+                fullDesc: `<b>Panduan Solusi HP Samsung</b> adalah aplikasi panduan perbaikan dan perawatan smartphone Samsung Galaxy (One UI) yang disusun sistematis untuk membantu pengguna mengatasi gangguan ringan hingga menengah sendiri.
+
+<b>🔥 Materi & Panduan Lengkap di Dalamnya:</b>
+• <b>Solusi Bootloop & Layar Blank:</b> Cara mengatasi HP Samsung Galaxy macet di logo, layar hitam tapi bergetar, atau tombol tidak merespons.
+• <b>Perbaikan Fast Charging & Baterai:</b> Solusi peringatan kelembapan di port charger, pengisian daya lambat, dan kalibrasi baterai.
+• <b>Perawatan Layar AMOLED & Sentuhan:</b> Tips mencegah layar bergaris (green line), layar berkedip, dan masalah layar sentuh kurang sensitif.
+• <b>Sinyal, WiFi & Penyimpanan:</b> Cara mengatasi jaringan darurat saja, memori sistem penuh, dan aplikasi sering terhenti.
+• <b>Kode Diagnostik Samsung (*#0*#):</b> Panduan lengkap mengetes sensor, layar, kamera, dan speaker HP Samsung.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Dapat diakses offline kapan saja tanpa kuota internet
+• Penjelasan praktis langkah demi langkah yang aman untuk pemula`,
+
+        apkUrl: "#",
+        screenshots: ["Solusi-Hp-Samsung/splash.png"]
+      },
+      {
+        id: "solusi-hp-vivo",
+        name: "Solusi HP Vivo",
+       category: "Panduan",
+        version: "v1.0.0",
+        size: "4.5 MB",
+        rating: "4.8",
+        baseDownloads: 470,
+        isPremium: false,
+        icon: "Solusi-Hp-Vivo/icon.png",
+        initials: "SV",
+        desc: "Referensi langkah perbaikan cepat kendala HP Vivo & iQOO (Funtouch OS, memori penuh, jaringan hilang, layar sentuh, dan optimasi performa).",
+                fullDesc: `<b>Panduan Solusi HP Vivo</b> adalah aplikasi buku saku digital berisi panduan lengkap cara mengatasi berbagai kerusakan dan kendala pada smartphone Vivo (Funtouch OS & OriginOS) secara mandiri dan aman.
+
+<b>🔥 Materi & Panduan Lengkap di Dalamnya:</b>
+• <b>Solusi Mati Total & Stuck Logo:</b> Langkah penanganan HP Vivo hang, restart sendiri, atau layar gelap tidak merespons.
+• <b>Perbaikan Baterai & FlashCharge:</b> Mengatasi pengisian cepat Vivo tidak muncul, baterai cepat habis, dan suhu perangkat panas.
+• <b>Optimasi Performa & Game Mode:</b> Cara mengatasi HP lemot, lag saat bermain game, dan membersihkan file sampah sistem.
+• <b>Jaringan, Sinyal & Audio:</b> Solusi sinyal hilang, kartu SIM tidak terbaca, WiFi bermasalah, hingga speaker pelan.
+• <b>Kode Rahasia & Reset Aman:</b> Daftar kode pengecekan hardware Vivo serta panduan reset pabrik tanpa menghapus data penting.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Dapat dibaca 100% secara offline tanpa koneksi internet
+• Bahasa Indonesia sederhana yang mudah dipahami pengguna maupun teknisi pemula`,
+
+        apkUrl: "#",
+        screenshots: ["Solusi-Hp-Vivo/splash.png"]
+      },
+      {
+        id: "solusi-hp-oppo",
+        name: "Solusi HP Oppo",
+       category: "Panduan",
+        version: "v1.0.0",
+        size: "4.5 MB",
+        rating: "4.9",
+        baseDownloads: 490,
+        isPremium: false,
+        icon: "Solusi-Hp-Oppo/icon.png",
+        initials: "SO",
+        desc: "Panduan mengatasi bermacam masalah HP Oppo (ColorOS error, aplikasi terhenti, kamera buram, baterai boros, dan mode pemulihan).",
+                fullDesc: `<b>Panduan Solusi HP Oppo</b> adalah aplikasi buku saku panduan perbaikan mandiri untuk mengatasi berbagai gangguan pada smartphone Oppo (ColorOS) dengan cepat, praktis, dan aman.
+
+<b>🔥 Materi & Panduan Lengkap di Dalamnya:</b>
+• <b>Solusi Mati Total & Recovery Mode:</b> Cara mengatasi HP Oppo masuk ke menu ColorOS Recovery secara tiba-tiba atau stuck di logo.
+• <b>Perbaikan Masalah Charging & VOOC:</b> Langkah menangani pengisian cepat VOOC tidak berfungsi, kabel tidak terdeteksi, dan baterai boros.
+• <b>Optimasi Memori & HP Lemot:</b> Solusi ruang penyimpanan hampir habis, aplikasi sering tertutup sendiri, dan layar patah-patah.
+• <b>Audio, Mikrofon & Sinyal:</b> Cara memperbaiki suara speaker telinga pelan, sinyal hilang, serta tes kode rahasia hardware Oppo (*#899#).
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• 100% berjalan offline tanpa kuota internet
+• Panduan bertahap dari pengecekan termudah sebelum dibawa ke tempat servis`,
+
+        apkUrl: "#",
+        screenshots: ["Solusi-Hp-Oppo/splash.png"]
+      },
+ {
+  id: "solusi-hp-realme",
+  name: "Solusi HP Realme",
+  category: "Panduan",
+  version: "v1.0.0",
+  size: "4.4 MB",
+  rating: "4.8",
+  baseDownloads: 430,
+  isPremium: false,
+  icon: "Solusi-Hp-Realme/icon.png",
+  initials: "SR",
+  desc: "Solusi terstruktur perbaikan gangguan HP Realme (Realme UI, frame drop saat gaming, masalah pengisian cepat Dart, dan reset sistem aman).",
+  fullDesc: `<b>Panduan Solusi HP Realme</b> adalah aplikasi buku saku digital berisi panduan lengkap cara mengatasi berbagai kerusakan dan gangguan pada smartphone Realme (Realme UI) secara mandiri, cepat, dan aman tanpa harus langsung ke tempat servis.
+
+<b>🔥 Materi & Panduan Lengkap di Dalamnya:</b>
+• <b>Solusi Mati Total & Bootloop:</b> Langkah penanganan HP Realme stuck di logo, restart sendiri, atau tidak bisa masuk menu utama.
+• <b>Perbaikan Masalah Baterai & Charging:</b> Mengatasi pengisian daya cepat (Dart Charge) tidak masuk, baterai cepat habis, dan suhu HP cepat panas.
+• <b>Optimasi Performa & Gaming:</b> Cara mengatasi lag, frame drop saat main game, memori internal penuh, dan aplikasi sering keluar sendiri.
+• <b>Jaringan & Sinyal:</b> Solusi sinyal hilang, data seluler tidak muncul, WiFi putus-nyambung, hingga Bluetooth bermasalah.
+• <b>Reset & Perawatan Sistem:</b> Panduan hard reset aman tanpa menghapus data penting serta pengecekan kode rahasia hardware Realme.
+
+<b>🎯 Cocok Digunakan Untuk:</b>
+• Pengguna HP Realme yang ingin memperbaiki kendala ringan sendiri di rumah
+• Teknisi HP pemula maupun konter servis sebagai referensi cepat
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Dapat dibaca 100% secara offline tanpa koneksi internet
+• Penjelasan menggunakan bahasa Indonesia yang sederhana langkah demi langkah
+• Ukuran aplikasi ringan dan bebas iklan mengganggu`,
+        apkUrl: "#",
+        screenshots: ["Solusi-Hp-Realme/splash.png"]
+      },
+
+
+
+      {
+        id: "solusi-hp-iphone",
+        name: "Solusi HP iPhone",
+     category: "Panduan",
+        version: "v1.0.0",
+        size: "4.8 MB",
+        rating: "5.0",
+        baseDownloads: 620,
+        isPremium: false,
+        icon: "Solusi-Hp-Iphone/icon.png",
+        initials: "SI",
+        desc: "Panduan lengkap troubleshooting iPhone & iOS (Battery Health, Face ID, iCloud, stuck logo Apple, jaringan seluler, dan pemulihan DFU/Recovery).",
+                fullDesc: `<b>Panduan Solusi HP iPhone</b> adalah aplikasi panduan lengkap mengatasi berbagai kendala pada perangkat iPhone (iOS) mulai dari masalah baterai, jaringan, penyimpanan, hingga pemulihan sistem secara aman.
+
+<b>🔥 Materi & Panduan Lengkap di Dalamnya:</b>
+• <b>Solusi iPhone Hang & Stuck Logo Apple:</b> Langkah melakukan Force Restart aman untuk berbagai seri iPhone tanpa menghilangkan data.
+• <b>Perawatan Battery Health & Charging:</b> Tips menjaga kesehatan baterai iPhone, mengatasi pengisian daya tertahan, dan perangkat cepat panas.
+• <b>Solusi Penyimpanan Penuh (System Data):</b> Cara membersihkan cache iOS dan ruang penyimpanan yang membengkak tanpa menghapus foto penting.
+• <b>Jaringan, Face ID & iCloud:</b> Penanganan sinyal tidak ada layanan, WiFi lemah, Face ID bermasalah, dan lupa kata sandi ID Apple.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Dapat dibaca 100% offline dengan bahasa Indonesia yang jelas dan terstruktur
+• Cocok bagi pengguna baru maupun pengguna lama iPhone`,
+
+        apkUrl: "#",
+        screenshots: ["Solusi-Hp-Iphone/splash.png"]
+      },
+      {
+        id: "solusi-mesin-pompaair-shimizu",
+        name: "Solusi Mesin Pompa Air Shimizu",
+      category: "Panduan",
+        version: "v1.0.0",
+        size: "4.3 MB",
+        rating: "4.9",
+        baseDownloads: 390,
+        isPremium: false,
+        icon: "Solusi-Mesin-Pompaair-Shimizu/icon.png",
+        initials: "PS",
+        desc: "Panduan teknisi & rumahan untuk memperbaiki pompa air Shimizu (mesin berdengung, air tidak naik, otomatis cetak-cetek, kapasitor, dan seal bocor).",
+        fullDesc: `<b>Panduan Solusi Mesin Air</b> adalah aplikasi panduan praktis untuk mendiagnosis dan memperbaiki berbagai kerusakan pompa air rumah tangga (sumur dangkal, semi jet pump, hingga jet pump) tanpa perlu bingung memanggil tukang.
+
+<b>🔥 Materi & Panduan Lengkap di Dalamnya:</b>
+• <b>Pompa Mendengung Tidak Berputar:</b> Cara mengecek dan mengganti kapasitor lemah atau as rotor yang macet.
+• <b>Air Tidak Mau Naik / Pancingan Hilang:</b> Solusi kebocoran pipa hisap, tusen klep (foot valve) kotor, dan kerusakan mechanical seal.
+• <b>Otomatis Cetak-Cetek Berisik:</b> Cara menyetel pressure switch (otomatis pompa) dan mengecek tekanan tabung angin.
+• <b>Perawatan & Instalasi:</b> Tips merakit pipa hisap agar daya sedot maksimal dan mencegah dinamo terbakar.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Dilengkapi langkah pengecekan bertahap yang aman bagi pemula
+• 100% berjalan offline dan sangat ringan di semua tipe HP Android`,
+
+        apkUrl: "#",
+        screenshots: ["Solusi-Mesin-Pompaair-Shimizu/splash.png"]
+      },
+            {
+        id: "solusi-problem-motor-nmax",
+        name: "Solusi Problem Motor NMAX",
+        category: "Otomotif",
+        version: "v1.0.0",
+        size: "5.1 MB",
+        rating: "5.0",
+        baseDownloads: 710,
+        isPremium: false,
+        icon: "Solusi-Problem-Motor-Nmax/icon.png",
+        initials: "MN",
+        desc: "Solusi perbaikan 100 masalah motor Yamaha NMAX Old & New (kode mil error, gredek CVT, VVA, starter mati, kelistrikan, dan perawatan injeksi).",
+                fullDesc: `<b>Solusi Problem Motor NMAX</b> adalah aplikasi panduan khusus perawatan dan perbaikan sepeda motor Yamaha NMAX (Old & All New NMAX 155) untuk mengatasi kerusakan umum maupun kode error di spidometer.
+
+<b>🔥 Materi & Panduan Lengkap di Dalamnya:</b>
+• <b>Daftar Lengkap Kode Error NMAX:</b> Arti kode kerusakan di spidometer seperti Kode 12, Kode 37, Kode 42, Kode 46, hingga cara mengatasinya.
+• <b>Solusi CVT Gredek & Tarikan Berat:</b> Panduan membersihkan area CVT, pengecekan kampas ganda, roller, v-belt, dan per sentri.
+• <b>Mesin Susah Hidup & Brebet:</b> Pengecekan aki, busi, koil, fuel pump, injektor, serta cara reset indikator V-Belt dan Oil Trip.
+• <b>Kelistrikan & Pengereman:</b> Solusi lampu indikator ABS menyala, kunci keyless tidak merespons, dan perawatan rem cakram.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Dapat diakses offline kapan saja di garasi maupun saat touring
+• Disusun praktis dengan bahasa yang mudah dipahami pengguna NMAX maupun mekanik`,
+      
+        apkUrl: "#",
+        screenshots: ["Solusi-Problem-Motor-Nmax/splash.png"]
+      },
+
+      {
+        id: "solusi-problem-sepeda-listrik",
+        name: "Solusi Problem Sepeda Listrik",
+        category: "Otomotif",
+        version: "v1.0.0",
+        size: "4.6 MB",
+        rating: "4.9",
+        baseDownloads: 450,
+        isPremium: false,
+        icon: "Solusi-Problem-Sepeda-Listrik/icon.png",
+        initials: "SL",
+        desc: "Panduan perbaikan sepeda listrik berbagai merek (aki/baterai tidak mengisi, dinamo BLDC macet, controller error, handle gas, dan indikator mati).",
+                fullDesc: `<b>Solusi Problem Sepeda Listrik</b> adalah aplikasi panduan perbaikan dan perawatan sepeda listrik (Uwinfly, Selis, Exotic, Pacific, Goda, dan merek lainnya) untuk mengatasi berbagai gangguan kelistrikan maupun mekanik di rumah.
+
+<b>🔥 Materi & Panduan Lengkap di Dalamnya:</b>
+• <b>Solusi Gas Ditarik Tidak Jalan:</b> Langkah pengecekan sensor rem, handle gas (throttle), kabel hall sensor, hingga controller.
+• <b>Perbaikan Baterai / Aki & Charger:</b> Mengatasi sepeda listrik cepat habis daya, indikator baterai turun drastis saat digas, dan charger tidak mengisi.
+• <b>Kode Error di Spidometer:</b> Penjelasan arti simbol kerusakan pada layar spidometer digital dan cara penanganannya.
+• <b>Perawatan Dinamo BLDC & Pengereman:</b> Tips merawat motor roda belakang agar tidak kemasukan air dan menyetel kampas rem.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Dapat dibuka offline saat darurat di jalan tanpa sinyal internet
+• Panduan terstruktur dengan bahasa sederhana yang mudah diikuti pemilik sepeda listrik`,
+
+        apkUrl: "#",
+        screenshots: ["Solusi-Problem-Sepeda-Listrik/splash.png"]
+      },
+ 
+         {
+        id: "aplikasi-laundry",
+        name: "Aplikasi Kasir Laundry",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.5 MB",
+        rating: "4.9",
+        baseDownloads: 640,
+        isPremium: true,
+        icon: "Aplikasi%20Kasir%20Laundry/icon.png",
+        initials: "AL",
+        desc: "Aplikasi kasir laundry kiloan & satuan. Kelola status cucian (proses/selesai), kirim nota otomatis ke WhatsApp pelanggan, dan cetak struk.",
+        fullDesc: `<b>Aplikasi Kasir Laundry</b> adalah aplikasi Point of Sale (POS) Android khusus usaha laundry kiloan maupun satuan yang dilengkapi fitur cetak struk thermal, kirim nota WhatsApp, hingga notifikasi pengingat otomatis saat cucian selesai.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Kirim Struk & Pengingat Pengambilan via WhatsApp:</b> Kirim nota transaksi masuk sekaligus pesan pemberitahuan otomatis ke WhatsApp pelanggan bahwa cucian sudah selesai dan siap diambil.
+• <b>Cetak Struk Printer Thermal Bluetooth:</b> Mendukung cetak bukti transaksi dan label antrean cucian menggunakan printer thermal Bluetooth 58mm/80mm.
+• <b>Manajemen Layanan Kiloan & Satuan:</b> Atur daftar paket cuci komplit, cuci kering, setrika saja, maupun satuan (bedcover, sepatu, karpet) dengan tarif fleksibel.
+• <b>Lacak Status Cucian & Pembayaran:</b> Pantau progres cucian (Antrean, Proses, Siap Diambil, Selesai) serta status pembayaran lunas maupun DP.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Berjalan offline tanpa biaya langganan bulanan
+• Membantu pemilik laundry mengurangi antrean cucian menumpuk karena pelanggan langsung mendapat kabar via WhatsApp`,
+   
+        apkUrl: "#",
+        screenshots: ["Aplikasi%20Kasir%20Laundry/splash.png"]
+      },
+
+        {
+        id: "Suropati-Super-Apps",
+        name: "Suropati Super Apps",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.5 MB",
+        rating: "4.9",
+        baseDownloads: 640,
+        isPremium: false,
+        icon: "Suropati-Super-Apps/icon.png",
+        initials: "SS",
+       desc: "Aplikasi jual beli makanan, jasa, dan kebutuhan sehari-hari khusus warga Perumahan Suropati Residence. Dukung pembayaran QRIS & COD, notifikasi pesanan real-time, tarik saldo, serta rating penjual.",
+fullDesc: `<b>Suropati Super Apps</b> adalah platform marketplace digital all-in-one yang menghubungkan penjual (UMKM/warga) dan pembeli khusus di lingkungan <b>Perumahan Suropati Residence</b>. Belanja kuliner, pesan layanan jasa tetangga, hingga kelola toko sendiri kini cukup dalam satu genggaman.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Registrasi & Login Mudah:</b> Akses cepat dengan tombol Daftar dan Login khusus untuk warga Suropati Residence, baik sebagai pembeli maupun penjual.
+• <b>Pesan Makanan & Layanan Jasa Warga:</b> Jajan kuliner rumahan, sembako, hingga pesan jasa harian (laundry, servis AC, tukang, ojek lokal, dll.) langsung dari tetangga sekitar.
+• <b>Notifikasi Pesanan Masuk Real-Time:</b> Penjual langsung menerima pemberitahuan instan setiap kali ada pesanan baru masuk agar orderan cepat diproses.
+• <b>Metode Pembayaran Fleksibel (QRIS & COD):</b> Mendukung pembayaran nontunai instan via QRIS maupun bayar di tempat (Cash on Delivery) saat pesanan tiba di depan rumah.
+• <b>Fitur Tarik Saldo Penjual:</b> Pencairan hasil penjualan secara transparan dan praktis langsung ke rekening bank atau e-wallet milik penjual.
+• <b>Sistem Rating & Ulasan Warga:</b> Pembeli dapat memberikan rating dan ulasan untuk menjaga kualitas makanan, jasa, serta kepercayaan antarwarga.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Eksklusif untuk komunitas warga Perumahan Suropati Residence sehingga pengiriman lebih dekat, cepat, dan aman
+• Membantu perputaran ekonomi dan memajukan usaha UMKM warga di dalam lingkungan perumahan`,
+
+        apkUrl: "https://github.com/AmandaStudio/katalog-apk/releases/download/v1.0/suropati-superapps.apk",
+        screenshots: ["Suropati-Super-Apps/splash.png"]
+      },
+
+
+      {
+        id: "kasir-toko-sembako",
+        name: "Kasir Toko Sembako",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.8 MB",
+        rating: "4.9",
+        baseDownloads: 920,
+        isPremium: true,
+        icon: "kasir-toko-sembako/icon.png",
+        initials: "KS",
+        desc: "Aplikasi kasir offline untuk warung & toko kelontong. Mendukung scan barcode kamera, manajemen stok barang, catatan kasbon, dan laporan laba.",
+        fullDesc: `<b>Aplikasi Kasir Toko Sembako</b> adalah aplikasi Point of Sale (POS) Android offline yang dirancang khusus untuk membantu pemilik warung kelontong, agen sembako, dan minimarket mencatat penjualan harian dengan cepat dan akurat.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Scan Barcode Kamera HP:</b> Pindai barcode kemasan barang langsung menggunakan kamera smartphone tanpa perlu membeli alat scanner tambahan.
+• <b>Manajemen Stok & Harga Barang:</b> Pantau stok barang keluar-masuk secara otomatis setiap transaksi lengkap dengan peringatan stok menipis.
+• <b>Catatan Hutang / Kasbon Pelanggan:</b> Rekap piutang pelanggan per nama secara rapi beserta riwayat pembayaran cicilannya.
+• <b>Cetak Struk Bluetooth & Nota WhatsApp:</b> Mendukung cetak struk belanja via printer thermal Bluetooth maupun kirim bukti belanja ke WhatsApp pembeli.
+• <b>Laporan Omzet & Laba Bersih:</b> Pantau total pemasukan dan keuntungan bersih harian hingga bulanan dalam satu layar.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• 100% berjalan offline tanpa kuota internet dan tanpa biaya sewa bulanan
+• Dilengkapi fitur backup & restore database agar catatan toko tetap aman`,
+
+        apkUrl: "#",
+        screenshots: ["kasir-toko-sembako/splash.png"]
+      },
+      {
+        id: "kasir-bengkelmotor",
+        name: "Kasir Bengkel Motor",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.6 MB",
+        rating: "4.8",
+        baseDownloads: 580,
+        isPremium: true,
+        icon: "kasir_bengkelmotor/icon.png",
+        initials: "KB",
+        desc: "Sistem kasir bengkel motor untuk pencatatan jasa servis, stok sparepart, riwayat servis nomor polisi kendaraan, dan cetak nota.",
+                fullDesc: `<b>Aplikasi Kasir Bengkel Motor</b> adalah aplikasi pembukuan dan kasir digital berbasis Android untuk membantu bengkel motor mencatat jasa servis, penjualan sparepart, dan riwayat servis pelanggan secara rapi.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Gabungan Jasa Servis & Sparepart:</b> Input biaya jasa mekanik sekaligus suku cadang yang diganti dalam satu nota transaksi.
+• <b>Manajemen Stok Suku Cadang:</b> Pantau ketersediaan oli, busi, kampas rem, ban, dan sparepart lainnya lengkap dengan harga modal dan harga jual.
+• <b>Cetak Nota Servis & Kirim WhatsApp:</b> Cetak rincian biaya servis menggunakan printer Bluetooth atau kirim nota digital langsung ke WhatsApp pemilik motor.
+• <b>Laporan Pendapatan & Laba Bersih:</b> Pantau omzet harian, keuntungan penjualan sparepart, dan rekap jasa servis bulanan.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Berjalan 100% offline tanpa kuota internet dan tanpa biaya sewa bulanan
+• Membuat pelayanan bengkel terlihat lebih profesional dan transparan di mata pelanggan`,
+
+        apkUrl: "#",
+        screenshots: ["kasir_bengkelmotor/splash.png"]
+      },
+      {
+        id: "absensi-karyawan",
+        name: "Absensi Karyawan",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.1 MB",
+        rating: "4.9",
+        baseDownloads: 710,
+        isPremium: true,
+        icon: "Absensi_Karyawan/icon.png",
+        initials: "AK",
+        desc: "Aplikasi pencatat kehadiran karyawan harian praktis untuk UMKM dan toko lengkap dengan rekap keterlambatan dan ekspor laporan.",
+        fullDesc: `<b>Aplikasi Absensi Karyawan</b> adalah aplikasi pencatatan kehadiran kerja berbasis Android untuk memudahkan pemilik usaha, toko, proyek, maupun instansi memantau kedisiplinan dan rekap jam kerja tim secara digital.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Rekam Jam Masuk & Pulang Real-Time:</b> Pencatatan waktu kehadiran karyawan secara akurat langsung dari perangkat HP.
+• <b>Kelola Status Izin, Sakit, Alpha & Lembur:</b> Mencatat keterangan ketidakhadiran serta akumulasi jam lembur setiap karyawan dengan rapi.
+• <b>Rekap Laporan Kehadiran Bulanan:</b> Ringkasan total hari kerja dan keterlambatan per karyawan untuk mempermudah perhitungan gaji bulanan.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Praktis tanpa perlu instalasi mesin fingerprint atau kartu absen manual
+• Ringan, mudah dipahami admin, dan dapat digunakan secara offline`,
+
+        apkUrl: "#",
+        screenshots: ["Absensi_Karyawan/splash.png"]
+      },
+      {
+        id: "kas-absen-kantor",
+        name: "Kas & Absen Kantor",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "5.2 MB",
+        rating: "4.9",
+        baseDownloads: 530,
+        isPremium: true,
+        icon: "kas-absen-kantor/icon.png",
+        initials: "KA",
+        desc: "Aplikasi terpadu administrasi kantor untuk pencatatan arus kas masuk-keluar, uang operasional, sekaligus rekap absensi pegawai.",
+        fullDesc: `<b>Aplikasi Kas dan Absen Kantor</b> adalah aplikasi manajemen operasional terpadu untuk UMKM, toko, maupun kantor kecil yang menggabungkan pencatatan arus kas keuangan dan rekap absensi karyawan dalam satu aplikasi praktis.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Pencatatan Kas Masuk & Kas Keluar:</b> Catat pemasukan harian, biaya operasional kantor, pengeluaran rutin, dan pantau saldo kas akhir secara otomatis.
+• <b>Absensi Kehadiran Harian:</b> Rekam jam masuk, jam pulang, status izin, sakit, hingga lembur karyawan dengan cepat.
+• <b>Laporan Keuangan & Rekap Kehadiran:</b> Memudahkan admin atau pemilik usaha memantau kondisi kas sekaligus menghitung rekap kerja karyawan di akhir bulan.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Hemat biaya karena tidak perlu menggunakan dua aplikasi terpisah maupun membeli mesin absensi mahal
+• Data tersimpan aman secara lokal di perangkat dan bisa diakses kapan saja secara offline`,
+
+        apkUrl: "#",
+        screenshots: ["kas-absen-kantor/splash.png"]
+      },
+      {
+        id: "kasir-fotocopy",
+        name: "Kasir Fotocopy & ATK",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.4 MB",
+        rating: "4.9",
+        baseDownloads: 690,
+        isPremium: true,
+        icon: "Kasir-Fotocopy/icon.png",
+        initials: "KF",
+        desc: "Aplikasi kasir khusus usaha fotocopy, percetakan, dan alat tulis kantor (ATK) dengan harga bertingkat per lembar dan cetak struk.",
+                fullDesc: `<b>Aplikasi Kasir Fotocopy & ATK</b> adalah aplikasi Point of Sale (POS) Android yang dirancang khusus untuk usaha percetakan, jasa fotocopy, jilid, laminating, dan penjualan alat tulis kantor (ATK).
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Harga Bertingkat / Grosir Fotocopy:</b> Mendukung pengaturan harga satuan maupun harga khusus berdasarkan jumlah lembar fotocopy dan print.
+• <b>Manajemen Stok Barang ATK:</b> Catat stok buku, pulpen, kertas, map, dan perlengkapan kantor lainnya secara otomatis saat terjual.
+• <b>Cetak Struk & Nota Pesanan:</b> Cetak bukti pembayaran via printer thermal Bluetooth atau kirim rincian nota ke WhatsApp pelanggan.
+• <b>Laporan Omzet & Laba Harian:</b> Rekap pemasukan jasa fotocopy dan penjualan ATK secara terpisah maupun gabungan.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Berjalan 100% offline tanpa biaya langganan bulanan
+• Perhitungan transaksi cepat sehingga antrean pelanggan tetap lancar`,
+
+        apkUrl: "#",
+        screenshots: ["Kasir-Fotocopy/splash.png"]
+      },
+      {
+        id: "kasir-mokas",
+        name: "Kasir Mokas (Motor Bekas)",
+        category: "Bisnis",
+        version: "v1.0.0",
+        size: "4.7 MB",
+        rating: "4.8",
+        baseDownloads: 490,
+        isPremium: true,
+        icon: "Kasir-Mokas/icon.png",
+        initials: "KM",
+        desc: "Aplikasi pembukuan showroom motor bekas: catat stok unit, modal perbaikan, harga jual, perhitungan profit per unit, dan kwitansi.",
+        fullDesc: `<b>Aplikasi Kasir Mokas (Motor Bekas)</b> adalah aplikasi pembukuan dan manajemen showroom motor bekas berbasis Android untuk mencatat stok unit motor, biaya perbaikan, transaksi penjualan, hingga perhitungan laba per unit.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Data Stok Unit & Kelengkapan Surat:</b> Catat merek, tipe, tahun, nomor polisi, nomor rangka/mesin, serta status kelengkapan STNK dan BPKB setiap unit.
+• <b>Hitung Modal, Biaya Perbaikan & Laba Bersih:</b> Input harga beli unit dan biaya rekondisi/servis agar keuntungan bersih tiap motor yang terjual terhitung otomatis.
+• <b>Cetak Kuitansi Jual Beli & Kirim WhatsApp:</b> Buat bukti transaksi pembayaran tunai maupun DP dengan cepat untuk diberikan kepada pembeli.
+• <b>Laporan Stok & Arus Kas Showroom:</b> Pantau jumlah unit yang masih tersedia, unit terjual, dan total keuntungan bulanan.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Penyimpanan data lokal yang aman di perangkat dan dapat beroperasi penuh secara offline
+• Dirancang khusus sesuai alur bisnis jual beli motor bekas perorangan maupun showroom`,
+
+        apkUrl: "#",
+        screenshots: ["Kasir-Mokas/splash.png"]
+      },
+        {
+        id: "remote-tv-polytron",
+        name: "Remote Tv Polytron",
+        category: "Tools",
+        version: "v1.0.0",
+        size: "5.8 MB",
+        rating: "4.2",
+        baseDownloads: 1050,
+        isPremium: false,
+        icon: "remote-tv-polytron/icon.png",
+        initials: "RT",
+        desc: "Aplikasi edit foto praktis dengan filter otomatis, peningkatan kualitas gambar, dan efek estetis langsung dari HP Android Anda.",
+        fullDesc: `<b>Editor Foto AI</b> adalah aplikasi pengeditan gambar berbasis kecerdasan buatan (AI) di Android yang memudahkan siapa saja mempercantik foto, menghapus objek mengganggu, hingga meningkatkan kualitas gambar secara instan hanya dalam satu ketukan.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>AI Auto Enhance & HD Upscale:</b> Menjernihkan foto buram atau pecah menjadi tajam dan beresolusi tinggi secara otomatis.
+• <b>Hapus Background & Objek:</b> Menghilangkan latar belakang foto untuk keperluan pas foto, katalog jualan online, atau menghapus objek yang tidak diinginkan.
+• <b>Filter & Efek Estetik:</b> Beragam preset warna profesional, pengaturan pencahayaan otomatis, dan retouch wajah alami.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Antarmuka sederhana yang mudah digunakan pemula tanpa perlu keahlian desain grafis
+• Proses editing cepat dan hasil foto siap langsung dibagikan ke media sosial`,
+        apkUrl: "https://github.com/AmandaStudio/katalog-apk/releases/download/v1.0/remote-tv-polytron.apk",
+        screenshots: ["remote-tv-polytron/splash.png"]
+      },
+ {
+        id: "editor-foto-ai",
+        name: "Editor Foto AI",
+        category: "Tools",
+        version: "v1.0.0",
+        size: "5.8 MB",
+        rating: "4.9",
+        baseDownloads: 1050,
+        isPremium: false,
+        icon: "Editor-Foto-AI/icon.png",
+        initials: "AI",
+        desc: "Aplikasi edit foto praktis dengan filter otomatis, peningkatan kualitas gambar, dan efek estetis langsung dari HP Android Anda.",
+        fullDesc: `<b>Editor Foto AI</b> adalah aplikasi pengeditan gambar berbasis kecerdasan buatan (AI) di Android yang memudahkan siapa saja mempercantik foto, menghapus objek mengganggu, hingga meningkatkan kualitas gambar secara instan hanya dalam satu ketukan.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>AI Auto Enhance & HD Upscale:</b> Menjernihkan foto buram atau pecah menjadi tajam dan beresolusi tinggi secara otomatis.
+• <b>Hapus Background & Objek:</b> Menghilangkan latar belakang foto untuk keperluan pas foto, katalog jualan online, atau menghapus objek yang tidak diinginkan.
+• <b>Filter & Efek Estetik:</b> Beragam preset warna profesional, pengaturan pencahayaan otomatis, dan retouch wajah alami.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Antarmuka sederhana yang mudah digunakan pemula tanpa perlu keahlian desain grafis
+• Proses editing cepat dan hasil foto siap langsung dibagikan ke media sosial`,
+        apkUrl: BASE_DL + "Editor-Foto-AI.apk",
+        screenshots: ["Editor-Foto-AI/splash.png"]
+      },     
+            {
+        id: "tebak-gambar",
+        name: "Game Tebak Gambar",
+        category: "Game",
+        version: "v1.0.0",
+        size: "4.9 MB",
+        rating: "4.9",
+        baseDownloads: 1340,
+        isPremium: false,
+        icon: "Game Tebak Gambar/icon.png",
+        initials: "TG",
+        desc: "Game asah otak seru menebak rangkaian gambar menjadi kosakata unik. Cocok dimainkan bersama keluarga saat waktu santai.",
+                fullDesc: `<b>Game Tebak Gambar</b> adalah permainan asah otak seru dan menghibur yang menguji imajinasi, logika, serta ketelitian pemain dalam merangkai petunjuk gambar menjadi sebuah kosakata atau kalimat unik.
+
+<b>🔥 Fitur Utama & Unggulan:</b>
+• <b>Ratusan Level Menantang:</b> Tingkatan soal yang terus meningkat kesulitannya mulai dari tebakan ringan hingga teka-teki yang mengasah logika.
+• <b>Sistem Bantuan (Hint):</b> Tersedia fitur petunjuk huruf jika pemain mengalami kebuntuan pada level tertentu.
+• <b>Tampilan Visual Cerah & Interaktif:</b> Desain ilustrasi gambar yang jelas dan ramah dimainkan oleh anak-anak, remaja, maupun dewasa.
+
+<b>⚙️ Keunggulan Aplikasi:</b>
+• Bisa dimainkan 100% offline tanpa koneksi internet untuk mengisi waktu luang
+• Ukuran file ringan dan melatih kreativitas serta daya pikir`,
+      
+        apkUrl: BASE_DL + "tebak-gambar.apk",
+        screenshots: ["Game Tebak Gambar/splash.png"]
+      }
+
+    ];
+
+    function shuffleApps(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    shuffleApps(appList);
+
+    let activeCategory = 'all';
+
+    const crownIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M2 19h20v2H2v-2zm1.15-11.95L7 11l5-7 5 7 3.85-3.95A1 1 0 0 1 22.5 8l-2 9H3.5l-2-9a1 1 0 0 1 1.65-.95z"/>
+    </svg>`;
+
+    function getCategoryBadge(category) {
+      const styles = {
+        "Bisnis":  { icon: "&#127978;", bg: "#e0f2fe", color: "#0369a1", border: "#bae6fd" },
+        "Edukasi": { icon: "&#127891;", bg: "#dcfce7", color: "#15803d", border: "#bbf7d0" },
+        "Kuliner": { icon: "&#127856;", bg: "#ffedd5", color: "#c2410c", border: "#fed7aa" },
+        "Religi":  { icon: "&#128332;", bg: "#ccfbf1", color: "#0f766e", border: "#99f6e4" },
+        "Tools":   { icon: "&#129302;", bg: "#f3e8ff", color: "#7e22ce", border: "#e9d5ff" },
+        "Game":    { icon: "&#127918;", bg: "#ffe4e6", color: "#be123c", border: "#fecdd3" }
+      };
+      const st = styles[category] || { icon: "&#128241;", bg: "#eef2ff", color: "#4338ca", border: "#c7d2fe" };
+      return `<span class="tag-cat" style="background:${st.bg}; color:${st.color}; border:1px solid ${st.border};">${st.icon} ${category}</span>`;
+    }
+    function getDownloadCount(app) {
+      const extra = parseInt(localStorage.getItem('dl_' + app.id) || '0', 10);
+      return (app.baseDownloads + extra).toLocaleString('id-ID');
+    }
+
+    function trackDownload(appId) {
+      const key = 'dl_' + appId;
+      const current = parseInt(localStorage.getItem(key) || '0', 10);
+      localStorage.setItem(key, current + 1);
+      setTimeout(renderApps, 400);
+    }
+
+    function openPremiumModal(index) {
+      const app = appList[index];
+      document.getElementById('premiumAppName').textContent = app.name + " (" + app.version + ")";
+      const pesanWa = encodeURIComponent("Halo AmandaStudio, saya ingin membeli APK Premium: " + app.name);
+      document.getElementById('premiumWaLink').href = "https://wa.me/" + WA_NUMBER + "?text=" + pesanWa;
+      document.getElementById('premiumModal').classList.add('show');
+    }
+
+    function closePremiumModal() {
+      document.getElementById('premiumModal').classList.remove('show');
+    }
+
+    function closePremiumOnBg(e) {
+      if (e.target.id === 'premiumModal') closePremiumModal();
+    }
+
+    function renderApps() {
+      const grid = document.getElementById('appGrid');
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      grid.innerHTML = '';
+
+      const results = appList.filter(item => {
+        const matchCat =
+          activeCategory === 'all' ||
+          (activeCategory === 'Premium' && item.isPremium === true) ||
+          item.category === activeCategory;
+        
+        const matchText = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (results.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#64748b; padding:40px 0;">Aplikasi tidak ditemukan.</p>';
+        return;
+      }
+
+      results.forEach((app) => {
+        const originalIndex = appList.indexOf(app);
+        const dlCount = getDownloadCount(app);
+
+        const actionButton = app.isPremium
+          ? `<button class="btn-premium" onclick="openPremiumModal(${originalIndex})">${crownIcon} Download APK Premium</button>`
+          : `<a href="${app.apkUrl}" class="btn-apk" onclick="trackDownload('${app.id}')" download>
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+              </svg>
+              Download APK
+            </a>`;
+
+        const statusBadge = app.isPremium
+          ? `<span style="font-size:0.74rem; font-weight:700; padding:2px 8px; border-radius:7px; background:#fef3c7; color:#b45309;">&#128081; PREMIUM</span>`
+          : `<span style="font-size:0.75rem; font-weight:600; color:#475569; background:#f1f5f9; padding:2px 7px; border-radius:7px;">&#11015; ${dlCount}x</span>`;
+
+        const card = document.createElement('div');
+        card.className = app.isPremium ? 'app-card premium-card' : 'app-card';
+        card.innerHTML = `
+         <div>
+           <div class="card-top" onclick="openPreview(${originalIndex})">
+              <img src="${app.icon}" alt="${app.name}" class="app-icon" data-initials="${app.initials}" onerror="this.outerHTML='<div class=&quot;app-icon&quot;>' + this.dataset.initials + '</div>'">
+              <div class="app-info">
+
+                <h3>${app.name}</h3>
+                <div class="tag-row" style="flex-wrap:wrap; gap:5px;">
+                  ${getCategoryBadge(app.category)}
+                  <span style="font-size:0.75rem; font-weight:700; color:${app.isPremium ? '#b45309' : '#15803d'}; background:${app.isPremium ? '#fef3c7' : '#dcfce7'}; padding:2px 7px; border-radius:7px;">
+                    ${app.isPremium ? '👑 PREMIUM' : '✓ Gratis'}
+                  </span>
+                  <span style="font-size:0.75rem; font-weight:600; color:#475569; background:#f1f5f9; padding:2px 7px; border-radius:7px;">
+                    ✓ Orisinal
+                  </span>
+                </div>
+              </div>
+            </div>
+<button class="btn-cek-deskripsi" onclick="openDescModal(${originalIndex})">
+  <span>📋 Cek Deskripsi &amp; Fitur</span>
+  <span class="cta-badge">Baca Detail ➔</span>
+</button>
+<div class="app-desc-seo" style="display:none;">${app.fullDesc || app.desc}</div>
+
+
+
+          </div>
+          <div>
+            <div class="meta-bar">
+              <span>Versi: ${app.version}</span>
+              <span>Ukuran: ${app.size}</span>
+            </div>
+            <div class="action-group">
+              <button class="btn-preview" onclick="openPreview(${originalIndex})">📱 Lihat Tampilan Aplikasi</button>
+              ${actionButton}
+            </div>
+          </div>
+
+        `;
+        grid.appendChild(card);
+      });
+          let oldSchema = document.getElementById('app-catalog-schema');
+    if (oldSchema) oldSchema.remove();
+
+    const schemaData = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Katalog Aplikasi Android - APK Android Store",
+      "url": "https://www.apkandroid.web.id/",
+      "itemListElement": appList.map((app, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": app.name,
+          "operatingSystem": "Android",
+          "applicationCategory": app.category,
+          "description": (app.fullDesc || app.desc || app.description || '').replace(/<[^>]*>?/gm, ' ').trim(),
+          "offers": {
+            "@type": "Offer",
+            "price": app.isPremium ? "50000" : "0",
+            "priceCurrency": "IDR"
+          }
+        }
+      }))
+    };
+
+
+    const scriptSchema = document.createElement('script');
+    scriptSchema.id = 'app-catalog-schema';
+    scriptSchema.type = 'application/ld+json';
+    scriptSchema.text = JSON.stringify(schemaData);
+    document.head.appendChild(scriptSchema);
+
+    }
+
+    function openPreview(index) {
+      const app = appList[index];
+      const dlCount = getDownloadCount(app);
+      document.getElementById('modalHeader').innerHTML = `
+        <img src="${app.icon}" class="app-icon" style="width:54px;height:54px;" onerror="this.outerHTML='<div class=\\'app-icon\\' style=\\'width:54px;height:54px;\\'>${app.initials}</div>'">
+       <div>
+          <h3 style="font-size:1.2rem; color:#0f172a;">${app.name}</h3>
+          ${getCategoryBadge(app.category)} &bull;
+          <span style="font-size:0.82rem; color:${app.isPremium ? '#b45309' : '#15803d'}; font-weight:700;">${app.isPremium ? '👑 Premium' : '✓ Gratis'}</span> &bull;
+          <span style="font-size:0.82rem; color:#64748b;">Orisinal &bull; ${app.size}</span>
+        </div>
+
+      `;
+      document.getElementById('modalDesc').textContent = app.desc;
+
+      const gallery = document.getElementById('modalScreenshots');
+      gallery.innerHTML = '';
+      app.screenshots.forEach((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.className = 'screenshot-item';
+        img.alt = `Screenshot ${i + 1}`;
+        img.onerror = function() {
+          this.outerHTML = `<div class="screenshot-placeholder"><strong>Screenshot #${i + 1}</strong><span style="margin-top:6px;">Unggah file:<br><code>${src}</code></span></div>`;
+        };
+        gallery.appendChild(img);
+      });
+
+      document.getElementById('modalDownloadBtn').innerHTML = app.isPremium
+        ? `<button class="btn-premium" onclick="closeModal(); openPremiumModal(${index})">${crownIcon} Beli APK Premium via WhatsApp</button>`
+        : `<a href="${app.apkUrl}" class="btn-apk" onclick="trackDownload('${app.id}')" download>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+            </svg>
+            Download ${app.name} (${app.size})
+          </a>`;
+
+      document.getElementById('previewModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('previewModal').classList.remove('show');
+    }
+
+    function closeModalOnBg(e) {
+      if (e.target.id === 'previewModal') closeModal();
+    }
+
+    function selectCategory(category, btnElement) {
+      activeCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      renderApps();
+    }
+
+    function filterApps() {
+      renderApps();
+    }
+
+    renderApps();
+  </script>
+  <!-- MODAL POPUP DESKRIPSI LENGKAP -->
+<div id="descModal" class="desc-modal-overlay" onclick="closeDescModal(event)">
+  <div class="desc-modal-box" onclick="event.stopPropagation()">
+    <div class="desc-modal-header">
+      <h3 id="descModalTitle">Detail & Fitur Aplikasi</h3>
+      <button class="desc-modal-close" onclick="closeDescModal()">✕</button>
+    </div>
+    <div id="descModalBody" class="desc-modal-body"></div>
+    <div class="desc-modal-footer">
+      <button class="btn-tutup-modal" onclick="closeDescModal()">Mengerti & Tutup</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+
