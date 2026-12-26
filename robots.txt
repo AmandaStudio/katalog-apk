@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Bot khusus peninjau dan perayap iklan Google AdSense
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://apkandroid.web.id/sitemap.xml
