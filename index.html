@@ -1971,6 +1971,17 @@ fullDesc: `<b>Suropati Super Apps</b> adalah platform marketplace digital all-in
     </div>
   </div>
 </div>
+  <!-- Pendaftaran Service Worker (PWA) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((reg) => console.log('Service Worker terdaftar:', reg.scope))
+          .catch((err) => console.error('Gagal mendaftarkan Service Worker:', err));
+      });
+    }
+  </script>
+</body>
 
 </body>
 </html>
