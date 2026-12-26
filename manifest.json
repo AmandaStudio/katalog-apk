@@ -1,0 +1,30 @@
+{
+  "name": "APK Android Store - Direktori Aplikasi Android",
+  "short_name": "APK Android",
+  "description": "Direktori Aplikasi Android Gratis & Premium untuk UMKM, kasir toko offline, kuliner, edukasi, religi, tools & AI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e1b4b",
+  "theme_color": "#1e1b4b",
+  "icons": [
+    {
+      "src": "favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
