@@ -1781,12 +1781,13 @@ function closeDescModal() {
       const dlCount = getDownloadCount(app);
       document.getElementById('modalHeader').innerHTML = `
         <img src="${app.icon}" class="app-icon" style="width:54px;height:54px;" onerror="this.outerHTML='<div class=\\'app-icon\\' style=\\'width:54px;height:54px;\\'>${app.initials}</div>'">
-        <div>
+       <div>
           <h3 style="font-size:1.2rem; color:#0f172a;">${app.name}</h3>
           ${getCategoryBadge(app.category)} &bull;
-          <span style="font-size:0.82rem; color:#d97706; font-weight:700;">&#9733; ${app.rating}</span> &bull;
-          <span style="font-size:0.82rem; color:#64748b;">${dlCount} unduhan &bull; ${app.size}</span>
+          <span style="font-size:0.82rem; color:${app.isPremium ? '#b45309' : '#15803d'}; font-weight:700;">${app.isPremium ? '👑 Premium' : '✓ Gratis'}</span> &bull;
+          <span style="font-size:0.82rem; color:#64748b;">Orisinal &bull; ${app.size}</span>
         </div>
+
       `;
       document.getElementById('modalDesc').textContent = app.desc;
 
