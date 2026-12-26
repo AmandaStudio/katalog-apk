@@ -1707,20 +1707,24 @@ function closeDescModal() {
         const card = document.createElement('div');
         card.className = app.isPremium ? 'app-card premium-card' : 'app-card';
         card.innerHTML = `
-          <div>
+         <div>
             <div class="card-top" onclick="openPreview(${originalIndex})">
               <img src="${app.icon}" alt="${app.name}" class="app-icon" onerror="this.outerHTML='<div class=\\'app-icon\\'>${app.initials}</div>'">
               <div class="app-info">
                 <h3>${app.name}</h3>
                 <div class="tag-row" style="flex-wrap:wrap; gap:5px;">
                   ${getCategoryBadge(app.category)}
-                  <span style="font-size:0.75rem; font-weight:700; color:#d97706; background:#fef3c7; padding:2px 7px; border-radius:7px;">&#9733; ${app.rating}</span>
-                  ${statusBadge}
+                  <span style="font-size:0.75rem; font-weight:700; color:${app.isPremium ? '#b45309' : '#15803d'}; background:${app.isPremium ? '#fef3c7' : '#dcfce7'}; padding:2px 7px; border-radius:7px;">
+                    ${app.isPremium ? '👑 PREMIUM' : '✓ Gratis'}
+                  </span>
+                  <span style="font-size:0.75rem; font-weight:600; color:#475569; background:#f1f5f9; padding:2px 7px; border-radius:7px;">
+                    ✓ Orisinal
+                  </span>
                 </div>
               </div>
             </div>
 <button class="btn-cek-deskripsi" onclick="openDescModal(${originalIndex})">
-  <span>📋 Cek Deskripsi & Fitur</span>
+  <span>📋 Cek Deskripsi &amp; Fitur</span>
   <span class="cta-badge">Baca Detail ➔</span>
 </button>
 <div class="app-desc-seo" style="display:none;">${app.fullDesc || app.desc}</div>
@@ -1734,10 +1738,11 @@ function closeDescModal() {
               <span>Ukuran: ${app.size}</span>
             </div>
             <div class="action-group">
-              <button class="btn-preview" onclick="openPreview(${originalIndex})">&#128241; Lihat Tampilan Aplikasi</button>
+              <button class="btn-preview" onclick="openPreview(${originalIndex})">📱 Lihat Tampilan Aplikasi</button>
               ${actionButton}
             </div>
           </div>
+
         `;
         grid.appendChild(card);
       });
