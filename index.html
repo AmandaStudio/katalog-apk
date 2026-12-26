@@ -1747,6 +1747,8 @@ function closeDescModal() {
     const schemaData = {
       "@context": "https://schema.org",
       "@type": "ItemList",
+      "name": "Katalog Aplikasi Android - APK Android Store",
+      "url": "https://www.apkandroid.web.id/",
       "itemListElement": appList.map((app, idx) => ({
         "@type": "ListItem",
         "position": idx + 1,
@@ -1756,11 +1758,6 @@ function closeDescModal() {
           "operatingSystem": "Android",
           "applicationCategory": app.category,
           "description": (app.fullDesc || app.desc || app.description || '').replace(/<[^>]*>?/gm, ' ').trim(),
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": app.rating,
-            "ratingCount": app.baseDownloads || 100
-          },
           "offers": {
             "@type": "Offer",
             "price": app.isPremium ? "50000" : "0",
@@ -1769,6 +1766,7 @@ function closeDescModal() {
         }
       }))
     };
+
 
     const scriptSchema = document.createElement('script');
     scriptSchema.id = 'app-catalog-schema';
