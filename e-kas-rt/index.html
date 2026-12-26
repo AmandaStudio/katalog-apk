@@ -1,1 +1,1189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Kas RT/RW & Iuran Warga Pro</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 60px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 20px 0;
+      box-shadow: 0 2px 10px rgba(15, 118, 110, 0.2);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .header-title h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .header-title p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .period-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .period-control label {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .month-picker {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .month-picker option {
+      color: var(--text);
+    }
+
+    /* Navigation Tabs */
+    .nav-wrapper {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Dashboard Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 820px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 440px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .text-primary { color: var(--primary); }
+    .text-success { color: var(--success); }
+    .text-danger { color: var(--danger); }
+
+    /* Sections & Cards */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    /* Form & Input */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 6px; }
+
+    /* Toolbar Filter */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fcfdfd; }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .badge-lunas { background: var(--success-bg); color: #15803d; }
+    .badge-belum { background: var(--warning-bg); color: #b45309; }
+    .badge-masuk { background: var(--success-bg); color: #15803d; }
+    .badge-keluar { background: var(--danger-bg); color: var(--danger); }
+
+    .action-group {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    /* WA Preview Box */
+    .wa-preview {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      padding: 16px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    /* Modal Struk & Edit */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .thermal-paper {
+      width: 58mm;
+      max-width: 100%;
+      margin: 0 auto 16px auto;
+      padding: 12px;
+      border: 1px dashed #cbd5e1;
+      background: #fffef9;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #000;
+    }
+
+    .thermal-center { text-align: center; }
+    .thermal-line { border-top: 1px dashed #000; margin: 6px 0; }
+    .thermal-row { display: flex; justify-content: space-between; gap: 6px; }
+
+    /* Print Mode */
+    @media print {
+      body * { visibility: hidden; }
+      body.print-receipt #thermalReceiptArea,
+      body.print-receipt #thermalReceiptArea * {
+        visibility: visible;
+      }
+      body.print-receipt #thermalReceiptArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 58mm;
+        border: none;
+        padding: 0;
+      }
+      body.print-report #printReportArea,
+      body.print-report #printReportArea * {
+        visibility: visible;
+      }
+      body.print-report #printReportArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand-box">
+        <div class="brand-icon">🏘️</div>
+        <div class="header-title">
+          <h1 id="dispTitle">KAS RT 005 / RW 012</h1>
+          <p id="dispSubtitle">Perumahan Griya Asri • Kel. Srimukti</p>
+        </div>
+      </div>
+      <div class="period-control">
+        <label for="bulanAktif">Periode:</label>
+        <input type="month" id="bulanAktif" class="month-picker" onchange="renderAll()" />
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrapper">
+    <div class="container">
+      <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('iuran', this)">📋 Iuran Warga</button>
+        <button class="tab-btn" onclick="switchTab('transaksi', this)">💰 Kas Masuk & Keluar</button>
+        <button class="tab-btn" onclick="switchTab('laporan', this)">📊 Laporan & Grup WA</button>
+        <button class="tab-btn" onclick="switchTab('pengaturan', this)">⚙️ Pengaturan & Backup</button>
+      </nav>
+    </div>
+  </div>
+  <main class="container">
+    <!-- Ringkasan 4 Kartu -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Saldo Kas Keseluruhan</div>
+        <div class="stat-val text-primary" id="statSaldo">Rp 0</div>
+        <div class="stat-sub">Akumulasi semua periode</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pemasukan Bulan Ini</div>
+        <div class="stat-val text-success" id="statMasuk">Rp 0</div>
+        <div class="stat-sub" id="subMasuk">Iuran + kas lain</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pengeluaran Bulan Ini</div>
+        <div class="stat-val text-danger" id="statKeluar">Rp 0</div>
+        <div class="stat-sub">Operasional & kegiatan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Kepatuhan Iuran</div>
+        <div class="stat-val" id="statWarga">0 / 0 KK</div>
+        <div class="stat-sub" id="subPersen">0% lunas</div>
+      </div>
+    </div>
+
+    <!-- TAB 1: IURAN WARGA -->
+    <section id="tab-iuran" class="section active">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">+ Tambah Kepala Keluarga (KK)</div>
+        </div>
+        <form onsubmit="tambahWarga(event)" class="form-grid">
+          <div class="form-group">
+            <label for="wBlok">Blok / No. Rumah</label>
+            <input type="text" id="wBlok" placeholder="Contoh: A-01" required />
+          </div>
+          <div class="form-group">
+            <label for="wNama">Nama Kepala Keluarga</label>
+            <input type="text" id="wNama" placeholder="Contoh: Bpk. Ahmad" required />
+          </div>
+          <div class="form-group">
+            <label for="wWa">No. WhatsApp</label>
+            <input type="tel" id="wWa" placeholder="6281234567890" required />
+          </div>
+          <div class="form-group">
+            <label for="wSampah">Iuran Sampah (Rp)</label>
+            <input type="number" id="wSampah" value="20000" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="wKeamanan">Keamanan / Ronda (Rp)</label>
+            <input type="number" id="wKeamanan" value="20000" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="wSosial">Kas Sosial / RT (Rp)</label>
+            <input type="number" id="wSosial" value="10000" min="0" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Simpan Warga</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Daftar Iuran Warga — <span id="labelBulanIuran"></span></div>
+          <div class="filter-bar">
+            <input type="text" id="cariWarga" placeholder="Cari blok / nama..." style="width:190px;" oninput="renderWarga()" />
+            <select id="filterStatus" style="width:150px;" onchange="renderWarga()">
+              <option value="semua">Semua Status</option>
+              <option value="lunas">Sudah Lunas</option>
+              <option value="belum">Belum Bayar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Blok</th>
+                <th>Nama KK</th>
+                <th>Rincian Iuran</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyWarga"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KAS MASUK & KELUAR -->
+    <section id="tab-transaksi" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">+ Catat Pemasukan Lain / Pengeluaran Kas</div>
+        </div>
+        <form onsubmit="tambahTransaksi(event)" class="form-grid">
+          <div class="form-group">
+            <label for="tJenis">Jenis Transaksi</label>
+            <select id="tJenis" required>
+              <option value="keluar">Pengeluaran Kas (-)</option>
+              <option value="masuk">Pemasukan Lain / Donasi (+)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tTanggal">Tanggal</label>
+            <input type="date" id="tTanggal" required />
+          </div>
+          <div class="form-group">
+            <label for="tKet">Keterangan</label>
+            <input type="text" id="tKet" placeholder="Contoh: Angkut sampah mingguan" required />
+          </div>
+          <div class="form-group">
+            <label for="tNominal">Nominal (Rp)</label>
+            <input type="number" id="tNominal" min="1" placeholder="150000" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Buku Kas Umum — <span id="labelBulanKas"></span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Keterangan</th>
+                <th>Jenis</th>
+                <th>Nominal</th>
+                <th>Hapus</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyKas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!-- TAB 3: LAPORAN & GRUP WA -->
+    <section id="tab-laporan" class="section">
+      <div class="card" id="printReportArea">
+        <div class="card-header">
+          <div class="card-title">Laporan Transparansi Kas — <span id="labelBulanLaporan"></span></div>
+          <div class="action-group">
+            <button class="btn btn-success" onclick="salinLaporanWA()">📋 Salin Teks WA</button>
+            <button class="btn btn-primary" onclick="exportCSV()">📥 Unduh Excel (CSV)</button>
+            <button class="btn btn-outline" onclick="cetakLaporanPDF()">🖨️ Cetak PDF</button>
+          </div>
+        </div>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:8px;">
+          Siap salin dan tempel langsung ke grup WhatsApp RT/RW atau dicetak untuk rapat warga:
+        </p>
+        <div class="wa-preview" id="waReportBox"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PENGATURAN & BACKUP/RESTORE -->
+    <section id="tab-pengaturan" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Identitas Pengurus RT / RW (White-Label)</div>
+        </div>
+        <form onsubmit="simpanProfil(event)" class="form-grid">
+          <div class="form-group">
+            <label for="setNamaRT">Nama RT / RW</label>
+            <input type="text" id="setNamaRT" required />
+          </div>
+          <div class="form-group">
+            <label for="setWilayah">Nama Perumahan / Wilayah</label>
+            <input type="text" id="setWilayah" required />
+          </div>
+          <div class="form-group">
+            <label for="setBendahara">Nama Bendahara</label>
+            <input type="text" id="setBendahara" required />
+          </div>
+          <div class="form-group">
+            <label for="setFooter">Catatan Kaki Struk</label>
+            <input type="text" id="setFooter" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Simpan Identitas</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Backup, Restore & Reset Data</div>
+        </div>
+        <div class="action-group">
+          <button class="btn btn-outline" onclick="backupJSON()">💾 Download Backup (.json)</button>
+          <label class="btn btn-accent" style="cursor:pointer;">
+            📂 Restore Backup (.json)
+            <input type="file" id="fileRestore" accept=".json" style="display:none;" onchange="restoreJSON(event)" />
+          </label>
+          <button class="btn btn-danger" onclick="resetDemo()">🔄 Reset ke Data Contoh</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL STRUK THERMAL 58MM -->
+  <div class="modal-backdrop" id="modalStruk">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:12px;">
+        <div class="card-title">Kuitansi / Struk Thermal 58mm</div>
+        <button class="btn btn-sm btn-outline" onclick="tutupModal('modalStruk')">✕</button>
+      </div>
+
+      <div id="thermalReceiptArea" class="thermal-paper"></div>
+
+      <div class="action-group" style="justify-content:space-between;">
+        <button class="btn btn-primary" style="flex:1;" onclick="cetakStrukThermal()">🖨️ Cetak Thermal</button>
+        <button class="btn btn-success" style="flex:1;" id="btnWaModal">📲 Kirim WA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT WARGA -->
+  <div class="modal-backdrop" id="modalEditWarga">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:12px;">
+        <div class="card-title">Edit Data Warga</div>
+        <button class="btn btn-sm btn-outline" onclick="tutupModal('modalEditWarga')">✕</button>
+      </div>
+      <form onsubmit="simpanEditWarga(event)" class="form-grid" style="grid-template-columns:1fr;">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label for="editBlok">Blok / No. Rumah</label>
+          <input type="text" id="editBlok" required />
+        </div>
+        <div class="form-group">
+          <label for="editNama">Nama KK</label>
+          <input type="text" id="editNama" required />
+        </div>
+        <div class="form-group">
+          <label for="editWa">No. WhatsApp</label>
+          <input type="tel" id="editWa" required />
+        </div>
+        <div class="form-group">
+          <label for="editSampah">Iuran Sampah (Rp)</label>
+          <input type="number" id="editSampah" min="0" required />
+        </div>
+        <div class="form-group">
+          <label for="editKeamanan">Keamanan / Ronda (Rp)</label>
+          <input type="number" id="editKeamanan" min="0" required />
+        </div>
+        <div class="form-group">
+          <label for="editSosial">Kas Sosial / RT (Rp)</label>
+          <input type="number" id="editSosial" min="0" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'kas_rtrw_pro_v1';
+
+    const now = new Date();
+    const currentYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+    const defaultData = {
+      profil: {
+        namaRT: 'KAS RT 005 / RW 012',
+        wilayah: 'Perumahan Griya Asri • Kel. Srimukti',
+        bendahara: 'Bpk. Hendra Wijaya',
+        footer: 'Simpan struk ini sebagai bukti sah iuran warga.'
+      },
+      warga: [
+        { id: 1, blok: 'A-01', nama: 'Bpk. Ahmad Fauzi', wa: '6281234567801', sampah: 20000, keamanan: 20000, sosial: 10000 },
+        { id: 2, blok: 'A-02', nama: 'Bpk. Budi Santoso', wa: '6281234567802', sampah: 20000, keamanan: 20000, sosial: 10000 },
+        { id: 3, blok: 'A-03', nama: 'Ibu Siti Aminah', wa: '6281234567803', sampah: 20000, keamanan: 20000, sosial: 10000 },
+        { id: 4, blok: 'B-01', nama: 'Bpk. Dedi Kurniawan', wa: '6281234567804', sampah: 20000, keamanan: 20000, sosial: 10000 },
+        { id: 5, blok: 'B-02', nama: 'Bpk. Eko Prasetyo', wa: '6281234567805', sampah: 20000, keamanan: 20000, sosial: 10000 }
+      ],
+      pembayaran: {
+        [currentYM]: [1, 2]
+      },
+      transaksi: [
+        { id: 101, bulan: currentYM, tanggal: `${currentYM}-01`, jenis: 'masuk', ket: 'Saldo Awal Kas Bulan Lalu', nominal: 2450000 },
+        { id: 102, bulan: currentYM, tanggal: `${currentYM}-05`, jenis: 'keluar', ket: 'Iuran Kebersihan & Angkut Sampah', nominal: 350000 },
+        { id: 103, bulan: currentYM, tanggal: `${currentYM}-10`, jenis: 'keluar', ket: 'Token Listrik Pos Ronda & Lampu Jalan', nominal: 150000 }
+      ]
+    };
+
+    let db = loadDB();
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultData));
+        const parsed = JSON.parse(raw);
+        return {
+          profil: { ...defaultData.profil, ...(parsed.profil || {}) },
+          warga: Array.isArray(parsed.warga) ? parsed.warga : [],
+          pembayaran: parsed.pembayaran || {},
+          transaksi: Array.isArray(parsed.transaksi) ? parsed.transaksi : []
+        };
+      } catch (err) {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      renderAll();
+    }
+
+    function totalIuranWarga(w) {
+      return Number(w.sampah || 0) + Number(w.keamanan || 0) + Number(w.sosial || 0);
+    }
+
+    function formatRp(angka) {
+      return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
+    }
+
+    function getBulanNama(ym) {
+      if (!ym) return '';
+      const [y, m] = ym.split('-');
+      const nama = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      return `${nama[parseInt(m, 10) - 1]} ${y}`;
+    }
+
+    function bersihkanWA(no) {
+      let digits = String(no || '').replace(/\D/g, '');
+      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+      return digits;
+    }
+
+    document.getElementById('bulanAktif').value = currentYM;
+    document.getElementById('tTanggal').value = now.toISOString().split('T')[0];
+    function switchTab(tabId, el) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      el.classList.add('active');
+    }
+
+    function tutupModal(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+
+    function tambahWarga(e) {
+      e.preventDefault();
+      db.warga.push({
+        id: Date.now(),
+        blok: document.getElementById('wBlok').value.trim(),
+        nama: document.getElementById('wNama').value.trim(),
+        wa: bersihkanWA(document.getElementById('wWa').value),
+        sampah: Number(document.getElementById('wSampah').value) || 0,
+        keamanan: Number(document.getElementById('wKeamanan').value) || 0,
+        sosial: Number(document.getElementById('wSosial').value) || 0
+      });
+      e.target.reset();
+      document.getElementById('wSampah').value = 20000;
+      document.getElementById('wKeamanan').value = 20000;
+      document.getElementById('wSosial').value = 10000;
+      saveDB();
+    }
+
+    function bukaEditWarga(id) {
+      const w = db.warga.find(x => x.id === id);
+      if (!w) return;
+      document.getElementById('editId').value = w.id;
+      document.getElementById('editBlok').value = w.blok;
+      document.getElementById('editNama').value = w.nama;
+      document.getElementById('editWa').value = w.wa;
+      document.getElementById('editSampah').value = w.sampah || 0;
+      document.getElementById('editKeamanan').value = w.keamanan || 0;
+      document.getElementById('editSosial').value = w.sosial || 0;
+      document.getElementById('modalEditWarga').classList.add('show');
+    }
+
+    function simpanEditWarga(e) {
+      e.preventDefault();
+      const id = Number(document.getElementById('editId').value);
+      const w = db.warga.find(x => x.id === id);
+      if (!w) return;
+      w.blok = document.getElementById('editBlok').value.trim();
+      w.nama = document.getElementById('editNama').value.trim();
+      w.wa = bersihkanWA(document.getElementById('editWa').value);
+      w.sampah = Number(document.getElementById('editSampah').value) || 0;
+      w.keamanan = Number(document.getElementById('editKeamanan').value) || 0;
+      w.sosial = Number(document.getElementById('editSosial').value) || 0;
+      tutupModal('modalEditWarga');
+      saveDB();
+    }
+
+    function toggleLunas(wargaId) {
+      const ym = document.getElementById('bulanAktif').value;
+      if (!db.pembayaran[ym]) db.pembayaran[ym] = [];
+      const idx = db.pembayaran[ym].indexOf(wargaId);
+      if (idx > -1) {
+        db.pembayaran[ym].splice(idx, 1);
+      } else {
+        db.pembayaran[ym].push(wargaId);
+      }
+      saveDB();
+    }
+
+    function hapusWarga(id) {
+      if (!confirm('Hapus data warga ini?')) return;
+      db.warga = db.warga.filter(w => w.id !== id);
+      saveDB();
+    }
+    function bukaStrukThermal(wargaId) {
+      const ym = document.getElementById('bulanAktif').value;
+      const w = db.warga.find(x => x.id === wargaId);
+      if (!w) return;
+      const total = totalIuranWarga(w);
+
+      document.getElementById('thermalReceiptArea').innerHTML = `
+        <div class="thermal-center">
+          <strong>${db.profil.namaRT}</strong><br/>
+          <span>${db.profil.wilayah}</span>
+        </div>
+        <div class="thermal-line"></div>
+        <div>Periode: ${getBulanNama(ym)}</div>
+        <div>Blok   : ${w.blok}</div>
+        <div>Warga  : ${w.nama}</div>
+        <div class="thermal-line"></div>
+        <div class="thermal-row"><span>Sampah</span><span>${formatRp(w.sampah)}</span></div>
+        <div class="thermal-row"><span>Keamanan</span><span>${formatRp(w.keamanan)}</span></div>
+        <div class="thermal-row"><span>Kas Sosial</span><span>${formatRp(w.sosial)}</span></div>
+        <div class="thermal-line"></div>
+        <div class="thermal-row"><strong>TOTAL</strong><strong>${formatRp(total)}</strong></div>
+        <div>Status : LUNAS</div>
+        <div class="thermal-line"></div>
+        <div class="thermal-center">
+          Bendahara: ${db.profil.bendahara}<br/>
+          <span>${db.profil.footer}</span>
+        </div>
+      `;
+
+      const pesanWA = `*KUITANSI IURAN WARGA*\n` +
+        `${db.profil.namaRT}\n` +
+        `Periode: *${getBulanNama(ym)}*\n` +
+        `--------------------------\n` +
+        `Blok/Rumah : ${w.blok}\n` +
+        `Nama KK    : ${w.nama}\n` +
+        `• Sampah   : ${formatRp(w.sampah)}\n` +
+        `• Keamanan : ${formatRp(w.keamanan)}\n` +
+        `• Kas Sosial: ${formatRp(w.sosial)}\n` +
+        `Total Bayar: *${formatRp(total)}*\n` +
+        `Status     : *LUNAS*\n` +
+        `--------------------------\n` +
+        `Bendahara: ${db.profil.bendahara}`;
+
+      const waNo = bersihkanWA(w.wa);
+      const waLink = `https://wa.me{waNo}?text=${encodeURIComponent(pesanWA)}`;
+      document.getElementById('btnWaModal').onclick = () => window.open(waLink, '_blank');
+      document.getElementById('modalStruk').classList.add('show');
+    }
+
+    function cetakStrukThermal() {
+      document.body.classList.remove('print-report');
+      document.body.classList.add('print-receipt');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-receipt'), 500);
+    }
+
+    function cetakLaporanPDF() {
+      document.body.classList.remove('print-receipt');
+      document.body.classList.add('print-report');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-report'), 500);
+    }
+
+    function tambahTransaksi(e) {
+      e.preventDefault();
+      const tgl = document.getElementById('tTanggal').value;
+      db.transaksi.push({
+        id: Date.now(),
+        bulan: tgl.slice(0, 7),
+        tanggal: tgl,
+        jenis: document.getElementById('tJenis').value,
+        ket: document.getElementById('tKet').value.trim(),
+        nominal: Number(document.getElementById('tNominal').value) || 0
+      });
+      e.target.reset();
+      document.getElementById('tTanggal').value = now.toISOString().split('T')[0];
+      saveDB();
+    }
+
+    function hapusTransaksi(id) {
+      if (!confirm('Hapus transaksi ini?')) return;
+      db.transaksi = db.transaksi.filter(t => t.id !== id);
+      saveDB();
+    }
+    function renderWarga() {
+      const ym = document.getElementById('bulanAktif').value;
+      const keyword = document.getElementById('cariWarga').value.toLowerCase();
+      const statusFilter = document.getElementById('filterStatus').value;
+      const lunasList = db.pembayaran[ym] || [];
+      const tbody = document.getElementById('tbodyWarga');
+      tbody.innerHTML = '';
+
+      const filtered = db.warga.filter(w => {
+        const isLunas = lunasList.includes(w.id);
+        const matchText = w.nama.toLowerCase().includes(keyword) || w.blok.toLowerCase().includes(keyword);
+        const matchStatus =
+          statusFilter === 'semua' ||
+          (statusFilter === 'lunas' && isLunas) ||
+          (statusFilter === 'belum' && !isLunas);
+        return matchText && matchStatus;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">Belum ada data warga yang cocok.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(w => {
+        const isLunas = lunasList.includes(w.id);
+        const total = totalIuranWarga(w);
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${w.blok}</strong></td>
+            <td>
+              <div>${w.nama}</div>
+              <small style="color:var(--muted);">${w.wa || '-'}</small>
+            </td>
+            <td style="font-size:0.78rem; color:var(--muted);">
+              S: ${formatRp(w.sampah)} • K: ${formatRp(w.keamanan)} • Sos: ${formatRp(w.sosial)}
+            </td>
+            <td><strong>${formatRp(total)}</strong></td>
+            <td><span class="badge ${isLunas ? 'badge-lunas' : 'badge-belum'}">${isLunas ? 'LUNAS' : 'BELUM'}</span></td>
+            <td>
+              <div class="action-group">
+                <button class="btn btn-sm ${isLunas ? 'btn-outline' : 'btn-success'}" onclick="toggleLunas(${w.id})">
+                  ${isLunas ? 'Batal' : '✓ Lunas'}
+                </button>
+                ${isLunas ? `<button class="btn btn-sm btn-primary" onclick="bukaStrukThermal(${w.id})">Struk / WA</button>` : ''}
+                <button class="btn btn-sm btn-outline" onclick="bukaEditWarga(${w.id})">Edit</button>
+                <button class="btn btn-sm btn-danger" onclick="hapusWarga(${w.id})">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function renderAll() {
+      const ym = document.getElementById('bulanAktif').value;
+      const bulanLabel = getBulanNama(ym);
+      document.getElementById('labelBulanIuran').innerText = bulanLabel;
+      document.getElementById('labelBulanKas').innerText = bulanLabel;
+      document.getElementById('labelBulanLaporan').innerText = bulanLabel;
+
+      document.getElementById('dispTitle').innerText = db.profil.namaRT;
+      document.getElementById('dispSubtitle').innerText = db.profil.wilayah;
+      document.getElementById('setNamaRT').value = db.profil.namaRT;
+      document.getElementById('setWilayah').value = db.profil.wilayah;
+      document.getElementById('setBendahara').value = db.profil.bendahara;
+      document.getElementById('setFooter').value = db.profil.footer;
+
+      renderWarga();
+
+      const lunasIds = db.pembayaran[ym] || [];
+      const totalIuranBulanIni = db.warga
+        .filter(w => lunasIds.includes(w.id))
+        .reduce((sum, w) => sum + totalIuranWarga(w), 0);
+
+      const trxBulanIni = db.transaksi.filter(t => t.bulan === ym);
+      const masukLain = trxBulanIni.filter(t => t.jenis === 'masuk').reduce((s, t) => s + t.nominal, 0);
+      const keluarBulanIni = trxBulanIni.filter(t => t.jenis === 'keluar').reduce((s, t) => s + t.nominal, 0);
+      const totalMasukBulanIni = totalIuranBulanIni + masukLain;
+
+      let semuaIuran = 0;
+      Object.values(db.pembayaran).forEach(arrIds => {
+        if (!Array.isArray(arrIds)) return;
+        arrIds.forEach(id => {
+          const w = db.warga.find(x => x.id === id);
+          if (w) semuaIuran += totalIuranWarga(w);
+        });
+      });
+      const semuaMasukLain = db.transaksi.filter(t => t.jenis === 'masuk').reduce((s, t) => s + t.nominal, 0);
+      const semuaKeluar = db.transaksi.filter(t => t.jenis === 'keluar').reduce((s, t) => s + t.nominal, 0);
+      const saldoTotal = semuaIuran + semuaMasukLain - semuaKeluar;
+
+      const persen = db.warga.length ? Math.round((lunasIds.length / db.warga.length) * 100) : 0;
+
+      document.getElementById('statSaldo').innerText = formatRp(saldoTotal);
+      document.getElementById('statMasuk').innerText = formatRp(totalMasukBulanIni);
+      document.getElementById('subMasuk').innerText = `Iuran ${formatRp(totalIuranBulanIni)} + lain ${formatRp(masukLain)}`;
+      document.getElementById('statKeluar').innerText = formatRp(keluarBulanIni);
+      document.getElementById('statWarga').innerText = `${lunasIds.length} / ${db.warga.length} KK`;
+      document.getElementById('subPersen').innerText = `${persen}% lunas bulan ini`;
+
+      const tbodyKas = document.getElementById('tbodyKas');
+      tbodyKas.innerHTML = `
+        <tr>
+          <td>${ym}-01 s/d 30</td>
+          <td><strong>Total Iuran Warga (${lunasIds.length} KK Lunas)</strong></td>
+          <td><span class="badge badge-masuk">Pemasukan</span></td>
+          <td class="text-success"><strong>+${formatRp(totalIuranBulanIni)}</strong></td>
+          <td>-</td>
+        </tr>
+      `;
+      trxBulanIni.forEach(t => {
+        tbodyKas.innerHTML += `
+          <tr>
+            <td>${t.tanggal}</td>
+            <td>${t.ket}</td>
+            <td><span class="badge ${t.jenis === 'masuk' ? 'badge-masuk' : 'badge-keluar'}">${t.jenis === 'masuk' ? 'Pemasukan' : 'Pengeluaran'}</span></td>
+            <td class="${t.jenis === 'masuk' ? 'text-success' : 'text-danger'}"><strong>${t.jenis === 'masuk' ? '+' : '-'}${formatRp(t.nominal)}</strong></td>
+            <td><button class="btn btn-sm btn-danger" onclick="hapusTransaksi(${t.id})">✕</button></td>
+          </tr>
+        `;
+      });
+
+      const belumBayar = db.warga.filter(w => !lunasIds.includes(w.id));
+      const rincianKeluar = trxBulanIni.filter(t => t.jenis === 'keluar')
+        .map(t => `• ${t.ket}: ${formatRp(t.nominal)}`).join('\n') || '• (Belum ada pengeluaran)';
+      const daftarTunggakan = belumBayar.length
+        ? belumBayar.map(w => `• ${w.blok} (${w.nama})`).join('\n')
+        : '✅ Semua warga sudah lunas!';
+
+      const teksLaporan = `*LAPORAN KAS ${db.profil.namaRT.toUpperCase()}*\n` +
+        `${db.profil.wilayah}\n` +
+        `Periode: *${bulanLabel}*\n` +
+        `==============================\n` +
+        `💰 *RINGKASAN KAS BULAN INI*\n` +
+        `• Iuran Warga (${lunasIds.length}/${db.warga.length} KK): ${formatRp(totalIuranBulanIni)}\n` +
+        `• Pemasukan Lain: ${formatRp(masukLain)}\n` +
+        `• Total Pengeluaran: ${formatRp(keluarBulanIni)}\n` +
+        `• *SALDO KAS SAAT INI: ${formatRp(saldoTotal)}*\n\n` +
+        `📤 *RINCIAN PENGELUARAN*\n` +
+        `${rincianKeluar}\n\n` +
+        `⏳ *BELUM IURAN (${belumBayar.length} KK)*\n` +
+        `${daftarTunggakan}\n` +
+        `==============================\n` +
+        `Bendahara: _${db.profil.bendahara}_`;
+
+      document.getElementById('waReportBox').innerText = teksLaporan;
+    }
+
+    function salinLaporanWA() {
+      const teks = document.getElementById('waReportBox').innerText;
+      navigator.clipboard.writeText(teks).then(() => {
+        alert('Laporan kas berhasil disalin! Silakan tempel di grup WhatsApp.');
+      });
+    }
+
+    function exportCSV() {
+      const ym = document.getElementById('bulanAktif').value;
+      const lunasIds = db.pembayaran[ym] || [];
+      let csv = 'Blok,Nama KK,WA,Sampah,Keamanan,Kas Sosial,Total,Status ' + ym + '\n';
+      db.warga.forEach(w => {
+        const status = lunasIds.includes(w.id) ? 'LUNAS' : 'BELUM';
+        csv += `"${w.blok}","${w.nama}","${w.wa}",${w.sampah},${w.keamanan},${w.sosial},${totalIuranWarga(w)},"${status}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Laporan_Iuran_RT_${ym}.csv`;
+      a.click();
+    }
+
+    function simpanProfil(e) {
+      e.preventDefault();
+      db.profil.namaRT = document.getElementById('setNamaRT').value.trim();
+      db.profil.wilayah = document.getElementById('setWilayah').value.trim();
+      db.profil.bendahara = document.getElementById('setBendahara').value.trim();
+      db.profil.footer = document.getElementById('setFooter').value.trim();
+      saveDB();
+      alert('Identitas RT/RW berhasil disimpan!');
+    }
+
+    function backupJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Backup_Kas_RTRW_${currentYM}.json`;
+      a.click();
+    }
+
+    function restoreJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.warga) || !Array.isArray(parsed.transaksi)) {
+            alert('Format file backup tidak valid.');
+            return;
+          }
+          db = {
+            profil: { ...defaultData.profil, ...(parsed.profil || {}) },
+            warga: parsed.warga,
+            pembayaran: parsed.pembayaran || {},
+            transaksi: parsed.transaksi
+          };
+          saveDB();
+          alert('Data backup berhasil dipulihkan!');
+        } catch (err) {
+          alert('Gagal membaca file JSON.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetDemo() {
+      if (!confirm('Kembalikan semua data ke contoh awal?')) return;
+      db = JSON.parse(JSON.stringify(defaultData));
+      saveDB();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
