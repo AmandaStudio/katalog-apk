@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>300 Solusi & Servis HP Mandiri</title>
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #bbf7d0;
+      --warning: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #cbd5e1;
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg);
+      min-height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding-bottom: 55px;
+      position: relative;
+    }
+
+    @media (min-width: 500px) {
+      .app-container {
+        margin: 16px auto;
+        min-height: calc(100vh - 32px);
+        border-radius: 28px;
+        border: 8px solid #1e293b;
+        overflow: hidden;
+      }
+      .footer-marquee {
+        bottom: 24px;
+        max-width: 464px;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+      }
+    }
+
+    header {
+      background: linear-gradient(135deg, #065f46, #059669);
+      color: white;
+      padding: 20px 16px 16px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.9rem;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 12px 16px 6px;
+      scrollbar-width: none;
+    }
+    .filter-scroll::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid #bbf7d0;
+      background: white;
+      color: #065f46;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .tabs {
+      display: flex;
+      padding: 8px 16px;
+      gap: 10px;
+      border-bottom: 1px solid #bbf7d0;
+      margin-top: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 7px;
+      border: none;
+      background: transparent;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .content-list {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #bbf7d0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+      cursor: pointer;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .badge-brand {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .load-more-btn {
+      margin: 8px 16px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--primary);
+      background: white;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Modal Detail */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: white;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .cause-box {
+      background: #fffbeb;
+      border-left: 4px solid var(--warning);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      color: #78350f;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .step-num {
+      background: var(--primary);
+      color: white;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-action {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-save.saved {
+      background: #fef08a;
+      color: #854d0e;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: white;
+    }
+
+    /* Tab Pengembang */
+    .dev-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #bbf7d0;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .dev-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: #065f46;
+    }
+
+    .dev-card p {
+      font-size: 0.85rem;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .btn-dev-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #16a34a;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      width: 100%;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+    }
+
+    /* Footer Teks Berjalan */
+    .footer-marquee {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 9px 0;
+      font-size: 0.78rem;
+      overflow: hidden;
+      white-space: nowrap;
+      z-index: 50;
+      border-top: 2px solid #059669;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scrollLeft 14s linear infinite;
+    }
+
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Efek Teks CMYK Gradasi Berkilau */
+    .cmyk-shimmer {
+      font-weight: 800;
+      background: linear-gradient(
+        90deg,
+        #00ffff 0%,
+        #ff00ff 25%,
+        #ffff00 50%,
+        #ffffff 60%,
+        #00ffff 75%,
+        #ff00ff 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: cmykShine 2.5s linear infinite;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes cmykShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    /* Tombol Hapus (X) di Kotak Pencarian */
+    .search-box input {
+      padding-right: 36px; /* Ruang untuk tombol X */
+    }
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e2e8f0;
+      color: #475569;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-reset-empty {
+      margin-top: 12px;
+      padding: 9px 18px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+
+  </style>
+
+  </head>
+<body>
+
+   
+
+<div class="app-container">
+  <header style="background: linear-gradient(135deg, #065f46, #059669);">
+    <div class="header-top">
+      <div>
+        <h1>📱 50 Solusi HP OPPO</h1>
+        <p>Panduan Perbaikan Mandiri ColorOS</p>
+      </div>
+      <span id="totalBadge" style="font-size: 0.72rem; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px;">50 Solusi</span>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Cari masalah Oppo (cth: SuperVOOC, WA, layar)...">
+      <button type="button" class="clear-search-btn" id="clearSearchBtn" onclick="resetSearch()">✕</button>
+    </div>
+    
+  </header>
+
+  <!-- Filter Kategori (Tanpa Filter Merek Lain) -->
+  <div class="filter-scroll" id="catFilter">
+    <button class="cat-btn active" data-cat="Semua">Semua Kategori</button>
+    <button class="cat-btn" data-cat="Sistem & Lemot">Sistem & Lemot</button>
+    <button class="cat-btn" data-cat="Baterai & Cas">Baterai & Cas</button>
+    <button class="cat-btn" data-cat="Layar & Sentuh">Layar & Sentuh</button>
+    <button class="cat-btn" data-cat="Sinyal & WiFi">Sinyal & WiFi</button>
+    <button class="cat-btn" data-cat="Kamera & Audio">Kamera & Audio</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabAll" onclick="switchTab('all')">Solusi (<span id="countAll">0</span>)</button>
+    <button class="tab-btn" id="tabSaved" onclick="switchTab('saved')">⭐ Simpan (<span id="countSaved">0</span>)</button>
+    <button class="tab-btn" id="tabDev" onclick="switchTab('dev')">ℹ️ Pengembang</button>
+  </div>
+
+  <div class="content-list" id="problemList"></div>
+  <button class="load-more-btn" id="loadMoreBtn" onclick="loadMore()" style="display:none;">Tampilkan Lebih Banyak ↓</button>
+
+  <!-- Konten Tab Pengembang -->
+  <div class="content-list" id="devSection" style="display:none;">
+    <div class="dev-card">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">💻</div>
+      <h3><span class="cmyk-shimmer" style="font-size: 1.3rem;">AmandaStudio</span></h3>
+      <p style="font-size: 0.78rem; color: #059669; font-weight: 600; margin-bottom: 10px;">Bekasi • Jasa Pembuatan Aplikasi Android & Web</p>
+      <p>
+        Aplikasi <strong>50 Solusi HP OPPO</strong> ini dikembangkan oleh <strong>AmandaStudio</strong> untuk membantu pengguna mengatasi kendala ringan pada perangkat secara mandiri.<br><br>
+        Ingin membuat aplikasi Android kustom untuk usaha, toko, kasir, sekolah, atau katalog produk Anda? Hubungi kami langsung melalui WhatsApp di bawah ini:
+      </p>
+      <a href="https://wa.me/6289602682476?text=Halo%20Amanda%20Studio%2C%20saya%20ingin%20bertanya%20tentang%20Jasa%20Pembuatan%20Aplikasi." target="_blank" class="btn-dev-wa">
+        💬 Hubungi WhatsApp AmandaStudio
+      </a>
+    </div>
+  </div>
+
+  <!-- Teks Berjalan Bawah -->
+  <div class="footer-marquee">
+    <div class="marquee-track">
+      ✨ Aplikasi ini dikembangkan oleh <span class="cmyk-shimmer">AmandaStudio</span> • Jasa Pembuatan Aplikasi Android &amp; Web Profesional ✨
+    </div>
+  </div>
+</div>
+  
+
+  <div class="content-list" id="problemList"></div>
+  <button class="load-more-btn" id="loadMoreBtn" onclick="loadMore()" style="display:none;">Tampilkan Lebih Banyak ↓</button>
+</div>
+
+<div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-top">
+      <span class="badge-brand" id="modalBrand">OPPO</span>
+      <button class="close-btn" onclick="hideModal()">✕</button>
+    </div>
+    <h2 class="modal-title" id="modalTitle">Judul</h2>
+    <div class="cause-box" id="modalCause">Penyebab</div>
+    <ul class="step-list" id="modalSteps"></ul>
+    <div class="modal-actions">
+      <button class="btn-action btn-save" id="btnBookmark" onclick="toggleBookmark()">☆ Simpan</button>
+      <button class="btn-action btn-wa" onclick="shareWhatsApp()">📲 Bagikan WA</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const solutionsData = [
+
+  // ==================== BAGIAN 9: OPPO (51 - 57) ====================
+  {
+    id: 51,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Notifikasi WhatsApp di HP Oppo Sering Telat Masuk",
+    summary: "Mengatasi pembatasan baterai ColorOS saat layar mati.",
+    cause: "Pengoptimalan baterai otomatis ColorOS menghentikan proses aplikasi di latar belakang.",
+    steps: [
+      "Tekan dan tahan ikon WhatsApp > pilih Info Aplikasi.",
+      "Masuk ke Penggunaan Baterai > aktifkan 'Izinkan aktivitas latar belakang'.",
+      "Buka Recent Apps, ketuk titik tiga di atas kartu WhatsApp > pilih 'Kunci' (Lock).",
+      "Matikan mode Hemat Daya saat tidak darurat."
+    ]
+  },
+  {
+    id: 52,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "HP Oppo Muncul Tulisan 'Mode Aman' (Safe Mode) di Pojok Layar",
+    summary: "Menghilangkan Mode Aman dan memulihkan aplikasi yang hilang.",
+    cause: "Tombol Volume Bawah tertekan saat HP sedang booting atau sistem mendeteksi error.",
+    steps: [
+      "Lepas casing HP untuk memastikan tombol Volume Bawah tidak terjepit.",
+      "Tekan dan tahan tombol Power lalu pilih 'Hidupkan Ulang' (Restart).",
+      "Jika masih muncul, matikan HP total, diamkan 1 menit, lalu nyalakan kembali."
+    ]
+  },
+  {
+    id: 53,
+    brand: "Oppo",
+    cat: "Baterai & Cas",
+    title: "SuperVOOC / VOOC Flash Charge Oppo Tidak Berfungsi",
+    summary: "Memperbaiki pengisian cepat Oppo yang berubah menjadi pengisian biasa.",
+    cause: "Kabel data bukan bawaan VOOC, debu di port charger, atau suhu HP tinggi.",
+    steps: [
+      "Pastikan menggunakan adaptor dan kabel asli Oppo yang mendukung VOOC/SuperVOOC.",
+      "Bersihkan lubang port charger secara perlahan dengan tusuk gigi kering.",
+      "Buka Pengaturan > Baterai > Pengaturan baterai lainnya > matikan sementara 'Pengisian daya malam yang dioptimalkan'.",
+      "Hindari memakai HP saat sedang dicas."
+    ]
+  },
+  {
+    id: 54,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Memori HP Oppo Penuh Padahal Foto dan Aplikasi Sedikit",
+    summary: "Membersihkan file sampah tersembunyi dan folder duplikat di ColorOS.",
+    cause: "Penumpukan cache sistem, sampah WhatsApp, dan fitur Penambahan RAM.",
+    steps: [
+      "Buka aplikasi bawaan 'Pengelola Telepon' (Phone Manager) > ketuk 'Bersihkan Penyimpanan'.",
+      "Buka Pengaturan > Tentang Perangkat > RAM > matikan 'Penambahan RAM' jika sisa ROM di bawah 15%.",
+      "Buka File Saya > Penyimpanan Internal > Android > media > com.whatsapp, hapus video/foto di folder Sent."
+    ]
+  },
+  {
+    id: 55,
+    brand: "Oppo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Oppo Macet / Tidak Bisa Disentuh Sama Sekali",
+    summary: "Cara Force Restart aman tanpa menghapus data pada HP Oppo.",
+    cause: "Sistem ColorOS mengalami hang sementara saat menjalankan aplikasi berat.",
+    steps: [
+      "Tekan dan tahan tombol Power + tombol Volume Atas secara bersamaan.",
+      "Tahan kedua tombol selama 10-15 detik hingga layar mati dan bergetar.",
+      "Lepaskan tombol setelah logo Oppo muncul di layar."
+    ]
+  },
+  {
+    id: 56,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Menghilangkan Iklan dan Rekomendasi Aplikasi di HP Oppo",
+    summary: "Mematikan saran aplikasi di folder dan App Market ColorOS.",
+    cause: "Fitur rekomendasi konten dan pencarian global bawaan aktif.",
+    steps: [
+      "Buka aplikasi App Market > Saya > Pengaturan > matikan 'Pemberitahuan push'.",
+      "Ketuk folder aplikasi di layar utama > matikan sakelar 'Aplikasi yang direkomendasikan' di bagian bawah folder.",
+      "Buka Pengaturan > Pengaturan tambahan > Dapatkan rekomendasi > matikan."
+    ]
+  },
+  {
+    id: 57,
+    brand: "Oppo",
+    cat: "Sinyal & WiFi",
+    title: "Sinyal 4G/5G HP Oppo Sering Hilang atau Muncul Tanda Silang",
+    summary: "Menyegarkan koneksi jaringan seluler pada perangkat Oppo.",
+    cause: "Konfigurasi APN operator tertahan atau kartu SIM kotor.",
+    steps: [
+      "Tarik panel notifikasi atas, nyalakan 'Mode Pesawat' selama 15 detik lalu matikan.",
+      "Buka Pengaturan > Jaringan seluler > pilih kartu SIM > Nama titik akses (APN) > ketuk titik tiga > Reset titik akses.",
+      "Keluarkan tray SIM, bersihkan bagian emas kartu SIM, lalu pasang ulang."
+    ]
+  },
+  // ==================== BAGIAN 9: OPPO (51 - 57) ====================
+  {
+    id: 51,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Notifikasi WhatsApp di HP Oppo Sering Telat Masuk",
+    summary: "Mengatasi pembatasan baterai ColorOS saat layar mati.",
+    cause: "Pengoptimalan baterai otomatis ColorOS menghentikan proses aplikasi di latar belakang.",
+    steps: [
+      "Tekan dan tahan ikon WhatsApp > pilih Info Aplikasi.",
+      "Masuk ke Penggunaan Baterai > aktifkan 'Izinkan aktivitas latar belakang'.",
+      "Buka Recent Apps, ketuk titik tiga di atas kartu WhatsApp > pilih 'Kunci' (Lock).",
+      "Matikan mode Hemat Daya saat tidak darurat."
+    ]
+  },
+  {
+    id: 52,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "HP Oppo Muncul Tulisan 'Mode Aman' (Safe Mode) di Pojok Layar",
+    summary: "Menghilangkan Mode Aman dan memulihkan aplikasi yang hilang.",
+    cause: "Tombol Volume Bawah tertekan saat HP sedang booting atau sistem mendeteksi error.",
+    steps: [
+      "Lepas casing HP untuk memastikan tombol Volume Bawah tidak terjepit.",
+      "Tekan dan tahan tombol Power lalu pilih 'Hidupkan Ulang' (Restart).",
+      "Jika masih muncul, matikan HP total, diamkan 1 menit, lalu nyalakan kembali."
+    ]
+  },
+  {
+    id: 53,
+    brand: "Oppo",
+    cat: "Baterai & Cas",
+    title: "SuperVOOC / VOOC Flash Charge Oppo Tidak Berfungsi",
+    summary: "Memperbaiki pengisian cepat Oppo yang berubah menjadi pengisian biasa.",
+    cause: "Kabel data bukan bawaan VOOC, debu di port charger, atau suhu HP tinggi.",
+    steps: [
+      "Pastikan menggunakan adaptor dan kabel asli Oppo yang mendukung VOOC/SuperVOOC.",
+      "Bersihkan lubang port charger secara perlahan dengan tusuk gigi kering.",
+      "Buka Pengaturan > Baterai > Pengaturan baterai lainnya > matikan sementara 'Pengisian daya malam yang dioptimalkan'.",
+      "Hindari memakai HP saat sedang dicas."
+    ]
+  },
+  {
+    id: 54,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Memori HP Oppo Penuh Padahal Foto dan Aplikasi Sedikit",
+    summary: "Membersihkan file sampah tersembunyi dan folder duplikat di ColorOS.",
+    cause: "Penumpukan cache sistem, sampah WhatsApp, dan fitur Penambahan RAM.",
+    steps: [
+      "Buka aplikasi bawaan 'Pengelola Telepon' (Phone Manager) > ketuk 'Bersihkan Penyimpanan'.",
+      "Buka Pengaturan > Tentang Perangkat > RAM > matikan 'Penambahan RAM' jika sisa ROM di bawah 15%.",
+      "Buka File Saya > Penyimpanan Internal > Android > media > com.whatsapp, hapus video/foto di folder Sent."
+    ]
+  },
+  {
+    id: 55,
+    brand: "Oppo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Oppo Macet / Tidak Bisa Disentuh Sama Sekali",
+    summary: "Cara Force Restart aman tanpa menghapus data pada HP Oppo.",
+    cause: "Sistem ColorOS mengalami hang sementara saat menjalankan aplikasi berat.",
+    steps: [
+      "Tekan dan tahan tombol Power + tombol Volume Atas secara bersamaan.",
+      "Tahan kedua tombol selama 10-15 detik hingga layar mati dan bergetar.",
+      "Lepaskan tombol setelah logo Oppo muncul di layar."
+    ]
+  },
+  {
+    id: 56,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Menghilangkan Iklan dan Rekomendasi Aplikasi di HP Oppo",
+    summary: "Mematikan saran aplikasi di folder dan App Market ColorOS.",
+    cause: "Fitur rekomendasi konten dan pencarian global bawaan aktif.",
+    steps: [
+      "Buka aplikasi App Market > Saya > Pengaturan > matikan 'Pemberitahuan push'.",
+      "Ketuk folder aplikasi di layar utama > matikan sakelar 'Aplikasi yang direkomendasikan' di bagian bawah folder.",
+      "Buka Pengaturan > Pengaturan tambahan > Dapatkan rekomendasi > matikan."
+    ]
+  },
+  {
+    id: 57,
+    brand: "Oppo",
+    cat: "Sinyal & WiFi",
+    title: "Sinyal 4G/5G HP Oppo Sering Hilang atau Muncul Tanda Silang",
+    summary: "Menyegarkan koneksi jaringan seluler pada perangkat Oppo.",
+    cause: "Konfigurasi APN operator tertahan atau kartu SIM kotor.",
+    steps: [
+      "Tarik panel notifikasi atas, nyalakan 'Mode Pesawat' selama 15 detik lalu matikan.",
+      "Buka Pengaturan > Jaringan seluler > pilih kartu SIM > Nama titik akses (APN) > ketuk titik tiga > Reset titik akses.",
+      "Keluarkan tray SIM, bersihkan bagian emas kartu SIM, lalu pasang ulang."
+    ]
+  },
+  // ==================== BAGIAN 10: OPPO (58 - 64) ====================
+  {
+    id: 58,
+    brand: "Oppo",
+    cat: "Kamera & Audio",
+    title: "Kamera HP Oppo Buram, Lambat Fokus, atau Muncul Error",
+    summary: "Mengatasi gangguan fokus dan aplikasi kamera macet di Oppo.",
+    cause: "Lensa kotor atau cache aplikasi kamera menumpuk.",
+    steps: [
+      "Bersihkan kaca lensa belakang menggunakan kain mikrofiber lembut.",
+      "Tekan dan tahan ikon Kamera > Info Aplikasi > Penggunaan penyimpanan > Hapus Cache & Hapus Data.",
+      "Lepas aksesori pelindung kamera tambahan jika terpasang."
+    ]
+  },
+  {
+    id: 59,
+    brand: "Oppo",
+    cat: "Kamera & Audio",
+    title: "Suara Speaker HP Oppo Kecil, Mendem, atau Pecah",
+    summary: "Membersihkan kotoran pada lubang speaker dan reset audio.",
+    cause: "Debu menyumbat kisi-kisi speaker bawah atau fitur Real Sound terganggu.",
+    steps: [
+      "Sikat lubang speaker bagian bawah memakai sikat gigi kering berbulu halus.",
+      "Buka Pengaturan > Suara & getaran > Teknologi Real Sound > pilih profil 'Pintar'.",
+      "Restart HP Oppo untuk menyegarkan sistem audio."
+    ]
+  },
+  {
+    id: 60,
+    brand: "Oppo",
+    cat: "Layar & Sentuh",
+    title: "Sensor Sidik Jari di Layar Oppo Sulit Terbaca",
+    summary: "Memperbaiki sensitivitas fingerprint under-display ColorOS.",
+    cause: "Tempered glass terlalu tebal atau permukaan layar/jari kotor.",
+    steps: [
+      "Buka Pengaturan > Kata sandi & keamanan > Sidik jari > hapus data sidik jari lama.",
+      "Bersihkan layar dan pastikan jari dalam keadaan kering.",
+      "Daftarkan ulang sidik jari dari berbagai sudut penekanan.",
+      "Gunakan anti gores berbahan hydrogel atau tempered glass khusus fingerprint."
+    ]
+  },
+  {
+    id: 61,
+    brand: "Oppo",
+    cat: "Baterai & Cas",
+    title: "HP Oppo Cepat Panas Saat Dipakai Streaming atau Game",
+    summary: "Menurunkan suhu perangkat dan mencegah lag karena panas.",
+    cause: "Kecerahan layar terlalu tinggi, jaringan tidak stabil, dan aplikasi berjalan bersamaan.",
+    steps: [
+      "Buka Pengelola Telepon > ketuk 'Optimalkan' untuk menutup proses tersembunyi.",
+      "Lepas casing tebal sementara waktu agar panas mudah keluar.",
+      "Turunkan kecerahan layar ke 50% dan ubah refresh rate ke 60Hz.",
+      "Jangan bermain game sambil mengisi daya."
+    ]
+  },
+  {
+    id: 62,
+    brand: "Oppo",
+    cat: "Sinyal & WiFi",
+    title: "WiFi HP Oppo Tersambung Tapi Tidak Bisa Internetan",
+    summary: "Mengatasi koneksi WiFi mentok atau sering putus di ColorOS.",
+    cause: "Alamat IP bentrok atau cache jaringan WiFi bermasalah.",
+    steps: [
+      "Buka Pengaturan > WiFi > ketuk ikon 'i' di sebelah nama WiFi > pilih 'Hapus jaringan ini'.",
+      "Matikan WiFi selama 10 detik, hidupkan kembali, lalu masukkan sandi ulang.",
+      "Jika masih gagal, ubah Pengaturan IP dari DHCP ke Statis atau restart router WiFi."
+    ]
+  },
+  {
+    id: 63,
+    brand: "Oppo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Oppo Terkunci TalkBack (Suara Google & Bingkai Hijau)",
+    summary: "Mematikan mode aksesibilitas tunanetra yang tidak sengaja aktif.",
+    cause: "Tombol Volume Atas dan Bawah tertekan bersamaan selama 3 detik.",
+    steps: [
+      "Tekan dan tahan tombol Volume Atas + Volume Bawah bersamaan selama 3 detik.",
+      "Jika belum mati, ketuk Pengaturan 1x lalu ketuk 2x cepat untuk membukanya.",
+      "Geser layar memakai DUA JARI ke Pengaturan tambahan > Aksesibilitas > Penglihatan > TalkBack > Matikan."
+    ]
+  },
+  {
+    id: 64,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "HP Oppo Stuck di Logo Oppo atau Bootloop Ringan",
+    summary: "Keluar dari bootloop ringan pada Oppo tanpa menghapus data.",
+    cause: "Sistem operasi gagal memuat file booting setelah pembaruan atau crash.",
+    steps: [
+      "Tekan tombol Power + Volume Atas selama 15 detik hingga HP mati total.",
+      "Tekan dan tahan tombol Power + Volume Bawah hingga masuk ke ColorOS Recovery.",
+      "Pilih bahasa 'English' > pilih 'Reboot' (JANGAN pilih Wipe Data agar data aman).",
+      "Konfirmasi OK dan tunggu HP menyala normal."
+    ]
+  },
+
+  // ==================== BAGIAN 11: OPPO (65 - 71) ====================
+  {
+    id: 65,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Aplikasi Sering Keluar Sendiri (Force Close) di HP Oppo",
+    summary: "Mengatasi aplikasi media sosial atau game yang menutup tiba-tiba.",
+    cause: "Android System WebView usang atau RAM penuh.",
+    steps: [
+      "Buka Google Play Store > cari 'Android System WebView' > ketuk Update.",
+      "Buka Info Aplikasi yang bermasalah > Penggunaan penyimpanan > Hapus Cache.",
+      "Tutup semua aplikasi lain di Recent Apps sebelum membuka aplikasi berat."
+    ]
+  },
+  {
+    id: 66,
+    brand: "Oppo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Oppo Mati Gelap Saat Menelepon atau Putar Voice Note",
+    summary: "Memperbaiki sensor proximity yang tertutup saat panggilan.",
+    cause: "Sensor jarak di bagian atas layar tertutup debu atau bingkai anti gores.",
+    steps: [
+      "Lap bagian atas layar di dekat lubang speaker telinga.",
+      "Pastikan pemasangan anti gores tidak menutupi area sensor.",
+      "Buka Pengelola Telepon > Diagnostik > jalankan tes sensor jarak."
+    ]
+  },
+  {
+    id: 67,
+    brand: "Oppo",
+    cat: "Baterai & Cas",
+    title: "Persentase Baterai HP Oppo Loncat atau Cepat Drop di Bawah 20%",
+    summary: "Melakukan kalibrasi ulang pembacaan indikator baterai Oppo.",
+    cause: "Ketidaksinkronan antara chip baterai dan sistem ColorOS.",
+    steps: [
+      "Gunakan HP hingga baterai benar-benar habis dan mati otomatis.",
+      "Isi daya dalam keadaan mati hingga 100%, lalu biarkan tetap tercolok selama 30 menit.",
+      "Cabut charger dan nyalakan HP seperti biasa."
+    ]
+  },
+  {
+    id: 68,
+    brand: "Oppo",
+    cat: "Kamera & Audio",
+    title: "Mikrofon HP Oppo Tidak Berfungsi Saat Telepon / Rekam Suara",
+    summary: "Memperbaiki input suara mic pada perangkat Oppo.",
+    cause: "Lubang mic tersumbat kotoran atau izin mikrofon dinonaktifkan.",
+    steps: [
+      "Bersihkan lubang kecil mikrofon di bagian bawah HP dengan lembut.",
+      "Buka Pengaturan > Privasi > Pengelola izin > Mikrofon > izinkan aplikasi terkait.",
+      "Pastikan HP tidak sedang terhubung ke perangkat Bluetooth."
+    ]
+  },
+  {
+    id: 69,
+    brand: "Oppo",
+    cat: "Sinyal & WiFi",
+    title: "Bluetooth HP Oppo Gagal Menyambung ke TWS atau Audio Mobil",
+    summary: "Mengatasi perangkat Bluetooth yang tidak terdeteksi atau putus-putus.",
+    cause: "Daftar perangkat Bluetooth penuh atau cache Bluetooth error.",
+    steps: [
+      "Buka Pengaturan > Bluetooth > pilih perangkat lama lalu ketuk 'Batalkan pemasangan'.",
+      "Buka Pengaturan > Pengaturan tambahan > Cadangkan dan reset > Reset ponsel > Reset pengaturan jaringan.",
+      "Restart HP dan sambungkan ulang TWS/Bluetooth."
+    ]
+  },
+  {
+    id: 70,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Tombol Kembali / Navigasi Bawah HP Oppo Hilang atau Macet",
+    summary: "Mengembalikan tombol navigasi atau gestur usap di ColorOS.",
+    cause: "Bug pada Peluncur Sistem (System Launcher).",
+    steps: [
+      "Buka Pengaturan > Pengaturan tambahan > Navigasi sistem > pilih ulang 'Tombol' atau 'Gestur'.",
+      "Buka Pengaturan > Aplikasi > Manajemen aplikasi > ketuk titik tiga > Tampilkan sistem.",
+      "Cari 'Peluncur Sistem' > Penggunaan penyimpanan > Hapus Cache."
+    ]
+  },
+  {
+    id: 71,
+    brand: "Oppo",
+    cat: "Baterai & Cas",
+    title: "HP Oppo Mati Total dan Tidak Ada Tanda Mengisi Daya Saat Dicas",
+    summary: "Pertolongan pertama saat HP Oppo mati mendadak dan gagal cas.",
+    cause: "Baterai kosong total (deep discharge) atau kabel charger rusak.",
+    steps: [
+      "Ganti kabel dan kepala charger dengan yang dipastikan berfungsi normal.",
+      "Colokkan langsung ke stopkontak dinding (hindari colokan cabang).",
+      "Diamkan tercolok selama 30-45 menit tanpa menekan tombol apapun, lalu tekan Power."
+    ]
+  },
+  // ==================== BAGIAN 12: OPPO (72 - 78) ====================
+  {
+    id: 72,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Screenshot 3 Jari di HP Oppo Tidak Berfungsi",
+    summary: "Mengaktifkan kembali tangkapan layar usap 3 jari di ColorOS.",
+    cause: "Fitur gestur screenshot nonaktif atau aplikasi memblokir tangkapan layar.",
+    steps: [
+      "Buka Pengaturan > Pengaturan tambahan > Cuplikan layar (Screenshot).",
+      "Aktifkan opsi 'Geser turun 3 jari'.",
+      "Gunakan kombinasi tombol Power + Volume Bawah jika berada di aplikasi perbankan."
+    ]
+  },
+  {
+    id: 73,
+    brand: "Oppo",
+    cat: "Baterai & Cas",
+    title: "Baterai HP Oppo Boros Saat Tidur / Kondisi Siaga",
+    summary: "Menghemat baterai malam hari di perangkat Oppo.",
+    cause: "Fitur Always-On Display (AOD), 5G, dan aplikasi latar belakang aktif terus.",
+    steps: [
+      "Buka Pengaturan > Baterai > Pengaturan baterai lainnya > aktifkan 'Siaga tidur optimal'.",
+      "Matikan Always-On Display atau atur jadwalnya agar mati saat malam.",
+      "Ubah jaringan ke 4G/LTE jika sinyal 5G di rumah kurang stabil."
+    ]
+  },
+  {
+    id: 74,
+    brand: "Oppo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Oppo Muncul Garis Hijau atau Pink Vertikal",
+    summary: "Penanganan awal saat layar AMOLED Oppo bergaris.",
+    cause: "Gangguan jalur panel layar akibat panas berlebih, benturan, atau bug pembaruan.",
+    steps: [
+      "Turunkan kecerahan layar dan ubah refresh rate ke 60Hz.",
+      "Restart HP untuk memastikan bukan gangguan grafis sementara.",
+      "Jika garis tetap muncul di layar booting awal, bawa ke Oppo Service Center untuk pengecekan LCD."
+    ]
+  },
+  {
+    id: 75,
+    brand: "Oppo",
+    cat: "Kamera & Audio",
+    title: "Hasil Foto Selfie HP Oppo Terbalik Seperti Cermin",
+    summary: "Menonaktifkan efek cermin pada kamera depan Oppo.",
+    cause: "Pengaturan 'Balikkan selfie' aktif secara bawaan.",
+    steps: [
+      "Buka aplikasi Kamera > pindah ke kamera depan.",
+      "Ketuk ikon gerigi (Pengaturan) di pojok layar.",
+      "Matikan opsi 'Balikkan selfie' (Flip selfie)."
+    ]
+  },
+  {
+    id: 76,
+    brand: "Oppo",
+    cat: "Sinyal & WiFi",
+    title: "GPS / Maps di HP Oppo Tidak Akurat Saat Dipakai Ojek Online",
+    summary: "Meningkatkan presisi lokasi GPS pada ColorOS.",
+    cause: "Izin lokasi presisi belum aktif atau kompas belum dikalibrasi.",
+    steps: [
+      "Buka Pengaturan > Lokasi > Layanan lokasi > Akurasi Lokasi Google > Aktifkan.",
+      "Buka Info Aplikasi Google Maps > Izin > Lokasi > pilih 'Selalu izinkan' dan aktifkan 'Gunakan lokasi presisi'.",
+      "Kalibrasi kompas di aplikasi Google Maps dengan memutar HP membentuk angka 8."
+    ]
+  },
+  {
+    id: 77,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Keyboard HP Oppo Tidak Muncul Saat Akan Mengetik Pesan",
+    summary: "Memulihkan papan ketik Gboard/Emoji Keyboard yang macet.",
+    cause: "Cache aplikasi keyboard penuh atau terhenti.",
+    steps: [
+      "Buka Pengaturan > Pengaturan tambahan > Keyboard dan metode input.",
+      "Pilih Gboard > Penyimpanan > Hapus Cache.",
+      "Restart HP Oppo Anda."
+    ]
+  },
+  {
+    id: 78,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "HP Oppo Menolak Instal File APK dari WhatsApp atau Chrome",
+    summary: "Membuka izin instalasi aplikasi eksternal di ColorOS.",
+    cause: "Perlindungan keamanan memblokir sumber tidak dikenal.",
+    steps: [
+      "Buka Pengaturan > Kata sandi & keamanan > Keamanan sistem > Sumber penginstalan.",
+      "Pilih aplikasi Chrome, WhatsApp, atau File Saya lalu aktifkan sakelarnya.",
+      "Lanjutkan proses instalasi APK."
+    ]
+  },
+  // ==================== BAGIAN 13: OPPO (79 - 85) ====================
+  {
+    id: 79,
+    brand: "Oppo",
+    cat: "Kamera & Audio",
+    title: "Hasil Rekam Layar HP Oppo Tidak Ada Suaranya",
+    summary: "Mengaktifkan perekaman audio sistem dan mikrofon saat screen recording.",
+    cause: "Pengaturan perekaman suara dalam kondisi mati.",
+    steps: [
+      "Tarik pusat kontrol atas, tekan dan tahan ikon 'Perekaman Layar'.",
+      "Aktifkan 'Rekam suara sistem' dan 'Rekam suara mikrofon' sesuai kebutuhan.",
+      "Mulai perekaman layar kembali."
+    ]
+  },
+  {
+    id: 80,
+    brand: "Oppo",
+    cat: "Layar & Sentuh",
+    title: "Layar Sentuh HP Oppo Bergerak Sendiri (Ghost Touch)",
+    summary: "Mengatasi layar yang mengetik atau membuka aplikasi sendiri.",
+    cause: "Charger tidak original, layar lembap, atau pelindung layar rusak.",
+    steps: [
+      "Cabut charger segera jika gejala muncul saat pengecasan.",
+      "Kunci layar, lap kaca layar dengan kain kering bersih.",
+      "Lepas tempered glass jika ada bagian yang retak atau menggelembung."
+    ]
+  },
+  {
+    id: 81,
+    brand: "Oppo",
+    cat: "Sinyal & WiFi",
+    title: "Kartu SIM Tidak Terdeteksi di HP Oppo (Tidak Ada Layanan)",
+    summary: "Memperbaiki pembacaan slot SIM card Oppo.",
+    cause: "Kartu SIM bergeser, berdebu, atau perlu penyegaran jaringan.",
+    steps: [
+      "Keluarkan tray SIM menggunakan pin ejector.",
+      "Bersihkan permukaan kuningan kartu SIM dengan penghapus pensil.",
+      "Pasang kembali kartu hingga pas dan restart HP."
+    ]
+  },
+  {
+    id: 82,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Wallpaper Layar Kunci Oppo Berubah Sendiri Setiap Layar Nyala",
+    summary: "Mematikan fitur Karusel Wallpaper (Glance) di ColorOS.",
+    cause: "Fitur Karusel Wallpaper aktif dan mengunduh gambar otomatis.",
+    steps: [
+      "Buka Pengaturan > Layar awal & layar kunci.",
+      "Gulir ke bawah dan pilih 'Karusel wallpaper' (Lock Screen Magazine).",
+      "Matikan sakelar utamanya."
+    ]
+  },
+  {
+    id: 83,
+    brand: "Oppo",
+    cat: "Baterai & Cas",
+    title: "Muncul Peringatan 'Suhu Baterai Terlalu Tinggi/Rendah' di Oppo",
+    summary: "Mengatasi pengisian daya yang terhenti akibat sensor suhu.",
+    cause: "Perangkat terlalu panas atau konektor fleksibel baterai bermasalah.",
+    steps: [
+      "Lepas casing dan letakkan HP di tempat sejuk selama 15-20 menit.",
+      "Jangan gunakan HP saat sedang diisi daya.",
+      "Jika peringatan muncul terus saat kondisi HP dingin, periksakan baterai ke tempat servis."
+    ]
+  },
+  {
+    id: 84,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Gagal Update Sistem ColorOS di HP Oppo",
+    summary: "Mengatasi pembaruan perangkat lunak yang gagal terpasang.",
+    cause: "Penyimpanan internal penuh atau file unduhan korup.",
+    steps: [
+      "Kosongkan penyimpanan internal hingga tersisa minimal 5 GB.",
+      "Gunakan koneksi WiFi yang stabil.",
+      "Buka Pengaturan > Tentang perangkat > ketuk kartu ColorOS di atas untuk mengunduh ulang pembaruan."
+    ]
+  },
+  {
+    id: 85,
+    brand: "Oppo",
+    cat: "Kamera & Audio",
+    title: "Headset Kabel / Converter Type-C Tidak Terbaca di HP Oppo",
+    summary: "Mengaktifkan koneksi OTG untuk headset Type-C di Oppo.",
+    cause: "Fitur koneksi OTG mati otomatis setelah 10 menit tidak dipakai.",
+    steps: [
+      "Buka Pengaturan > Pengaturan tambahan.",
+      "Aktifkan sakelar 'Koneksi OTG'.",
+      "Colokkan kembali adapter/headset Type-C Anda."
+    ]
+  },
+  // ==================== BAGIAN 14: OPPO (86 - 92) ====================
+  {
+    id: 86,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Ikon Aplikasi di Layar Utama Oppo Hilang / Tersembunyi",
+    summary: "Menampilkan kembali aplikasi yang tersembunyi atau berpindah ke laci.",
+    cause: "Mode layar berubah atau aplikasi masuk ke daftar Sembunyikan Aplikasi.",
+    steps: [
+      "Buka Pengaturan > Privasi > Sembunyikan aplikasi > masukkan sandi privasi untuk melihat aplikasi tersembunyi.",
+      "Cubit layar utama dengan 2 jari > Pengaturan > Mode layar awal > pilih 'Mode Laci' atau 'Mode Standar'."
+    ]
+  },
+  {
+    id: 87,
+    brand: "Oppo",
+    cat: "Sinyal & WiFi",
+    title: "Hotspot Pribadi HP Oppo Sering Putus atau Tidak Terdeteksi Laptop",
+    summary: "Mengoptimalkan pengaturan tethering WiFi di ColorOS.",
+    cause: "Pita frekuensi 5 GHz tidak terbaca oleh laptop lama atau manajemen daya memutus hotspot.",
+    steps: [
+      "Buka Pengaturan > Koneksi & berbagi > Hotspot pribadi > Pengaturan hotspot.",
+      "Ubah Pita AP dari '5 GHz' ke '2.4 GHz'.",
+      "Matikan opsi 'Matikan hotspot pribadi secara otomatis'."
+    ]
+  },
+  {
+    id: 88,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "HP Oppo Lag / Patah-Patah Saat Bermain Game Mobile Legends / PUBG",
+    summary: "Memaksimalkan fitur HyperBoost / Mode Pro Gamer di Oppo.",
+    cause: "Profil daya berada di mode seimbang dan aplikasi latar belakang aktif.",
+    steps: [
+      "Buka aplikasi bawaan 'Games' (Ruang Game) > tambahkan game Anda.",
+      "Saat di dalam game, usap pojok kiri atas layar untuk membuka Game Toolkit.",
+      "Ubah mode performa dari 'Seimbang' ke 'Mode Pro Gamer'."
+    ]
+  },
+  {
+    id: 89,
+    brand: "Oppo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Oppo Terlihat Kekuningan dan Kurang Cerah",
+    summary: "Mengembalikan kalibrasi warna layar ColorOS ke mode natural.",
+    cause: "Fitur Kenyamanan Mata (Eye Comfort) aktif.",
+    steps: [
+      "Tarik pusat kontrol atas > matikan ikon 'Kenyamanan mata'.",
+      "Buka Pengaturan > Layar & kecerahan > Mode warna layar > pilih 'Jelas' dan geser suhu warna ke tengah."
+    ]
+  },
+  {
+    id: 90,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Foto dan Video di Galeri Oppo Hilang Setelah Dihapus Tidak Sengaja",
+    summary: "Memulihkan media dari folder Baru Dihapus atau Brankas Pribadi.",
+    cause: "File masuk ke tempat sampah galeri selama 30 hari.",
+    steps: [
+      "Buka aplikasi Foto (Galeri) > tab Album > gulir ke paling bawah ke 'Baru saja dihapus'.",
+      "Pilih foto/video yang diinginkan lalu ketuk 'Pulihkan'.",
+      "Periksa juga Brankas Pribadi dengan menahan tab 'Foto' di bagian atas layar."
+    ]
+  },
+  {
+    id: 91,
+    brand: "Oppo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Oppo Redup Sendiri Meski Kecerahan Sudah 100%",
+    summary: "Mengatasi pembatasan kecerahan otomatis akibat suhu.",
+    cause: "Suhu mesin meningkat atau fitur Kecerahan Otomatis aktif.",
+    steps: [
+      "Tarik panel kontrol > matikan ikon 'Otomatis' di sebelah bar kecerahan.",
+      "Diamkan HP di ruangan sejuk selama 10 menit agar suhu turun dan kecerahan kembali maksimal."
+    ]
+  },
+  {
+    id: 92,
+    brand: "Oppo",
+    cat: "Kamera & Audio",
+    title: "Video yang Direkam Kamera HP Oppo Terlihat Patah-Patah",
+    summary: "Menstabilkan frame rate perekaman video di Oppo.",
+    cause: "Memori hampir penuh atau stabilisasi aktif di kondisi gelap.",
+    steps: [
+      "Pastikan sisa penyimpanan internal minimal 3 GB.",
+      "Buka Kamera > Video > atur resolusi ke 1080p 30fps saat merekam di malam hari.",
+      "Matikan fitur 'Ultra Steady' jika pencahayaan ruangan redup."
+    ]
+  },
+
+  // ==================== BAGIAN 15: OPPO (93 - 100) ====================
+  {
+    id: 93,
+    brand: "Oppo",
+    cat: "Sinyal & WiFi",
+    title: "HP Oppo Tidak Terbaca di Laptop Saat Dihubungkan Kabel USB",
+    summary: "Mengaktifkan mode Transfer File MTP di ColorOS.",
+    cause: "Koneksi USB default diatur hanya untuk mengisi daya.",
+    steps: [
+      "Hubungkan HP ke laptop dengan kabel data asli.",
+      "Tarik layar notifikasi ke bawah > ketuk notifikasi sistem 'Mengisi daya melalui USB'.",
+      "Pilih opsi 'Transfer file / Android Auto'."
+    ]
+  },
+  {
+    id: 94,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Lupa Sandi Kunci Aplikasi / Brankas Pribadi di HP Oppo",
+    summary: "Mereset kata sandi privasi ColorOS melalui pertanyaan keamanan.",
+    cause: "Lupa sandi privasi yang dibuat pengguna.",
+    steps: [
+      "Buka aplikasi terkunci > ketuk 'Lupa kata sandi' setelah salah memasukkan sandi.",
+      "Pilih 'Reset melalui pertanyaan keamanan' dan masukkan jawaban Anda.",
+      "Buat sandi privasi baru."
+    ]
+  },
+  {
+    id: 95,
+    brand: "Oppo",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Oppo Tidak Menyala Saat Ada Panggilan WhatsApp / Telepon",
+    summary: "Mengatasi layar tetap gelap ketika panggilan masuk berdering.",
+    cause: "Izin notifikasi layar penuh dinonaktifkan atau mode Jangan Ganggu aktif.",
+    steps: [
+      "Buka Info Aplikasi WhatsApp / Telepon > Kelola notifikasi > Panggilan.",
+      "Aktifkan 'Spanduk' dan 'Notifikasi layar kunci'.",
+      "Pastikan mode 'Jangan Ganggu' (Do Not Disturb) dalam keadaan mati."
+    ]
+  },
+  {
+    id: 96,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "Play Store di HP Oppo Stuck di 'Menunggu Download'",
+    summary: "Memperbaiki antrean unduhan aplikasi yang macet di Play Store.",
+    cause: "Cache Google Play Store menumpuk atau pembatasan jaringan.",
+    steps: [
+      "Buka Info Aplikasi Google Play Store > Penggunaan penyimpanan > Hapus Cache & Hapus Data.",
+      "Paksa berhenti aplikasi Play Store lalu buka kembali.",
+      "Pastikan preferensi download diatur ke 'Melalui jaringan apa pun'."
+    ]
+  },
+  {
+    id: 97,
+    brand: "Oppo",
+    cat: "Baterai & Cas",
+    title: "HP Oppo Lama Terisi Penuh Setelah Update Sistem",
+    summary: "Menyesuaikan fitur pengisian cerdas setelah pembaruan ColorOS.",
+    cause: "Fitur Pengisian Cerdas menahan daya di 80% untuk menjaga kesehatan baterai.",
+    steps: [
+      "Buka Pengaturan > Baterai > Kesehatan baterai (atau Pengaturan baterai lainnya).",
+      "Matikan 'Pengisian daya cerdas' jika Anda ingin pengisian 100% langsung tanpa jeda."
+    ]
+  },
+  {
+    id: 98,
+    brand: "Oppo",
+    cat: "Sinyal & WiFi",
+    title: "Jaringan 5G Tidak Muncul di HP Oppo 5G",
+    summary: "Mengaktifkan mode jaringan 5G otomatis pada ColorOS.",
+    cause: "Jenis jaringan masih terkunci di 4G/3G/2G atau kartu SIM lama.",
+    steps: [
+      "Buka Pengaturan > Jaringan seluler > pilih kartu SIM > Jenis jaringan yang disukai.",
+      "Pilih '5G/4G/3G/2G (Otomatis)'.",
+      "Pastikan kartu SIM mendukung 5G dan berada di area jangkauan 5G."
+    ]
+  },
+  {
+    id: 99,
+    brand: "Oppo",
+    cat: "Sistem & Lemot",
+    title: "HP Oppo Restart Sendiri Tiba-Tiba Saat Digunakan",
+    summary: "Mengatasi boot ulang acak pada perangkat Oppo.",
+    cause: "Konflik aplikasi, tombol Power macet, atau jadwal hidup/mati otomatis aktif.",
+    steps: [
+      "Buka Pengaturan > Pengaturan tambahan > Jadwalkan hidup/mati > pastikan dalam keadaan mati.",
+      "Hapus aplikasi yang baru saja diinstal sebelum masalah terjadi.",
+      "Lakukan reset pengaturan sistem (tanpa hapus data) jika masih berlanjut."
+    ]
+  },
+  {
+    id: 100,
+    brand: "Oppo",
+    cat: "Kamera & Audio",
+    title: "Suara Telepon di Speaker Telinga (Earpiece) Oppo Sangat Pelan",
+    summary: "Membersihkan saringan speaker atas pada layar Oppo.",
+    cause: "Lubang jaring speaker atas tertutup debu halus atau bekas keringat.",
+    steps: [
+      "Bersihkan kisi-kisi speaker bagian atas layar dengan sikat gigi kering lembut atau selotip kertas untuk mengangkat debu.",
+      "Tekan tombol Volume Atas saat panggilan telepon berlangsung untuk memastikan volume panggilan penuh.",
+      "Pastikan anti gores tidak menutupi lubang speaker atas."
+    ]
+  },
+];
+
+// Hapus otomatis data yang ID-nya ganda
+const uniqueSolutions = Array.from(new Map(solutionsData.map(item => [item.id, item])).values());
+
+let currentCat = "Semua";
+let currentTab = "all";
+let searchQuery = "";
+let visibleLimit = 15;
+let savedIds = JSON.parse(localStorage.getItem("saved_oppo_solutions") || "[]");
+let activeSolution = null;
+
+const listEl = document.getElementById("problemList");
+const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+function getFilteredData() {
+  return uniqueSolutions.filter(item => {
+    const matchCat = currentCat === "Semua" || item.cat === currentCat;
+    const matchTab = currentTab === "all" || savedIds.includes(item.id);
+    const q = searchQuery.toLowerCase();
+    const matchSearch = item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q);
+    return matchCat && matchTab && matchSearch;
+  });
+}
+
+function resetSearch() {
+  searchQuery = "";
+  const inputEl = document.getElementById("searchInput");
+  const clearBtn = document.getElementById("clearSearchBtn");
+  if (inputEl) inputEl.value = "";
+  if (clearBtn) clearBtn.style.display = "none";
+  visibleLimit = 15;
+  renderList();
+}
+
+function renderList() {
+  const filtered = getFilteredData();
+  document.getElementById("totalBadge").textContent = uniqueSolutions.length + " Solusi";
+  document.getElementById("countAll").textContent = filtered.length;
+  document.getElementById("countSaved").textContent = savedIds.length;
+
+  const toShow = filtered.slice(0, visibleLimit);
+  loadMoreBtn.style.display = filtered.length > visibleLimit ? "block" : "none";
+
+  if (toShow.length === 0) {
+    const emptyMsg = currentTab === "saved" && !searchQuery
+      ? "⭐ Belum ada solusi yang Anda simpan."
+      : `🔍 Tidak ada solusi ditemukan untuk kata kunci "<strong>${searchQuery}</strong>".`;
+
+    const resetBtnHtml = searchQuery
+      ? `<br><button class="btn-reset-empty" onclick="resetSearch()">🔄 Tampilkan Semua Solusi</button>`
+      : "";
+
+    listEl.innerHTML = `<div style="text-align:center;padding:40px 20px;color:#64748b;font-size:0.88rem;line-height:1.5;">${emptyMsg}${resetBtnHtml}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = toShow.map(item => `
+    <div class="card" onclick="openModal(${item.id})">
+      <div class="card-header">
+        <span class="badge-brand">OPPO • ${item.cat}</span>
+        <span>${savedIds.includes(item.id) ? "⭐" : ""}</span>
+      </div>
+      <h3>${item.title}</h3>
+      <p>${item.summary}</p>
+    </div>
+  `).join("");
+}
+
+function loadMore() {
+  visibleLimit += 15;
+  renderList();
+}
+
+document.querySelectorAll("#catFilter .cat-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#catFilter .cat-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentCat = btn.dataset.cat;
+    if (getFilteredData().length === 0 && searchQuery !== "") {
+      resetSearch();
+      return;
+    }
+    visibleLimit = 15;
+    renderList();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  const clearBtn = document.getElementById("clearSearchBtn");
+  if (clearBtn) clearBtn.style.display = searchQuery.length > 0 ? "flex" : "none";
+  visibleLimit = 15;
+  renderList();
+});
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById("tabAll").classList.toggle("active", tab === "all");
+  document.getElementById("tabSaved").classList.toggle("active", tab === "saved");
+  document.getElementById("tabDev").classList.toggle("active", tab === "dev");
+
+  const isDev = tab === "dev";
+  document.getElementById("catFilter").style.display = isDev ? "none" : "flex";
+  document.getElementById("problemList").style.display = isDev ? "none" : "flex";
+  document.getElementById("devSection").style.display = isDev ? "flex" : "none";
+
+  if (isDev) {
+    loadMoreBtn.style.display = "none";
+  } else {
+    if (getFilteredData().length === 0 && searchQuery !== "") {
+      resetSearch();
+      return;
+    }
+    renderList();
+  }
+}
+
+function openModal(id) {
+  activeSolution = uniqueSolutions.find(s => s.id === id);
+  if (!activeSolution) return;
+  document.getElementById("modalBrand").textContent = "OPPO • " + activeSolution.cat;
+  document.getElementById("modalTitle").textContent = activeSolution.title;
+  document.getElementById("modalCause").innerHTML = `<strong>Penyebab:</strong> ${activeSolution.cause}`;
+  document.getElementById("modalSteps").innerHTML = activeSolution.steps.map((s, i) => `
+    <li class="step-item"><span class="step-num">${i + 1}</span><span>${s}</span></li>
+  `).join("");
+  updateBookmarkBtn();
+  document.getElementById("detailModal").classList.add("open");
+}
+
+function hideModal() {
+  document.getElementById("detailModal").classList.remove("open");
+}
+
+function closeModal(e) {
+  if (e.target.id === "detailModal") hideModal();
+}
+
+function updateBookmarkBtn() {
+  const btn = document.getElementById("btnBookmark");
+  const isSaved = savedIds.includes(activeSolution.id);
+  btn.textContent = isSaved ? "⭐ Tersimpan" : "☆ Simpan";
+  btn.classList.toggle("saved", isSaved);
+}
+
+function toggleBookmark() {
+  if (!activeSolution) return;
+  savedIds = savedIds.includes(activeSolution.id)
+    ? savedIds.filter(id => id !== activeSolution.id)
+    : [...savedIds, activeSolution.id];
+  localStorage.setItem("saved_oppo_solutions", JSON.stringify(savedIds));
+  updateBookmarkBtn();
+  renderList();
+}
+
+function shareWhatsApp() {
+  if (!activeSolution) return;
+  const stepsText = activeSolution.steps.map((s, i) => `${i + 1}. ${s}`).join("\n");
+  const text = `*SOLUSI HP OPPO*\n*${activeSolution.title}*\n\n*Penyebab:* ${activeSolution.cause}\n\n*Cara Mengatasi:*\n${stepsText}`;
+  window.open(`https://wa.me{encodeURIComponent(text)}`, "_blank");
+}
+
+renderList();
+</script>
+</body>
+</html>
+
