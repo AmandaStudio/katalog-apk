@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamus Istilah Kedokteran - AmandaStudio</title>
+<style>
+  :root {
+    --cmyk-c: #00AEEF;
+    --cmyk-m: #EC008C;
+    --cmyk-y: #FFF200;
+    --cmyk-k: #1A1A2E;
+    --cmyk-k-soft: #2E2E48;
+    --bg-main: #F4F7FA;
+    --card-bg: #FFFFFF;
+    --text-main: #1A1A2E;
+    --text-muted: #5A6275;
+    --border-light: #E2E8F0;
+    --shadow-sm: 0 4px 12px rgba(26, 26, 46, 0.06);
+    --shadow-md: 0 8px 24px rgba(26, 26, 46, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 50px;
+  }
+
+  /* CMYK Top Accent Bar */
+  .cmyk-strip {
+    height: 6px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--cmyk-c) 0%, var(--cmyk-c) 25%, var(--cmyk-m) 25%, var(--cmyk-m) 50%, var(--cmyk-y) 50%, var(--cmyk-y) 75%, var(--cmyk-k) 75%, var(--cmyk-k) 100%);
+  }
+
+  /* Header Section */
+  header {
+    background: linear-gradient(135deg, #1A1A2E 0%, #242442 100%);
+    color: #FFFFFF;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,174,239,0.25) 0%, transparent 70%);
+  }
+
+  header::after {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    left: -30px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(236,0,140,0.25) 0%, transparent 70%);
+  }
+
+  .header-content {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .doctor-icon-wrap {
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--cmyk-c), var(--cmyk-m));
+    padding: 3px;
+    box-shadow: 0 8px 20px rgba(0, 174, 239, 0.3);
+  }
+
+  .doctor-icon-inner {
+    width: 100%;
+    height: 100%;
+    background: #1A1A2E;
+    border-radius: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #FFFFFF, #E0F7FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header-subtitle {
+    font-size: 0.92rem;
+    color: #CBD5E1;
+    max-width: 600px;
+  }
+
+  /* Sticky Running Text Bar */
+  .sticky-marquee-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #11111F;
+    color: #FFFFFF;
+    padding: 10px 0;
+    border-bottom: 2px solid var(--cmyk-c);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marqueeAnim 18s linear infinite;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .sticky-marquee-bar:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marqueeAnim {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* CMYK Gradient + Shine Effect for AmandaStudio */
+  .amanda-shine {
+    font-weight: 900;
+    font-size: 1.02rem;
+    background: linear-gradient(
+      110deg,
+      #00AEEF 0%,
+      #EC008C 28%,
+      #FFF200 50%,
+      #FFFFFF 54%,
+      #FFF200 58%,
+      #00AEEF 78%,
+      #EC008C 100%
+    );
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: cmykShine 3s linear infinite;
+    text-shadow: 0 0 12px rgba(255, 242, 0, 0.25);
+    padding: 0 2px;
+  }
+
+  @keyframes cmykShine {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 960px;
+    margin: 24px auto 0;
+    padding: 0 16px;
+  }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: #FFFFFF;
+    padding: 8px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+    border: 1px solid var(--border-light);
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 12px 10px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .tab-btn:hover {
+    background: #F1F5F9;
+    color: var(--text-main);
+  }
+
+  .tab-btn.active[data-tab="kamus"] {
+    background: var(--cmyk-c);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(0, 174, 239, 0.35);
+  }
+
+  .tab-btn.active[data-tab="kuis"] {
+    background: var(--cmyk-m);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(236, 0, 140, 0.35);
+  }
+
+  .tab-btn.active[data-tab="pengembang"] {
+    background: var(--cmyk-k);
+    color: var(--cmyk-y);
+    box-shadow: 0 4px 12px rgba(26, 26, 46, 0.35);
+  }
+
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Search & Filter Controls */
+  .search-box-wrap {
+    background: #FFFFFF;
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+    border: 1px solid var(--border-light);
+  }
+
+  .search-input-group {
+    position: relative;
+    margin-bottom: 14px;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 13px 16px 13px 44px;
+    border: 2px solid var(--border-light);
+    border-radius: 12px;
+    font-size: 0.98rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--cmyk-c);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+  }
+
+  .category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cat-pill {
+    border: 1.5px solid var(--border-light);
+    background: #F8FAFC;
+    color: var(--text-main);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .cat-pill:hover {
+    border-color: var(--cmyk-c);
+  }
+
+  .cat-pill.active {
+    background: var(--cmyk-k);
+    color: #FFFFFF;
+    border-color: var(--cmyk-k);
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Dictionary Cards Grid */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .term-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    border-top: 5px solid var(--cmyk-c);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .term-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .term-card[data-cat="Anatomi & Fisiologi"] { border-top-color: var(--cmyk-c); }
+  .term-card[data-cat="Gejala & Tanda Klinis"] { border-top-color: var(--cmyk-m); }
+  .term-card[data-cat="Penyakit & Kondisi"] { border-top-color: #EAB308; }
+  .term-card[data-cat="Diagnostik & Pemeriksaan"] { border-top-color: var(--cmyk-k); }
+  .term-card[data-cat="Tindakan & Terapi"] { border-top-color: #0284C7; }
+  .term-card[data-cat="Farmakologi & Obat"] { border-top-color: #BE185D; }
+
+  .term-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    width: fit-content;
+  }
+
+  .badge-cyan { background: rgba(0, 174, 239, 0.12); color: #0077A3; }
+  .badge-magenta { background: rgba(236, 0, 140, 0.12); color: #B3006B; }
+  .badge-yellow { background: rgba(255, 242, 0, 0.35); color: #713F12; }
+  .badge-black { background: rgba(26, 26, 46, 0.1); color: #1A1A2E; }
+
+  .term-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+
+  .term-latin {
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .term-desc {
+    font-size: 0.92rem;
+    color: #334155;
+    margin-bottom: 14px;
+  }
+
+  .term-example {
+    background: #F8FAFC;
+    border-left: 3px solid var(--cmyk-m);
+    padding: 8px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.83rem;
+    color: #475569;
+  }
+
+  /* Quiz Section */
+  .quiz-container {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    border-top: 6px solid var(--cmyk-m);
+  }
+
+  .quiz-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 20px;
+  }
+
+  .quiz-score-pill {
+    background: var(--cmyk-k);
+    color: var(--cmyk-y);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .quiz-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .quiz-select {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-light);
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: #F8FAFC;
+  }
+
+  .question-box {
+    background: #F8FAFC;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border-light);
+  }
+
+  .question-meta {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--cmyk-m);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .question-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .options-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .option-btn {
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--border-light);
+    background: #FFFFFF;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--cmyk-c);
+    background: #F0F9FF;
+  }
+
+  .option-btn.correct {
+    border-color: #16A34A;
+    background: #DCFCE7;
+    color: #14532D;
+  }
+
+  .option-btn.wrong {
+    border-color: #DC2626;
+    background: #FEE2E2;
+    color: #7F1D1D;
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .quiz-feedback {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    display: none;
+  }
+
+  .quiz-feedback.show {
+    display: block;
+  }
+
+  .quiz-actions {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(90deg, var(--cmyk-c), var(--cmyk-m));
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(236, 0, 140, 0.25);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.92;
+  }
+
+  /* Developer Section */
+  .dev-card {
+    background: #FFFFFF;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+  }
+
+  .dev-banner {
+    background: linear-gradient(135deg, var(--cmyk-c) 0%, var(--cmyk-m) 60%, var(--cmyk-k) 100%);
+    padding: 32px 24px;
+    color: #FFFFFF;
+    text-align: center;
+  }
+
+  .dev-logo {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    background: #1A1A2E;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--cmyk-y);
+    border: 3px solid #FFFFFF;
+  }
+
+  .dev-body {
+    padding: 24px;
+  }
+
+  .cmyk-palette-demo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .swatch {
+    padding: 14px 8px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.82rem;
+  }
+
+  .dev-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .dev-info-item {
+    background: #F8FAFC;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+  }
+
+  .dev-info-item h4 {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .dev-info-item p {
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 0.95rem;
+  }
+
+  .disclaimer-note {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding: 12px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+  }
+
+  @media (max-width: 600px) {
+    .header-title { font-size: 1.38rem; }
+    .tab-btn { font-size: 0.85rem; padding: 10px 6px; }
+    .cmyk-palette-demo { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="cmyk-strip"></div>
+
+<header>
+  <div class="header-content">
+    <div class="doctor-icon-wrap" aria-hidden="true">
+      <div class="doctor-icon-inner">
+        <!-- SVG Ikon Khas Dokter (Stetoskop & Palang Medis CMYK) -->
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="26" y="6" width="12" height="12" rx="3" fill="#EC008C"/>
+          <path d="M32 9V15M29 12H35" stroke="#FFF200" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M18 16V26C18 33.732 24.268 40 32 40C39.732 40 46 33.732 46 26V16" stroke="#00AEEF" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M14 16H22M42 16H50" stroke="#FFF200" stroke-width="4" stroke-linecap="round"/>
+          <path d="M32 40V48C32 53.5228 36.4772 58 42 58C47.5228 58 52 53.5228 52 48V41" stroke="#00AEEF" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="52" cy="38" r="6" fill="#EC008C" stroke="#FFFFFF" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </div>
+    <h1 class="header-title">Kamus Istilah Kedokteran</h1>
+    <p class="header-subtitle">Referensi istilah medis umum terklasifikasi berdasarkan bidang ilmu klinis, anatomi, diagnostik, hingga farmakologi.</p>
+  </div>
+</header>
+
+<!-- Running Text Sticky di Bawah Header -->
+<div class="sticky-marquee-bar" role="region" aria-label="Informasi Pengembang">
+  <div class="marquee-track">
+    Aplikasi ini dikembangkan oleh <span class="amanda-shine">AmandaStudio</span> - Bekasi &nbsp;&bull;&nbsp; Belajar Istilah Medis Umum Lebih Mudah, Interaktif &amp; Terstruktur &nbsp;&bull;&nbsp; Aplikasi ini dikembangkan oleh <span class="amanda-shine">AmandaStudio</span> - Bekasi
+  </div>
+</div>
+
+<main class="container">
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs" aria-label="Menu Utama">
+    <button class="tab-btn active" data-tab="kamus" onclick="switchTab('kamus')">
+      <span>📖</span> Kamus Istilah
+    </button>
+    <button class="tab-btn" data-tab="kuis" onclick="switchTab('kuis')">
+      <span>🧠</span> Kuis Pemahaman
+    </button>
+    <button class="tab-btn" data-tab="pengembang" onclick="switchTab('pengembang')">
+      <span>💻</span> Pengembang
+    </button>
+  </nav>
+
+  <!-- TAB 1: KAMUS ISTILAH -->
+  <section id="tab-kamus" class="tab-panel active">
+    <div class="search-box-wrap">
+      <div class="search-input-group">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Cari istilah medis, arti, atau contoh penggunaan (misal: Hipertensi, Biopsi, Analgesik)..." oninput="filterTerms()">
+      </div>
+      <div class="category-pills" id="categoryPills">
+        <button class="cat-pill active" data-cat="Semua" onclick="selectCategory('Semua')">Semua Kategori</button>
+        <button class="cat-pill" data-cat="Anatomi & Fisiologi" onclick="selectCategory('Anatomi & Fisiologi')">Anatomi &amp; Fisiologi</button>
+        <button class="cat-pill" data-cat="Gejala & Tanda Klinis" onclick="selectCategory('Gejala & Tanda Klinis')">Gejala &amp; Tanda Klinis</button>
+        <button class="cat-pill" data-cat="Penyakit & Kondisi" onclick="selectCategory('Penyakit & Kondisi')">Penyakit &amp; Kondisi</button>
+        <button class="cat-pill" data-cat="Diagnostik & Pemeriksaan" onclick="selectCategory('Diagnostik & Pemeriksaan')">Diagnostik &amp; Pemeriksaan</button>
+        <button class="cat-pill" data-cat="Tindakan & Terapi" onclick="selectCategory('Tindakan & Terapi')">Tindakan &amp; Terapi</button>
+        <button class="cat-pill" data-cat="Farmakologi & Obat" onclick="selectCategory('Farmakologi & Obat')">Farmakologi &amp; Obat</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <span id="resultCount">Menampilkan 36 istilah kedokteran</span>
+      <span id="activeCatLabel">Kategori: Semua</span>
+    </div>
+
+    <div class="terms-grid" id="termsGrid"></div>
+  </section>
+
+  <!-- TAB 2: KUIS PEMAHAMAN -->
+  <section id="tab-kuis" class="tab-panel">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <div>
+          <h2 style="font-size:1.3rem; font-weight:800;">Uji Pemahaman Istilah Kedokteran</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted);">Pilih arti atau definisi yang paling tepat berdasarkan istilah yang telah Anda baca.</p>
+        </div>
+        <div class="quiz-score-pill" id="scoreDisplay">Skor: 0 / 0</div>
+      </div>
+
+      <div class="quiz-filter-row">
+        <label for="quizCatSelect" style="font-weight:700; font-size:0.9rem;">Filter Kategori Soal:</label>
+        <select id="quizCatSelect" class="quiz-select" onchange="resetQuiz()">
+          <option value="Semua">Semua Kategori</option>
+          <option value="Anatomi & Fisiologi">Anatomi &amp; Fisiologi</option>
+          <option value="Gejala & Tanda Klinis">Gejala &amp; Tanda Klinis</option>
+          <option value="Penyakit & Kondisi">Penyakit &amp; Kondisi</option>
+          <option value="Diagnostik & Pemeriksaan">Diagnostik &amp; Pemeriksaan</option>
+          <option value="Tindakan & Terapi">Tindakan &amp; Terapi</option>
+          <option value="Farmakologi & Obat">Farmakologi &amp; Obat</option>
+        </select>
+        <button class="cat-pill" onclick="resetQuiz()">🔄 Ulangi Kuis</button>
+      </div>
+
+      <div id="quizArea">
+        <div class="question-box">
+          <div class="question-meta" id="qMeta">Soal 1 dari 10 &bull; Kategori</div>
+          <div class="question-text" id="qText">Memuat pertanyaan...</div>
+        </div>
+        <div class="options-list" id="qOptions"></div>
+        <div class="quiz-feedback" id="qFeedback"></div>
+        <div class="quiz-actions">
+          <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none;">Soal Berikutnya &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PENGEMBANG -->
+  <section id="tab-pengembang" class="tab-panel">
+    <div class="dev-card">
+      <div class="dev-banner">
+        <div class="dev-logo">AS</div>
+        <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:6px;">
+          <span class="amanda-shine" style="font-size:1.6rem;">AmandaStudio</span>
+        </h2>
+        <p style="font-size:0.95rem; opacity:0.92;">Pengembang Aplikasi Edukasi, Kesehatan &amp; Solusi Digital &bull; Bekasi, Jawa Barat</p>
+      </div>
+      <div class="dev-body">
+        <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:8px;">Tentang Aplikasi</h3>
+        <p style="font-size:0.93rem; color:#334155; margin-bottom:16px;">
+          <strong>Kamus Istilah Kedokteran</strong> dirancang untuk membantu pelajar, mahasiswa kesehatan, tenaga administrasi klinik, maupun masyarakat umum memahami kosakata medis secara cepat melalui pengelompokan kategori dan latihan kuis interaktif.
+        </p>
+
+        <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:6px;">Identitas Tema Warna CMYK</h3>
+        <div class="cmyk-palette-demo">
+          <div class="swatch" style="background:#00AEEF; color:#FFFFFF;">CYAN<br>#00AEEF</div>
+          <div class="swatch" style="background:#EC008C; color:#FFFFFF;">MAGENTA<br>#EC008C</div>
+          <div class="swatch" style="background:#FFF200; color:#1A1A2E;">YELLOW<br>#FFF200</div>
+          <div class="swatch" style="background:#1A1A2E; color:#FFFFFF;">KEY (BLACK)<br>#1A1A2E</div>
+        </div>
+
+        <div class="dev-info-grid">
+          <div class="dev-info-item">
+            <h4>Studio Pengembang</h4>
+            <p>AmandaStudio - Bekasi</p>
+          </div>
+          <div class="dev-info-item">
+            <h4>Nama Berkas Aplikasi</h4>
+            <p>kamus-istilah-kedokteran.html</p>
+          </div>
+          <div class="dev-info-item">
+            <h4>Fitur Utama</h4>
+            <p>6 Kategori Medis, Pencarian Cepat &amp; Kuis Otomatis</p>
+          </div>
+          <div class="dev-info-item">
+            <h4>Kompatibilitas</h4>
+            <p>Responsif (Smartphone, Tablet &amp; Desktop)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="disclaimer-note">
+    Catatan: Informasi dalam kamus ini bertujuan untuk edukasi terminologi medis umum dan bukan pengganti konsultasi, diagnosis, atau saran medis profesional.
+  </div>
+</main>
+
+<script>
+  const medicalTerms = [
+    // 1. Anatomi & Fisiologi
+    {
+      term: "Kardiovaskular",
+      latin: "Cardiovascular",
+      category: "Anatomi & Fisiologi",
+      badge: "badge-cyan",
+      desc: "Sistem organ tubuh yang terdiri dari jantung dan pembuluh darah yang berfungsi mengedarkan darah, oksigen, serta nutrisi ke seluruh tubuh.",
+      example: "Olahraga aerobik secara rutin membantu menjaga kesehatan sistem kardiovaskular."
+    },
+    {
+      term: "Metabolisme",
+      latin: "Metabolism",
+      category: "Anatomi & Fisiologi",
+      badge: "badge-cyan",
+      desc: "Seluruh reaksi kimia di dalam sel tubuh untuk mengubah makanan dan minuman menjadi energi yang dibutuhkan agar organ berfungsi.",
+      example: "Hormon tiroid berperan penting dalam mengatur laju metabolisme basal tubuh."
+    },
+    {
+      term: "Homeostasis",
+      latin: "Homeostasis",
+      category: "Anatomi & Fisiologi",
+      badge: "badge-cyan",
+      desc: "Kemampuan tubuh untuk mempertahankan keseimbangan kondisi internal yang stabil, seperti suhu tubuh dan kadar gula darah, meski lingkungan luar berubah.",
+      example: "Berkeringat saat cuaca panas merupakan mekanisme homeostasis untuk menurunkan suhu tubuh."
+    },
+    {
+      term: "Respirasi",
+      latin: "Respiratio",
+      category: "Anatomi & Fisiologi",
+      badge: "badge-cyan",
+      desc: "Proses pertukaran gas antara oksigen dari udara luar ke dalam darah dan pengeluaran karbon dioksida dari tubuh melalui paru-paru.",
+      example: "Frekuensi respirasi normal pada orang dewasa saat istirahat berkisar 12–20 kali per menit."
+    },
+    {
+      term: "Hepar",
+      latin: "Hepar",
+      category: "Anatomi & Fisiologi",
+      badge: "badge-cyan",
+      desc: "Istilah medis untuk organ hati yang berperan menyaring racun darah, memproduksi empedu, dan menyimpan cadangan energi.",
+      example: "Pemeriksaan fungsi hepar dilakukan untuk menilai kadar enzim SGOT dan SGPT."
+    },
+    {
+      term: "Renal",
+      latin: "Renalis",
+      category: "Anatomi & Fisiologi",
+      badge: "badge-cyan",
+      desc: "Segala sesuatu yang berkaitan dengan organ ginjal, yang bertugas menyaring limbah dari darah dan membuangnya melalui urine.",
+      example: "Pasien menjalani pemeriksaan fungsi renal sebelum menerima obat kontras radiologi."
+    },
+
+    // 2. Gejala & Tanda Klinis
+    {
+      term: "Dispnea",
+      latin: "Dyspnea",
+      category: "Gejala & Tanda Klinis",
+      badge: "badge-magenta",
+      desc: "Sensasi subjektif berupa sesak napas, napas pendek, atau kesulitan bernapas dengan nyaman.",
+      example: "Pasien datang ke unit gawat darurat dengan keluhan dispnea berat setelah beraktivitas."
+    },
+    {
+      term: "Edema",
+      latin: "Oedema",
+      category: "Gejala & Tanda Klinis",
+      badge: "badge-magenta",
+      desc: "Pembengkakan jaringan tubuh akibat penumpukan cairan berlebih di ruang antar sel, sering terlihat pada kaki atau pergelangan kaki.",
+      example: "Penekanan pada tulang kering menunjukkan adanya pitting edema pada kedua tungkai."
+    },
+    {
+      term: "Sianosis",
+      latin: "Cyanosis",
+      category: "Gejala & Tanda Klinis",
+      badge: "badge-magenta",
+      desc: "Perubahan warna kulit, bibir, atau kuku menjadi kebiruan akibat rendahnya kadar oksigen dalam darah.",
+      example: "Sianosis pada ujung jari menjadi tanda perlunya evaluasi saturasi oksigen segera."
+    },
+    {
+      term: "Takikardia",
+      latin: "Tachycardia",
+      category: "Gejala & Tanda Klinis",
+      badge: "badge-magenta",
+      desc: "Kondisi denyut jantung yang berdetak lebih cepat dari normal saat istirahat, umumnya di atas 100 kali per menit pada orang dewasa.",
+      example: "Demam tinggi dan dehidrasi dapat memicu takikardia sementara."
+    },
+    {
+      term: "Bradikardia",
+      latin: "Bradycardia",
+      category: "Gejala & Tanda Klinis",
+      badge: "badge-magenta",
+      desc: "Denyut jantung yang lebih lambat dari batas normal saat istirahat, biasanya di bawah 60 kali per menit.",
+      example: "Atlet terlatih sering memiliki bradikardia fisiologis tanpa keluhan pusing."
+    },
+    {
+      term: "Vertigo",
+      latin: "Vertigo",
+      category: "Gejala & Tanda Klinis",
+      badge: "badge-magenta",
+      desc: "Sensasi pusing berputar di mana penderita merasa dirinya atau lingkungan di sekitarnya bergerak atau berputar.",
+      example: "Gangguan pada telinga bagian dalam sering menjadi penyebab vertigo perifer."
+    },
+
+    // 3. Penyakit & Kondisi
+    {
+      term: "Hipertensi",
+      latin: "Hypertensio",
+      category: "Penyakit & Kondisi",
+      badge: "badge-yellow",
+      desc: "Kondisi kronis ketika tekanan darah terhadap dinding arteri meningkat secara menetap di atas batas normal (umumnya ≥140/90 mmHg).",
+      example: "Hipertensi sering dijuluki silent killer karena kerap tidak menimbulkan gejala awal."
+    },
+    {
+      term: "Anemia",
+      latin: "Anaemia",
+      category: "Penyakit & Kondisi",
+      badge: "badge-yellow",
+      desc: "Kondisi kekurangan sel darah merah sehat atau kadar hemoglobin di bawah normal sehingga pengangkutan oksigen ke jaringan berkurang.",
+      example: "Anemia defisiensi besi dapat menyebabkan tubuh mudah lelah dan tampak pucat."
+    },
+    {
+      term: "Iskemia",
+      latin: "Ischaemia",
+      category: "Penyakit & Kondisi",
+      badge: "badge-yellow",
+      desc: "Berkurangnya atau terhambatnya aliran darah ke suatu bagian jaringan atau organ tubuh sehingga kekurangan oksigen dan nutrisi.",
+      example: "Iskemia pada otot jantung dapat menimbulkan nyeri dada khas yang disebut angina."
+    },
+    {
+      term: "Sepsis",
+      latin: "Sepsis",
+      category: "Penyakit & Kondisi",
+      badge: "badge-yellow",
+      desc: "Komplikasi medis serius akibat respons sistem imun tubuh yang ekstrem terhadap infeksi sehingga dapat memicu kerusakan organ.",
+      example: "Penanganan sepsis memerlukan pemberian antibiotik dan cairan intravena sesegera mungkin."
+    },
+    {
+      term: "Gastritis",
+      latin: "Gastritis",
+      category: "Penyakit & Kondisi",
+      badge: "badge-yellow",
+      desc: "Peradangan atau iritasi pada lapisan dinding lambung yang dapat bersifat akut maupun kronis.",
+      example: "Nyeri ulu hati dan mual merupakan keluhan umum pada penderita gastritis."
+    },
+    {
+      term: "Aterosklerosis",
+      latin: "Atherosclerosis",
+      category: "Penyakit & Kondisi",
+      badge: "badge-yellow",
+      desc: "Penyempitan dan pengerasan pembuluh darah arteri akibat penumpukan plak lemak, kolesterol, dan zat lain di dinding pembuluh.",
+      example: "Aterosklerosis pada arteri koroner meningkatkan risiko serangan jantung."
+    },
+
+    // 4. Diagnostik & Pemeriksaan
+    {
+      term: "Biopsi",
+      latin: "Biopsia",
+      category: "Diagnostik & Pemeriksaan",
+      badge: "badge-black",
+      desc: "Prosedur pengambilan sampel kecil jaringan atau sel dari tubuh untuk diperiksa di bawah mikroskop guna menegakkan diagnosis.",
+      example: "Hasil biopsi membantu dokter memastikan apakah suatu benjolan bersifat jinak atau ganas."
+    },
+    {
+      term: "Anamnesis",
+      latin: "Anamnesis",
+      category: "Diagnostik & Pemeriksaan",
+      badge: "badge-black",
+      desc: "Wawancara medis terstruktur antara dokter dan pasien untuk menggali riwayat keluhan, penyakit terdahulu, dan riwayat keluarga.",
+      example: "Anamnesis yang teliti memberikan petunjuk penting sebelum pemeriksaan fisik dilakukan."
+    },
+    {
+      term: "Prognosis",
+      latin: "Prognosis",
+      category: "Diagnostik & Pemeriksaan",
+      badge: "badge-black",
+      desc: "Prediksi atau perkiraan medis mengenai kemungkinan perjalanan suatu penyakit serta peluang kesembuhan pasien.",
+      example: "Deteksi dini umumnya memberikan prognosis yang jauh lebih baik bagi pasien."
+    },
+    {
+      term: "Elektrokardiogram (EKG)",
+      latin: "Electrocardiogram",
+      category: "Diagnostik & Pemeriksaan",
+      badge: "badge-black",
+      desc: "Pemeriksaan non-invasif untuk merekam aktivitas sinyal listrik jantung guna mendeteksi gangguan irama atau kerusakan otot jantung.",
+      example: "Dokter segera melakukan perekaman EKG pada pasien dengan keluhan nyeri dada."
+    },
+    {
+      term: "Endoskopi",
+      latin: "Endoscopia",
+      category: "Diagnostik & Pemeriksaan",
+      badge: "badge-black",
+      desc: "Prosedur pemeriksaan bagian dalam saluran atau rongga tubuh menggunakan selang lentur berkamera kecil (endoskop).",
+      example: "Endoskopi saluran cerna atas dilakukan untuk melihat kondisi kerongkongan dan lambung."
+    },
+    {
+      term: "Auscultasi",
+      latin: "Auscultatio",
+      category: "Diagnostik & Pemeriksaan",
+      badge: "badge-black",
+      desc: "Teknik pemeriksaan fisik dengan mendengarkan bunyi internal tubuh, seperti suara jantung, paru-paru, atau bising usus menggunakan stetoskop.",
+      example: "Pada auskultasi paru terdengar suara mengi yang mengarah pada penyempitan saluran napas."
+    },
+
+    // 5. Tindakan & Terapi
+    {
+      term: "Intravena (IV)",
+      latin: "Intravenosus",
+      category: "Tindakan & Terapi",
+      badge: "badge-cyan",
+      desc: "Metode pemberian cairan, obat-obatan, atau nutrisi langsung ke dalam pembuluh darah vena menggunakan jarum atau kateter infus.",
+      example: "Terapi cairan intravena diberikan untuk mengatasi dehidrasi berat dengan cepat."
+    },
+    {
+      term: "Resusitasi",
+      latin: "Resuscitatio",
+      category: "Tindakan & Terapi",
+      badge: "badge-cyan",
+      desc: "Tindakan pertolongan darurat untuk memulihkan fungsi pernapasan dan sirkulasi darah yang terhenti atau kritis.",
+      example: "Resusitasi jantung paru (RJP) segera dilakukan saat ditemukan henti jantung."
+    },
+    {
+      term: "Hemodialisis",
+      latin: "Haemodialysis",
+      category: "Tindakan & Terapi",
+      badge: "badge-cyan",
+      desc: "Prosedur medis cuci darah menggunakan mesin dialiser untuk menggantikan fungsi ginjal dalam menyaring limbah dan kelebihan cairan.",
+      example: "Pasien gagal ginjal kronis stadium akhir menjalani hemodialisis terjadwal."
+    },
+    {
+      term: "Paliatif",
+      latin: "Palliativus",
+      category: "Tindakan & Terapi",
+      badge: "badge-cyan",
+      desc: "Pendekatan perawatan medis yang berfokus pada peredaan gejala, nyeri, dan peningkatan kualitas hidup pasien dengan penyakit kronis berat.",
+      example: "Perawatan paliatif mendampingi pasien serta keluarga secara fisik maupun psikologis."
+    },
+    {
+      term: "Rehabilitasi Medik",
+      latin: "Rehabilitatio",
+      category: "Tindakan & Terapi",
+      badge: "badge-cyan",
+      desc: "Program terapi terpadu untuk memulihkan kemampuan fisik, gerak, dan fungsi tubuh pasien setelah cedera, operasi, atau stroke.",
+      example: "Fisioterapi merupakan bagian penting dalam rehabilitasi medik pasca-stroke."
+    },
+    {
+      term: "Aseptik",
+      latin: "Asepticus",
+      category: "Tindakan & Terapi",
+      badge: "badge-cyan",
+      desc: "Prosedur atau kondisi bebas dari mikroorganisme penyebab infeksi untuk menjaga keamanan tindakan medis dan pembedahan.",
+      example: "Pemasangan infus wajib menerapkan teknik aseptik untuk mencegah infeksi aliran darah."
+    },
+
+    // 6. Farmakologi & Obat
+    {
+      term: "Analgesik",
+      latin: "Analgesicum",
+      category: "Farmakologi & Obat",
+      badge: "badge-magenta",
+      desc: "Golongan obat yang digunakan untuk meredakan atau menghilangkan rasa nyeri tanpa menghilangkan kesadaran pasien.",
+      example: "Parasetamol merupakan contoh analgesik yang sering digunakan untuk nyeri ringan hingga sedang."
+    },
+    {
+      term: "Antipiretik",
+      latin: "Antipyreticum",
+      category: "Farmakologi & Obat",
+      badge: "badge-magenta",
+      desc: "Obat yang berfungsi menurunkan suhu tubuh yang tinggi saat seseorang mengalami demam.",
+      example: "Ibuprofen memiliki efek ganda sebagai analgesik sekaligus antipiretik."
+    },
+    {
+      term: "Antibiotik",
+      latin: "Antibioticum",
+      category: "Farmakologi & Obat",
+      badge: "badge-magenta",
+      desc: "Kelompok obat yang digunakan untuk membunuh atau menghambat pertumbuhan bakteri penyebab infeksi (tidak efektif untuk virus).",
+      example: "Penggunaan antibiotik harus sesuai resep dokter dan dihabiskan agar tidak memicu resistensi."
+    },
+    {
+      term: "Kontraindikasi",
+      latin: "Contraindicatio",
+      category: "Farmakologi & Obat",
+      badge: "badge-magenta",
+      desc: "Kondisi atau faktor tertentu yang menjadi alasan suatu obat atau tindakan medis tidak boleh diberikan karena berisiko membahayakan pasien.",
+      example: "Riwayat alergi berat terhadap suatu zat aktif merupakan kontraindikasi mutlak pemberian obat tersebut."
+    },
+    {
+      term: "Antikoagulan",
+      latin: "Anticoagulans",
+      category: "Farmakologi & Obat",
+      badge: "badge-magenta",
+      desc: "Obat yang bekerja memperlambat proses pembekuan darah untuk mencegah terbentuknya gumpalan darah berbahaya di pembuluh darah.",
+      example: "Antikoagulan diresepkan pada pasien dengan risiko trombosis vena dalam."
+    },
+    {
+      term: "Plasebo",
+      latin: "Placebo",
+      category: "Farmakologi & Obat",
+      badge: "badge-magenta",
+      desc: "Zat atau sediaan tidak aktif secara farmakologis yang digunakan sebagai pembanding dalam uji klinis efektivitas obat baru.",
+      example: "Kelompok kontrol dalam penelitian menerima kapsul plasebo yang bentuknya identik dengan obat uji."
+    }
+  ];
+
+  let activeCategory = "Semua";
+
+  function switchTab(tabName) {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll(".tab-panel").forEach(panel => {
+      panel.classList.toggle("active", panel.id === "tab-" + tabName);
+    });
+    if (tabName === "kuis" && quizQuestions.length === 0) {
+      resetQuiz();
+    }
+  }
+
+  function selectCategory(cat) {
+    activeCategory = cat;
+    document.querySelectorAll(".cat-pill[data-cat]").forEach(pill => {
+      pill.classList.toggle("active", pill.dataset.cat === cat);
+    });
+    document.getElementById("activeCatLabel").textContent = "Kategori: " + cat;
+    filterTerms();
+  }
+
+  function filterTerms() {
+    const query = document.getElementById("searchInput").value.toLowerCase().trim();
+    const filtered = medicalTerms.filter(item => {
+      const matchCat = activeCategory === "Semua" || item.category === activeCategory;
+      const matchText =
+        item.term.toLowerCase().includes(query) ||
+        item.latin.toLowerCase().includes(query) ||
+        item.desc.toLowerCase().includes(query) ||
+        item.example.toLowerCase().includes(query);
+      return matchCat && matchText;
+    });
+
+    renderTerms(filtered);
+  }
+
+  function renderTerms(list) {
+    const grid = document.getElementById("termsGrid");
+    document.getElementById("resultCount").textContent = `Menampilkan ${list.length} istilah kedokteran`;
+
+    if (list.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column: 1/-1; text-align:center; padding:40px 20px; background:#fff; border-radius:16px; border:1px solid #E2E8F0;">
+          <p style="font-size:1.05rem; font-weight:700; color:#1A1A2E; margin-bottom:6px;">Istilah tidak ditemukan</p>
+          <p style="font-size:0.9rem; color:#5A6275;">Coba gunakan kata kunci lain atau pilih kategori "Semua Kategori".</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(item => `
+      <article class="term-card" data-cat="${item.category}">
+        <div>
+          <span class="term-badge ${item.badge}">${item.category}</span>
+          <h3 class="term-title">${item.term}</h3>
+          <div class="term-latin">Istilah Medis/Latin: ${item.latin}</div>
+          <p class="term-desc">${item.desc}</p>
+        </div>
+        <div class="term-example">
+          <strong>Contoh:</strong> ${item.example}
+        </div>
+      </article>
+    `).join("");
+  }
+
+  // Quiz Logic
+  let quizQuestions = [];
+  let currentQIndex = 0;
+  let score = 0;
+  let answeredCount = 0;
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function resetQuiz() {
+    const selectedCat = document.getElementById("quizCatSelect").value;
+    const pool = selectedCat === "Semua"
+      ? medicalTerms
+      : medicalTerms.filter(t => t.category === selectedCat);
+
+    const shuffledPool = shuffleArray(pool);
+    const totalQ = Math.min(10, shuffledPool.length);
+
+    quizQuestions = shuffledPool.slice(0, totalQ).map(target => {
+      const distractors = shuffleArray(medicalTerms.filter(t => t.term !== target.term))
+        .slice(0, 3)
+        .map(d => d.desc);
+      const options = shuffleArray([target.desc, ...distractors]);
+      return {
+        term: target.term,
+        category: target.category,
+        correctDesc: target.desc,
+        options: options
+      };
+    });
+
+    currentQIndex = 0;
+    score = 0;
+    answeredCount = 0;
+    updateScoreUI();
+    renderQuestion();
+  }
+
+  function updateScoreUI() {
+    document.getElementById("scoreDisplay").textContent = `Skor: ${score} / ${quizQuestions.length}`;
+  }
+
+  function renderQuestion() {
+    const quizArea = document.getElementById("quizArea");
+    if (currentQIndex >= quizQuestions.length) {
+      const pct = Math.round((score / quizQuestions.length) * 100);
+      let msg = "Terus berlatih membaca kamus untuk memperkuat pemahaman Anda!";
+      if (pct >= 80) msg = "Luar biasa! Pemahaman istilah kedokteran Anda sangat baik.";
+      else if (pct >= 60) msg = "Bagus! Sebagian besar istilah sudah Anda kuasai.";
+
+      quizArea.innerHTML = `
+        <div style="text-align:center; padding:28px 16px; background:#F8FAFC; border-radius:16px; border:1px solid #E2E8F0;">
+          <div style="font-size:2.4rem; margin-bottom:8px;">🏆</div>
+          <h3 style="font-size:1.35rem; font-weight:800; margin-bottom:6px;">Kuis Selesai!</h3>
+          <p style="font-size:1.05rem; font-weight:700; color:#EC008C; margin-bottom:8px;">Skor Akhir Anda: ${score} dari ${quizQuestions.length} (${pct}%)</p>
+          <p style="font-size:0.92rem; color:#475569; margin-bottom:20px;">${msg}</p>
+          <button class="btn-primary" onclick="location.reload()">Mainkan Kuis Lagi</button>
+        </div>
+      `;
+      return;
+    }
+
+    const q = quizQuestions[currentQIndex];
+    quizArea.innerHTML = `
+      <div class="question-box">
+        <div class="question-meta">Soal ${currentQIndex + 1} dari ${quizQuestions.length} &bull; ${q.category}</div>
+        <div class="question-text">Apa pengertian yang tepat dari istilah medis <span style="color:#0077A3; text-decoration:underline;">"${q.term}"</span>?</div>
+      </div>
+      <div class="options-list" id="qOptions">
+        ${q.options.map((opt, idx) => `
+          <button class="option-btn" onclick="checkAnswer(${idx})">${String.fromCharCode(65 + idx)}. ${opt}</button>
+        `).join("")}
+      </div>
+      <div class="quiz-feedback" id="qFeedback"></div>
+      <div class="quiz-actions">
+        <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none;">
+          ${currentQIndex === quizQuestions.length - 1 ? "Lihat Hasil Akhir" : "Soal Berikutnya →"}
+        </button>
+      </div>
+    `;
+  }
+
+  function checkAnswer(selectedIdx) {
+    const q = quizQuestions[currentQIndex];
+    const buttons = document.querySelectorAll("#qOptions .option-btn");
+    const feedback = document.getElementById("qFeedback");
+    const nextBtn = document.getElementById("nextBtn");
+
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (q.options[idx] === q.correctDesc) {
+        btn.classList.add("correct");
+      } else if (idx === selectedIdx) {
+        btn.classList.add("wrong");
+      }
+    });
+
+    answeredCount++;
+    if (q.options[selectedIdx] === q.correctDesc) {
+      score++;
+      feedback.style.background = "#DCFCE7";
+      feedback.style.color = "#14532D";
+      feedback.textContent = "✅ Benar! Jawaban Anda tepat sesuai definisi istilah " + q.term + ".";
+    } else {
+      feedback.style.background = "#FEE2E2";
+      feedback.style.color = "#7F1D1D";
+      feedback.textContent = "❌ Kurang tepat. Perhatikan kotak hijau untuk definisi yang benar dari " + q.term + ".";
+    }
+
+    feedback.classList.add("show");
+    nextBtn.style.display = "inline-block";
+    updateScoreUI();
+  }
+
+  function nextQuestion() {
+    currentQIndex++;
+    renderQuestion();
+  }
+
+  // Initial Load
+  renderTerms(medicalTerms);
+  resetQuiz();
+</script>
+</body>
+</html>
