@@ -11,28 +11,25 @@
 <meta name="theme-color" content="#1e1b4b">
 
   <style>
-
-    /* Wadah deretan tombol kategori */
-.categories, .category-bar {
+/* Wadah deretan tombol kategori */
+.category-bar {
   display: flex;
-  flex-wrap: nowrap;          /* Wajib 1 baris horizontal di HP, tidak turun ke bawah */
+  flex-wrap: nowrap;          /* Wajib 1 baris di HP, tidak menumpuk ke bawah */
   overflow-x: auto;           /* Bisa digeser ke samping dengan jari */
   -webkit-overflow-scrolling: touch;
-  gap: 8px;                   /* Jarak antar tombol yang konsisten */
+  gap: 8px;
   padding: 12px 16px;
   scrollbar-width: none;      /* Sembunyikan scrollbar di Firefox */
   -ms-overflow-style: none;   /* Sembunyikan scrollbar di Edge/IE */
 }
 
-/* Sembunyikan garis scrollbar di Chrome/Safari Android */
-.categories::-webkit-scrollbar,
 .category-bar::-webkit-scrollbar {
-  display: none;
+  display: none;              /* Sembunyikan scrollbar di Chrome/Safari Android */
 }
 
-/* Desain tiap tombol kategori */
-.category-btn {
-  flex: 0 0 auto;             /* Mencegah teks tombol terpotong atau gepeng */
+/* Desain tiap tombol kategori (.cat-btn) */
+.cat-btn {
+  flex: 0 0 auto;             /* Mencegah tombol gepeng atau teks terpotong */
   white-space: nowrap;        /* Teks kategori tetap 1 baris */
   display: inline-flex;
   align-items: center;
@@ -41,25 +38,26 @@
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  border: 1px solid #e2e8f0;
-  background-color: #ffffff;
-  color: #334155;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  transition: all 0.2s ease;
   cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Tampilan tombol kategori yang sedang aktif */
-.category-btn.active {
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
-  color: #ffffff;
-  border-color: transparent;
-  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+.cat-btn:active {
+  transform: scale(0.96);
 }
 
-/* Di layar desktop yang lebar, tombol bisa rata tengah */
+/* Tampilan tombol saat sedang dipilih/aktif */
+.cat-btn.active {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+/* Di layar desktop yang lebar, tombol rata tengah */
 @media (min-width: 768px) {
-  .categories, .category-bar {
+  .category-bar {
     justify-content: center;
     flex-wrap: wrap;
   }
