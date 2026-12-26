@@ -890,11 +890,99 @@
   </div>
 
 </section>
+<footer>
+  <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 13.5px;">
+    <a href="#tentang-kami" onclick="openLegalModal('about'); return false;" style="color: #93c5fd; text-decoration: none;">Tentang Kami (About)</a>
+    <span style="color: #64748b;">•</span>
+    <a href="#kebijakan-privasi" onclick="openLegalModal('privacy'); return false;" style="color: #93c5fd; text-decoration: none;">Kebijakan Privasi (Privacy Policy)</a>
+    <span style="color: #64748b;">•</span>
+    <a href="#sangkalan" onclick="openLegalModal('disclaimer'); return false;" style="color: #93c5fd; text-decoration: none;">Sangkalan (Disclaimer)</a>
+    <span style="color: #64748b;">•</span>
+    <a href="#kontak" onclick="openLegalModal('contact'); return false;" style="color: #93c5fd; text-decoration: none;">Kontak (Contact Us)</a>
+  </div>
+  &copy; 2026 <strong style="color:#fff;">AmandaStudio - Bekasi</strong>. Katalog Aplikasi Android.
+</footer>
+<!-- Modal Halaman Wajib AdSense (About, Privacy Policy, Disclaimer, Contact) -->
+<div id="legalModal" onclick="if(event.target===this) closeLegalModal()" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
+  <div style="background: #ffffff; color: #334155; max-width: 680px; width: 100%; max-height: 85vh; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.25); text-align: left;">
+    
+    <!-- Header Modal -->
+    <div style="padding: 16px 20px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+      <h3 id="legalModalTitle" style="margin: 0; font-size: 18px; font-weight: 700; color: #0f172a;">Informasi Situs</h3>
+      <button onclick="closeLegalModal()" style="background: none; border: none; font-size: 22px; line-height: 1; color: #64748b; cursor: pointer;">&times;</button>
+    </div>
 
+    <!-- Konten Halaman Wajib (Tersimpan di HTML agar terindeks Google) -->
+    <div style="padding: 20px; overflow-y: auto; line-height: 1.7; font-size: 14px;">
+      
+      <!-- 1. ABOUT US -->
+      <div id="legal-about" class="legal-section" style="display: none;">
+        <p><strong>APK Android Store (apkandroid.web.id)</strong> adalah direktori dan katalog resmi aplikasi Android yang dikembangkan oleh <strong>AmandaStudio</strong>, berlokasi di Bekasi, Jawa Barat, Indonesia.</p>
+        <p>Kami berfokus mengembangkan aplikasi Android ringan, praktis, dan ramah pengguna—mulai dari aplikasi kasir offline untuk UMKM, manajemen keuangan lingkungan (RT/RW), media pembelajaran sekolah, hingga utilitas harian yang membantu produktivitas masyarakat.</p>
+        <p>Selain merilis aplikasi siap pakai (versi gratis maupun lisensi penuh), kami juga menyediakan layanan pengembangan aplikasi Android kustom yang disesuaikan dengan kebutuhan operasional bisnis maupun instansi Anda.</p>
+      </div>
 
-  <footer>
-    &copy; 2026 <strong style="color:#fff;">AmandaStudio - Bekasi</strong>. Katalog Aplikasi Android.
-  </footer>
+      <!-- 2. PRIVACY POLICY -->
+      <div id="legal-privacy" class="legal-section" style="display: none;">
+        <p>Privasi pengunjung di <strong>apkandroid.web.id</strong> sangat penting bagi kami. Dokumen Kebijakan Privasi ini menjelaskan jenis informasi yang dikumpulkan dan dicatat oleh situs kami serta bagaimana kami menggunakannya.</p>
+        <h4 style="color: #0f172a; margin: 14px 0 6px;">1. File Log & Analitik</h4>
+        <p>Seperti situs web pada umumnya, apkandroid.web.id menggunakan file log standar (seperti alamat IP, jenis browser, penyedia layanan internet, cap waktu, dan halaman rujukan) untuk menganalisis tren dan mengelola situs. Data ini tidak terkait dengan informasi pribadi yang dapat diidentifikasi secara langsung.</p>
+        <h4 style="color: #0f172a; margin: 14px 0 6px;">2. Cookie & Google AdSense</h4>
+        <p>Google adalah salah satu vendor pihak ketiga di situs kami yang menggunakan cookie (termasuk cookie DART) untuk menayangkan iklan kepada pengunjung berdasarkan kunjungan mereka ke situs ini dan situs lain di internet. Pengunjung dapat memilih untuk menonaktifkan penggunaan cookie DART dengan mengunjungi Kebijakan Privasi jaringan iklan dan konten Google.</p>
+        <h4 style="color: #0f172a; margin: 14px 0 6px;">3. Persetujuan</h4>
+        <p>Dengan menggunakan situs web kami, Anda menyetujui Kebijakan Privasi ini beserta syarat dan ketentuannya.</p>
+      </div>
+
+      <!-- 3. DISCLAIMER -->
+      <div id="legal-disclaimer" class="legal-section" style="display: none;">
+        <p>Seluruh informasi dan file aplikasi yang tersedia di <strong>apkandroid.web.id</strong> disediakan dengan itikad baik untuk tujuan kemudahan akses perangkat lunak dan informasi umum.</p>
+        <ul style="padding-left: 18px;">
+          <li style="margin-bottom: 8px;"><strong>Keaslian Aplikasi:</strong> Seluruh file APK yang didistribusikan melalui katalog ini merupakan karya orisinal pengembang <strong>AmandaStudio</strong> dan bukan hasil modifikasi (MOD) atau pembajakan aplikasi pihak ketiga.</li>
+          <li style="margin-bottom: 8px;"><strong>Tanggung Jawab Penggunaan:</strong> Pengguna disarankan selalu melakukan pencadangan (backup) data secara berkala melalui fitur yang tersedia di dalam masing-masing aplikasi kasir atau pembukuan. Kami tidak bertanggung jawab atas kehilangan data akibat kerusakan perangkat atau penghapusan memori oleh pengguna.</li>
+          <li style="margin-bottom: 8px;"><strong>Tautan Eksternal:</strong> Situs ini memuat tautan menuju layanan eksternal seperti GitHub Releases untuk pengunduhan file serta WhatsApp untuk layanan dukungan pelanggan.</li>
+        </ul>
+      </div>
+
+      <!-- 4. CONTACT US -->
+      <div id="legal-contact" class="legal-section" style="display: none;">
+        <p>Jika Anda memiliki pertanyaan seputar penggunaan aplikasi, kendala instalasi file APK, permintaan lisensi versi penuh, maupun kerja sama pembuatan aplikasi kustom, silakan hubungi tim pengembang kami melalui kontak berikut:</p>
+        <ul style="padding-left: 18px;">
+          <li style="margin-bottom: 8px;"><strong>Pengembang:</strong> AmandaStudio</li>
+          <li style="margin-bottom: 8px;"><strong>Lokasi:</strong> Kabupaten Bekasi, Jawa Barat, Indonesia</li>
+          <li style="margin-bottom: 8px;"><strong>WhatsApp Layanan & Dukungan:</strong> <a href="https://wa.me/6289602682476" target="_blank" rel="noopener" style="color: #2563eb; font-weight: 600;">+62 896-0268-2476</a></li>
+          <li style="margin-bottom: 8px;"><strong>Jam Operasional Dukungan:</strong> Senin – Sabtu, pukul 08.00 – 20.00 WIB</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Footer Modal -->
+    <div style="padding: 12px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; text-align: right;">
+      <button onclick="closeLegalModal()" style="padding: 8px 18px; background: #0f172a; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openLegalModal(type) {
+    const titles = {
+      about: 'Tentang Kami (About Us)',
+      privacy: 'Kebijakan Privasi (Privacy Policy)',
+      disclaimer: 'Sangkalan (Disclaimer)',
+      contact: 'Hubungi Kami (Contact Us)'
+    };
+    document.getElementById('legalModalTitle').innerText = titles[type] || 'Informasi Situs';
+    document.querySelectorAll('.legal-section').forEach(el => el.style.display = 'none');
+    const target = document.getElementById('legal-' + type);
+    if (target) target.style.display = 'block';
+    document.getElementById('legalModal').style.display = 'flex';
+  }
+
+  function closeLegalModal() {
+    document.getElementById('legalModal').style.display = 'none';
+  }
+</script>
+
     <script>
 function openDescModal(index) {
   const app = appList[index];
