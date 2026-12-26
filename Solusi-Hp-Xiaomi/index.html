@@ -1,1 +1,1384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>50 Solusi & Servis HP XIAOMI</title>
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --bg: #fff7ed;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --warning: #d97706;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #cbd5e1;
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg);
+      min-height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding-bottom: 60px;
+      position: relative;
+    }
+
+    @media (min-width: 500px) {
+      .app-container {
+        margin: 16px auto;
+        min-height: calc(100vh - 32px);
+        border-radius: 28px;
+        border: 8px solid #1e293b;
+        overflow: hidden;
+      }
+      .footer-marquee {
+        bottom: 24px;
+        max-width: 464px;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+      }
+    }
+    header {
+      background: linear-gradient(135deg, #c2410c, #ea580c, #f97316);
+      color: white;
+      padding: 20px 16px 16px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    header h1 { font-size: 1.25rem; font-weight: 800; color: #ffffff; }
+    header p { font-size: 0.8rem; color: #ffedd5; font-weight: 500; }
+
+    .search-box { position: relative; }
+    .search-box input {
+      width: 100%;
+      padding: 11px 36px 11px 38px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.9rem;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e2e8f0;
+      color: #475569;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Kotak Persegi Kategori Berwarna Beda */
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px 6px;
+      scrollbar-width: none;
+    }
+    .filter-scroll::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .cat-all { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+    .cat-all.active { background: #ea580c; color: #ffffff; }
+
+    .cat-sistem { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+    .cat-sistem.active { background: #7e22ce; color: #ffffff; }
+
+    .cat-baterai { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .cat-baterai.active { background: #d97706; color: #ffffff; }
+
+    .cat-layar { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .cat-layar.active { background: #15803d; color: #ffffff; }
+
+    .cat-sinyal { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+    .cat-sinyal.active { background: #0284c7; color: #ffffff; }
+
+    .cat-kamera { background: #ffe4e6; color: #9f1239; border-color: #fecdd3; }
+    .cat-kamera.active { background: #e11d48; color: #ffffff; }
+    .tabs {
+      display: flex;
+      padding: 8px 16px;
+      gap: 10px;
+      border-bottom: 1px solid #fed7aa;
+      margin-top: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 7px;
+      border: none;
+      background: transparent;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: #c2410c;
+      border-bottom-color: #ea580c;
+    }
+
+    .content-list {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #ffedd5;
+      border-left: 5px solid #ea580c;
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.05);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .card:active { transform: scale(0.98); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .badge-brand {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 0.96rem;
+      margin-bottom: 5px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* Kotak Rating Play Store */
+    .rate-box {
+      margin: 6px 16px 14px;
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border: 1.5px solid #fed7aa;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .rate-box h4 { font-size: 0.92rem; color: #9a3412; margin-bottom: 4px; }
+    .rate-box p { font-size: 0.78rem; color: #475569; margin-bottom: 10px; }
+    .btn-rate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #ea580c;
+      color: white;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(234, 88, 12, 0.25);
+    }
+
+    .load-more-btn {
+      margin: 6px 16px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #ea580c;
+      background: white;
+      color: #c2410c;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-reset-empty {
+      margin-top: 12px;
+      padding: 9px 18px;
+      background: #ea580c;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    /* Modal Detail */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-sheet {
+      background: white;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-title { font-size: 1.1rem; margin-bottom: 8px; line-height: 1.35; }
+    .cause-box {
+      background: #fffbeb;
+      border-left: 4px solid var(--warning);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      color: #78350f;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .step-num {
+      background: #ea580c;
+      color: white;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .btn-action {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-save { background: #e2e8f0; color: var(--text); }
+    .btn-save.saved { background: #fef08a; color: #854d0e; }
+    .btn-wa { background: #16a34a; color: white; }
+
+    /* Tab Pengembang */
+    .dev-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #fed7aa;
+      text-align: center;
+    }
+    .dev-card h3 { font-size: 1.15rem; margin-bottom: 6px; color: #c2410c; }
+    .dev-card p { font-size: 0.85rem; color: #475569; line-height: 1.5; margin-bottom: 16px; }
+    .btn-dev-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #16a34a;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    /* Footer Running Text Diperlambat (22s) + CMYK Shimmer */
+    .footer-marquee {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 9px 0;
+      font-size: 0.78rem;
+      overflow: hidden;
+      white-space: nowrap;
+      z-index: 50;
+      border-top: 2px solid #ea580c;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scrollLeft 22s linear infinite;
+    }
+
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .cmyk-shimmer {
+      font-weight: 800;
+      background: linear-gradient(90deg, #00ffff 0%, #ff00ff 25%, #ffff00 50%, #ffffff 60%, #00ffff 75%, #ff00ff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: cmykShine 2.5s linear infinite;
+    }
+
+    @keyframes cmykShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>📱 50 Solusi HP XIAOMI</h1>
+        <p>Panduan Perbaikan Mandiri MIUI &amp; HyperOS</p>
+      </div>
+      <span id="totalBadge" style="font-size: 0.72rem; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px;">50 Solusi</span>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Cari masalah Xiaomi (cth: iklan, Fastboot, cas)...">
+      <button type="button" class="clear-search-btn" id="clearSearchBtn" onclick="resetSearch()">✕</button>
+    </div>
+  </header>
+
+  <div class="filter-scroll" id="catFilter">
+    <button class="cat-btn cat-all active" data-cat="Semua">Semua Kategori</button>
+    <button class="cat-btn cat-sistem" data-cat="Sistem & Lemot">Sistem &amp; Lemot</button>
+    <button class="cat-btn cat-baterai" data-cat="Baterai & Cas">Baterai &amp; Cas</button>
+    <button class="cat-btn cat-layar" data-cat="Layar & Sentuh">Layar &amp; Sentuh</button>
+    <button class="cat-btn cat-sinyal" data-cat="Sinyal & WiFi">Sinyal &amp; WiFi</button>
+    <button class="cat-btn cat-kamera" data-cat="Kamera & Audio">Kamera &amp; Audio</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabAll" onclick="switchTab('all')">Solusi (<span id="countAll">0</span>)</button>
+    <button class="tab-btn" id="tabSaved" onclick="switchTab('saved')">⭐ Simpan (<span id="countSaved">0</span>)</button>
+    <button class="tab-btn" id="tabDev" onclick="switchTab('dev')">ℹ️ Pengembang</button>
+  </div>
+
+  <div class="content-list" id="problemList"></div>
+  <button class="load-more-btn" id="loadMoreBtn" onclick="loadMore()" style="display:none;">Tampilkan Lebih Banyak ↓</button>
+
+  <div class="content-list" id="devSection" style="display:none;">
+    <div class="dev-card">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">💻</div>
+      <h3><span class="cmyk-shimmer" style="font-size: 1.3rem;">AmandaStudio</span></h3>
+      <p style="font-size: 0.78rem; color: #ea580c; font-weight: 700; margin-bottom: 10px;">Bekasi • Jasa Pembuatan Aplikasi Android &amp; Web</p>
+      <p>
+        Aplikasi <strong>50 Solusi HP XIAOMI</strong> dikembangkan oleh <strong>AmandaStudio</strong> untuk membantu pengguna Redmi, Poco, dan Xiaomi mengatasi kendala ringan secara mandiri.<br><br>
+        Ingin membuat aplikasi Android kustom untuk usaha, toko, kasir, sekolah, atau katalog produk Anda? Hubungi kami via WhatsApp:
+      </p>
+      <a href="https://wa.me/6289602682476?text=Halo%20Amanda%20Studio%2C%20saya%20ingin%20bertanya%20tentang%20Jasa%20Pembuatan%20Aplikasi." target="_blank" class="btn-dev-wa">
+        💬 Hubungi WhatsApp AmandaStudio
+      </a>
+
+    </div>
+  </div>
+
+  <div class="rate-box">
+    <h4>⭐ Suka dengan aplikasi ini?</h4>
+    <p>Berikan rating di Play Store agar kami terus semangat memperbarui panduan!</p>
+    <a href="https://google.com" target="_blank" class="btn-rate">
+      ⭐⭐⭐⭐⭐ Berikan Rating di Play Store
+    </a>
+  </div>
+
+  <div class="footer-marquee">
+    <div class="marquee-track">
+      ✨ Aplikasi ini dikembangkan oleh <span class="cmyk-shimmer">AmandaStudio</span> • Suka dengan aplikasi ini? Berikan rating di Play Store ✨
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-top">
+      <span class="badge-brand" id="modalBrand">XIAOMI</span>
+      <button class="close-btn" onclick="hideModal()">✕</button>
+    </div>
+    <h2 class="modal-title" id="modalTitle">Judul</h2>
+    <div class="cause-box" id="modalCause">Penyebab</div>
+    <ul class="step-list" id="modalSteps"></ul>
+    <div class="modal-actions">
+      <button class="btn-action btn-save" id="btnBookmark" onclick="toggleBookmark()">☆ Simpan</button>
+      <button class="btn-action btn-wa" onclick="shareWhatsApp()">📲 Bagikan WA</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const solutionsData = [
+  // ==================== BAGIAN 26-35: XIAOMI (1 - 7) ====================
+  {
+    id: 1,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Menghilangkan Iklan yang Sering Muncul di HP Xiaomi / Redmi / Poco",
+    summary: "Mematikan layanan MSA dan rekomendasi iklan bawaan MIUI / HyperOS.",
+    cause: "Sistem periklanan bawaan Xiaomi (MSA) aktif secara default.",
+    steps: [
+      "Buka Setelan > Sandi & Keamanan > Otorisasi & Pencabutan.",
+      "Cari 'msa' (MIUI System Ads), matikan sakelarnya, tunggu 10 detik lalu ketuk 'Cabut'.",
+      "Buka aplikasi Keamanan (Security) > ikon Gerigi (Setelan) di kanan atas > matikan 'Terima rekomendasi'.",
+      "Lakukan hal yang sama pada aplikasi File Manager dan Pembersih (Cleaner)."
+    ]
+  },
+  {
+    id: 2,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "HP Xiaomi Masuk Fastboot (Gambar Kelinci) atau Stuck di Logo",
+    summary: "Keluar dari layar Fastboot atau bootloop ringan tanpa menghapus data.",
+    cause: "Tombol Power dan Volume Bawah tertekan bersamaan atau sistem gagal memuat.",
+    steps: [
+      "Jika muncul gambar maskot Fastboot, tekan dan tahan tombol Power saja selama 10-15 detik sampai layar mati dan restart.",
+      "Jika stuck di logo, tekan tombol Power + Volume Atas hingga masuk ke menu Main Menu (Recovery).",
+      "Gunakan tombol Volume untuk memilih 'Reboot' dan tekan Power untuk konfirmasi.",
+      "Pilih 'Reboot to System' dan tunggu hingga masuk ke layar utama."
+    ]
+  },
+  {
+    id: 3,
+    brand: "Xiaomi",
+    cat: "Baterai & Cas",
+    title: "Mi Turbo Charge / HyperCharge Xiaomi Tidak Muncul Saat Mengecas",
+    summary: "Memperbaiki pengisian cepat Xiaomi yang berubah menjadi pengisian biasa.",
+    cause: "Kabel data bukan 3A/6A bawaan, lubang port USB-C kotor, atau suhu perangkat tinggi.",
+    steps: [
+      "Bersihkan lubang port USB-C secara perlahan dengan tusuk gigi kayu kering.",
+      "Pastikan menggunakan kepala charger dan kabel asli Xiaomi (ujung dalam port kabel berwarna oranye/merah).",
+      "Diamkan HP 10 menit di ruangan sejuk jika suhu perangkat terasa hangat sebelum mencolokkan charger."
+    ]
+  },
+  {
+    id: 4,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Memori HP Xiaomi Penuh oleh Kategori 'Lainnya' (Other Files)",
+    summary: "Membersihkan file sampah tersembunyi dan tempat sampah galeri MIUI/HyperOS.",
+    cause: "Sampah galeri, cache aplikasi, dan fitur Penambahan Memori membebani penyimpanan.",
+    steps: [
+      "Buka aplikasi Keamanan > ketuk 'Pembersih' untuk menghapus cache sistem.",
+      "Buka Setelan > Setelan tambahan > Penambahan memori > Matikan jika sisa penyimpanan di bawah 15%.",
+      "Buka File Manager > folder MIUI > Gallery > cloud > trashBin, hapus file lama di dalamnya."
+    ]
+  },
+  {
+    id: 5,
+    brand: "Xiaomi",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Xiaomi Macet Total / Freeze Tidak Bisa Disentuh",
+    summary: "Cara Force Restart aman tanpa menghapus data pada HP Xiaomi.",
+    cause: "Sistem MIUI / HyperOS mengalami hang sementara saat menjalankan aplikasi berat.",
+    steps: [
+      "Jangan panik dan jangan membongkar baterai tanam.",
+      "Tekan dan tahan tombol Power saja selama 12 hingga 15 detik terus-menerus.",
+      "Lepaskan tombol setelah layar mati, bergetar, dan muncul logo Mi / Redmi / Poco."
+    ]
+  },
+  {
+    id: 6,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Notifikasi WhatsApp di HP Xiaomi Sering Telat Masuk",
+    summary: "Mengatur Mulai Otomatis dan Penghemat Baterai agar pesan masuk tepat waktu.",
+    cause: "Sistem MIUI/HyperOS menutup proses aplikasi di latar belakang untuk menghemat daya.",
+    steps: [
+      "Tekan dan tahan ikon WhatsApp > pilih Info Aplikasi > aktifkan 'Mulai otomatis' (Autostart).",
+      "Masuk ke menu 'Penghemat baterai' > pilih opsi 'Tidak ada pembatasan'.",
+      "Buka Recent Apps, tekan dan tahan kartu WhatsApp, lalu ketuk ikon Gembok untuk menguncinya."
+    ]
+  },
+  {
+    id: 7,
+    brand: "Xiaomi",
+    cat: "Sinyal & WiFi",
+    title: "Sinyal 4G/5G HP Xiaomi Sering Hilang atau Muncul Tanda Silang",
+    summary: "Menyegarkan jaringan seluler dan reset APN pada HP Xiaomi.",
+    cause: "Konfigurasi APN operator tertahan atau pembacaan kartu SIM terganggu.",
+    steps: [
+      "Tarik pusat kontrol atas, aktifkan Mode Pesawat selama 15 detik lalu matikan kembali.",
+      "Buka Setelan > Kartu SIM & jaringan seluler > pilih kartu SIM > Nama titik akses (APN) > ketuk 'Setel ulang'.",
+      "Keluarkan tray SIM, bersihkan bagian kuningan kartu SIM, lalu pasang ulang."
+    ]
+  },
+  // ==================== BAGIAN 36-45: XIAOMI (8 - 14) ====================
+  {
+    id: 8,
+    brand: "Xiaomi",
+    cat: "Kamera & Audio",
+    title: "Kamera HP Xiaomi Buram atau Muncul 'Tidak Dapat Terhubung ke Kamera'",
+    summary: "Membersihkan lensa dan mereset data aplikasi kamera MIUI/HyperOS.",
+    cause: "Lensa kotor oleh sidik jari atau kamera masih terkunci oleh aplikasi latar belakang.",
+    steps: [
+      "Lap kaca lensa belakang menggunakan kain mikrofiber lembut.",
+      "Tutup semua aplikasi di Recent Apps.",
+      "Tahan ikon Kamera > pilih Info Aplikasi > Paksa berhenti > Hapus data.",
+      "Restart HP Xiaomi Anda."
+    ]
+  },
+  {
+    id: 9,
+    brand: "Xiaomi",
+    cat: "Kamera & Audio",
+    title: "Suara Speaker HP Xiaomi Kecil, Mendem, atau Sember",
+    summary: "Menggunakan fitur Bersihkan Speaker bawaan Xiaomi.",
+    cause: "Lubang speaker bawah tertutup debu halus.",
+    steps: [
+      "Buka Setelan > Setelan tambahan > Bersihkan speaker (jalankan suara pembersih selama 30 detik sebanyak 2 kali).",
+      "Sikat lubang speaker bawah secara perlahan menggunakan sikat gigi kering berbulu halus.",
+      "Restart HP untuk menyegarkan sistem audio."
+    ]
+  },
+  {
+    id: 10,
+    brand: "Xiaomi",
+    cat: "Layar & Sentuh",
+    title: "Sensor Sidik Jari Xiaomi Sulit Terbaca / Tidak Merespons",
+    summary: "Memperbaiki pembacaan fingerprint layar maupun tombol Power Xiaomi.",
+    cause: "Tempered glass terlalu tebal atau permukaan tombol samping kotor/berminyak.",
+    steps: [
+      "Buka Setelan > Sandi & keamanan > Buka kunci dengan sidik jari > hapus data sidik jari lama.",
+      "Bersihkan permukaan layar atau tombol samping, lalu keringkan ujung jari.",
+      "Daftarkan ulang sidik jari dari berbagai sudut penekanan."
+    ]
+  },
+  {
+    id: 11,
+    brand: "Xiaomi",
+    cat: "Baterai & Cas",
+    title: "HP Xiaomi Cepat Panas Saat Dipakai Main Game atau Media Sosial",
+    summary: "Menurunkan suhu perangkat dan mencegah throttling di MIUI/HyperOS.",
+    cause: "Kecerahan layar terlalu tinggi, jaringan 5G tidak stabil, dan aplikasi berjalan bersamaan.",
+    steps: [
+      "Buka aplikasi Keamanan > ketuk 'Optimalkan' untuk menutup proses latar belakang.",
+      "Lepas casing tebal sementara waktu agar panas mudah keluar.",
+      "Turunkan kecerahan layar ke 50% dan ubah rasio penyegaran layar ke 60Hz.",
+      "Hindari bermain game sambil mengisi daya."
+    ]
+  },
+  {
+    id: 12,
+    brand: "Xiaomi",
+    cat: "Sinyal & WiFi",
+    title: "WiFi HP Xiaomi Tersambung Tapi Tidak Ada Internet",
+    summary: "Lupakan jaringan WiFi dan menyambungkan ulang koneksi.",
+    cause: "Konflik alamat IP router atau cache jaringan WiFi bermasalah.",
+    steps: [
+      "Buka Setelan > Wi-Fi > ketuk ikon panah di samping nama WiFi > pilih 'Lupakan jaringan'.",
+      "Matikan Wi-Fi selama 10 detik, hidupkan kembali, lalu masukkan sandi ulang.",
+      "Restart router WiFi jika semua perangkat mengalami kendala serupa."
+    ]
+  },
+  {
+    id: 13,
+    brand: "Xiaomi",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Xiaomi Terkunci Suara TalkBack (Kotak Hijau)",
+    summary: "Mematikan mode aksesibilitas tunanetra yang tidak sengaja aktif.",
+    cause: "Tombol Volume Atas dan Bawah tertekan bersamaan selama 3 detik.",
+    steps: [
+      "Tekan dan tahan tombol Volume Atas + Volume Bawah bersamaan selama 3 detik.",
+      "Jika belum mati, ketuk Setelan 1x lalu ketuk 2x cepat untuk membukanya.",
+      "Geser layar memakai DUA JARI ke Setelan tambahan > Aksesibilitas > Penglihatan > TalkBack > Matikan."
+    ]
+  },
+  {
+    id: 14,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Aplikasi Sering Keluar Sendiri (Force Close) di HP Xiaomi",
+    summary: "Memperbarui Android System WebView dan membersihkan cache aplikasi.",
+    cause: "Android System WebView usang atau kapasitas RAM penuh.",
+    steps: [
+      "Buka Google Play Store > cari 'Android System WebView' > ketuk Update.",
+      "Buka Info Aplikasi yang sering keluar sendiri > Penyimpanan > Hapus Cache.",
+      "Tutup semua aplikasi lain di Recent Apps sebelum membuka aplikasi berat."
+    ]
+  },
+
+  // ==================== BAGIAN 46-55: XIAOMI (15 - 21) ====================
+  {
+    id: 15,
+    brand: "Xiaomi",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Xiaomi Mati Gelap Saat Dengar Voice Note WA atau Telepon",
+    summary: "Membersihkan sensor proximity atas yang tertutup.",
+    cause: "Sensor jarak di bezel atas layar tertutup debu atau bingkai tempered glass.",
+    steps: [
+      "Lap bagian bezel atas layar di dekat lubang speaker telinga dengan kain mikrofiber.",
+      "Pastikan pemasangan tempered glass tidak menutupi area sensor.",
+      "Restart HP untuk menyegarkan kalibrasi sensor jarak."
+    ]
+  },
+  {
+    id: 16,
+    brand: "Xiaomi",
+    cat: "Baterai & Cas",
+    title: "Persentase Baterai HP Xiaomi Loncat-Loncat atau Cepat Drop",
+    summary: "Melakukan kalibrasi ulang pembacaan indikator baterai Xiaomi.",
+    cause: "Ketidaksinkronan antara chip baterai dan sistem MIUI/HyperOS.",
+    steps: [
+      "Gunakan HP hingga baterai benar-benar habis dan mati otomatis.",
+      "Isi daya dalam keadaan mati hingga 100%, lalu biarkan tetap tercolok selama 30 menit.",
+      "Cabut charger dan nyalakan HP seperti biasa."
+    ]
+  },
+  {
+    id: 17,
+    brand: "Xiaomi",
+    cat: "Kamera & Audio",
+    title: "Mikrofon HP Xiaomi Tidak Terdengar Saat Telepon / Rekam Suara",
+    summary: "Membersihkan lubang mic dan memeriksa izin mikrofon aplikasi.",
+    cause: "Lubang mic di dekat port charger tersumbat kotoran atau izin privasi mati.",
+    steps: [
+      "Bersihkan lubang kecil mikrofon di samping port charger secara perlahan.",
+      "Buka Setelan > Perlindungan privasi > Izin > Mikrofon > izinkan aplikasi terkait.",
+      "Pastikan HP tidak sedang terhubung ke perangkat Bluetooth."
+    ]
+  },
+  {
+    id: 18,
+    brand: "Xiaomi",
+    cat: "Sinyal & WiFi",
+    title: "Bluetooth HP Xiaomi Gagal Menyambung ke TWS atau Audio Mobil",
+    summary: "Mereset pengaturan Wi-Fi, jaringan seluler, dan Bluetooth.",
+    cause: "Daftar perangkat Bluetooth penuh atau cache Bluetooth bermasalah.",
+    steps: [
+      "Buka Setelan > Bluetooth > pilih perangkat lama lalu ketuk 'Putuskan pemasangan'.",
+      "Buka Setelan > Koneksi & berbagi > Setel ulang Wi-Fi, jaringan seluler, dan Bluetooth.",
+      "Restart HP dan ulangi proses pairing."
+    ]
+  },
+  {
+    id: 19,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Tombol Navigasi Bawah / Gestur Layar Penuh Xiaomi Macet",
+    summary: "Menyegarkan Peluncur Sistem MIUI / HyperOS.",
+    cause: "Bug pada aplikasi Peluncur Sistem (System Launcher).",
+    steps: [
+      "Buka Setelan > Aplikasi > Kelola aplikasi > cari 'Peluncur Sistem'.",
+      "Ketuk Paksa berhenti > Hapus data > Bersihkan cache (tidak menghapus foto/aplikasi).",
+      "Atur ulang navigasi di Setelan > Layar utama > Navigasi sistem."
+    ]
+  },
+  {
+    id: 20,
+    brand: "Xiaomi",
+    cat: "Baterai & Cas",
+    title: "HP Xiaomi Mati Total dan Tidak Mengisi Daya Saat Dicolok Charger",
+    summary: "Pertolongan pertama mengatasi baterai deep discharge pada Xiaomi.",
+    cause: "Baterai kosong total (0%) atau kabel charger putus.",
+    steps: [
+      "Ganti kabel dan kepala charger dengan yang dipastikan berfungsi normal.",
+      "Colokkan langsung ke stopkontak dinding (hindari colokan cabang/laptop).",
+      "Diamkan tercolok selama 30-45 menit tanpa menekan tombol apapun, lalu tekan Power."
+    ]
+  },
+  {
+    id: 21,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Screenshot 3 Jari di HP Xiaomi Tidak Berfungsi",
+    summary: "Mengaktifkan kembali pintasan gestur tangkapan layar.",
+    cause: "Fitur gestur screenshot 3 jari nonaktif atau aplikasi memblokir.",
+    steps: [
+      "Buka Setelan > Setelan tambahan > Pintasan gestur > Ambil screenshot.",
+      "Aktifkan opsi 'Geser ke bawah dengan 3 jari'.",
+      "Gunakan kombinasi tombol Power + Volume Bawah jika berada di aplikasi perbankan."
+    ]
+  },
+
+  // ==================== BAGIAN 56-65: XIAOMI (22 - 28) ====================
+  {
+    id: 22,
+    brand: "Xiaomi",
+    cat: "Baterai & Cas",
+    title: "Baterai HP Xiaomi Boros Saat Malam Hari / Kondisi Siaga",
+    summary: "Menghentikan konsumsi baterai latar belakang di MIUI / HyperOS.",
+    cause: "Always-On Display (AOD), sinkronisasi otomatis, dan sinyal 5G aktif terus saat tidur.",
+    steps: [
+      "Buka aplikasi Keamanan > Baterai > ketuk 'Perbaiki masalah penggunaan baterai'.",
+      "Matikan Always-On Display (Layar selalu aktif) atau atur jadwal mati saat malam.",
+      "Ubah tipe jaringan ke 4G/LTE jika sinyal 5G di dalam rumah kurang stabil."
+    ]
+  },
+  {
+    id: 23,
+    brand: "Xiaomi",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Xiaomi Muncul Garis Hijau atau Berkedip",
+    summary: "Penanganan awal saat layar AMOLED Xiaomi bergaris atau flicker.",
+    cause: "Gangguan jalur panel layar akibat panas berlebih atau bug refresh rate.",
+    steps: [
+      "Buka Setelan > Tampilan > Rasio penyegaran layar > ubah ke 60Hz.",
+      "Turunkan kecerahan layar dan restart perangkat.",
+      "Jika garis tetap muncul saat layar booting awal, bawa ke Xiaomi Service Center untuk pengecekan LCD."
+    ]
+  },
+  {
+    id: 24,
+    brand: "Xiaomi",
+    cat: "Kamera & Audio",
+    title: "Hasil Foto Kamera Depan Xiaomi Terbalik Seperti Cermin",
+    summary: "Menonaktifkan efek cermin pada kamera selfie Xiaomi.",
+    cause: "Pengaturan 'Cermin kamera depan' aktif secara bawaan.",
+    steps: [
+      "Buka aplikasi Kamera > pindah ke kamera depan.",
+      "Ketuk ikon garis tiga di pojok kanan atas > pilih 'Setelan'.",
+      "Matikan opsi 'Cermin kamera depan'."
+    ]
+  },
+  {
+    id: 25,
+    brand: "Xiaomi",
+    cat: "Sinyal & WiFi",
+    title: "GPS / Google Maps di HP Xiaomi Tidak Akurat atau Melenceng",
+    summary: "Mengaktifkan Akurasi Lokasi Google dan kalibrasi kompas.",
+    cause: "Izin lokasi presisi mati atau kompas terganggu magnet casing.",
+    steps: [
+      "Buka Setelan > Lokasi > Layanan lokasi > Akurasi Lokasi Google > Aktifkan.",
+      "Buka Info Aplikasi Google Maps > Izin > Lokasi > pilih 'Selalu izinkan' dan aktifkan 'Gunakan lokasi presisi'.",
+      "Kalibrasi kompas di Google Maps dengan menggerakkan HP membentuk angka 8."
+    ]
+  },
+  {
+    id: 26,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Keyboard HP Xiaomi Hilang atau Tidak Muncul Saat Mengetik",
+    summary: "Membersihkan cache Gboard / Emoji Keyboard yang macet.",
+    cause: "Aplikasi papan ketik mengalami crash atau cache penuh.",
+    steps: [
+      "Buka Setelan > Setelan tambahan > Bahasa & masukan > Atur keyboard.",
+      "Pilih Gboard > Penyimpanan > Hapus Cache.",
+      "Restart HP Xiaomi Anda."
+    ]
+  },
+  {
+    id: 27,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "HP Xiaomi Menolak Instal File APK dari WhatsApp atau Browser",
+    summary: "Memberi izin instalasi aplikasi dari sumber tidak dikenal.",
+    cause: "Keamanan MIUI / HyperOS memblokir instalasi file APK eksternal.",
+    steps: [
+      "Buka Setelan > Perlindungan privasi > Izin khusus > Instal aplikasi yang tidak dikenal.",
+      "Pilih Chrome, WhatsApp, atau File Manager, lalu aktifkan 'Izinkan dari sumber ini'.",
+      "Ulangi proses instalasi file APK."
+    ]
+  },
+  {
+    id: 28,
+    brand: "Xiaomi",
+    cat: "Kamera & Audio",
+    title: "Hasil Rekam Layar HP Xiaomi Tidak Ada Suaranya",
+    summary: "Mengatur sumber suara pada aplikasi Perekam Layar bawaan.",
+    cause: "Sumber suara disetel ke 'Senyap' secara default.",
+    steps: [
+      "Buka aplikasi Perekam Layar (Screen Recorder) > ketuk ikon Gerigi di pojok kanan atas.",
+      "Ketuk 'Sumber suara' lalu ubah dari Senyap menjadi 'Suara sistem' atau 'Mikrofon'.",
+      "Mulai perekaman layar kembali."
+    ]
+  },
+  // ==================== BAGIAN 66-75: XIAOMI (29 - 35) ====================
+  {
+    id: 29,
+    brand: "Xiaomi",
+    cat: "Layar & Sentuh",
+    title: "Layar Sentuh HP Xiaomi Bergerak Sendiri (Ghost Touch)",
+    summary: "Menghentikan sentuhan acak pada layar Xiaomi / Redmi / Poco.",
+    cause: "Charger tidak original (arus bocor), layar lembap, atau anti gores rusak.",
+    steps: [
+      "Cabut kabel charger segera jika gejala muncul saat pengecasan.",
+      "Kunci layar, bersihkan kaca layar dengan tisu atau kain mikrofiber kering.",
+      "Lepas tempered glass jika ada bagian yang retak atau terangkat."
+    ]
+  },
+  {
+    id: 30,
+    brand: "Xiaomi",
+    cat: "Sinyal & WiFi",
+    title: "Kartu SIM Tidak Terdeteksi di HP Xiaomi (Tidak Ada Layanan)",
+    summary: "Memperbaiki pembacaan slot SIM card Xiaomi.",
+    cause: "Kartu SIM bergeser, berdebu, atau perlu penyegaran jaringan.",
+    steps: [
+      "Keluarkan tray SIM menggunakan SIM ejector.",
+      "Bersihkan permukaan kuningan kartu SIM dengan penghapus pensil lembut.",
+      "Pasang kembali kartu hingga pas dan restart HP."
+    ]
+  },
+  {
+    id: 31,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Wallpaper Layar Kunci Xiaomi Berubah Sendiri Setiap Layar Nyala",
+    summary: "Mematikan fitur Komidi Putar Wallpaper (Wallpaper Carousel).",
+    cause: "Fitur Wallpaper Carousel aktif dan mengunduh gambar otomatis.",
+    steps: [
+      "Buka Setelan > Layar kunci > Komidi putar wallpaper.",
+      "Matikan sakelar utamanya."
+    ]
+  },
+  {
+    id: 32,
+    brand: "Xiaomi",
+    cat: "Baterai & Cas",
+    title: "Muncul Peringatan 'Suhu Baterai Terlalu Tinggi/Rendah' di Xiaomi",
+    summary: "Mengatasi pengisian daya yang terhenti akibat sensor suhu.",
+    cause: "Perangkat terlalu panas atau konektor fleksibel baterai bermasalah.",
+    steps: [
+      "Lepas casing dan letakkan HP di tempat sejuk selama 15-20 menit.",
+      "Jangan gunakan HP saat sedang diisi daya.",
+      "Jika peringatan muncul terus saat kondisi HP dingin, periksakan baterai ke tempat servis."
+    ]
+  },
+  {
+    id: 33,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Gagal Update MIUI / HyperOS ('Tidak Dapat Memverifikasi Pembaruan')",
+    summary: "Mengunduh ulang paket pembaruan penuh secara manual.",
+    cause: "File update OTA korup saat diunduh atau penyimpanan internal penuh.",
+    steps: [
+      "Pastikan sisa penyimpanan internal minimal 5 GB.",
+      "Buka Setelan > Tentang telepon > ketuk logo versi MIUI / HyperOS.",
+      "Ketuk ikon titik tiga di pojok kanan atas > pilih 'Unduh paket terbaru'."
+    ]
+  },
+  {
+    id: 34,
+    brand: "Xiaomi",
+    cat: "Kamera & Audio",
+    title: "Headset Type-C Tidak Terbaca di HP Xiaomi",
+    summary: "Membersihkan port USB-C dan menyegarkan deteksi audio.",
+    cause: "Debu menumpuk di dalam lubang USB-C menghalangi pin audio.",
+    steps: [
+      "Bersihkan lubang port USB-C dengan tusuk gigi kayu kering secara perlahan.",
+      "Pastikan memakai converter Type-C dengan chip DAC jika HP tidak memiliki jack 3.5mm.",
+      "Restart HP sambil headset terpasang."
+    ]
+  },
+  {
+    id: 35,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Ikon Aplikasi di Layar Utama Xiaomi Hilang / Tersembunyi",
+    summary: "Memeriksa fitur Sembunyikan Aplikasi dan gaya layar utama.",
+    cause: "Aplikasi masuk ke daftar aplikasi tersembunyi atau mode laci aktif.",
+    steps: [
+      "Buka aplikasi Keamanan > gulir ke bawah ke 'Sembunyikan aplikasi' > masukkan sandi privasi untuk mengembalikannya.",
+      "Buka Setelan > Layar utama > Layar utama > pilih 'Klasik' atau 'Dengan laci aplikasi'."
+    ]
+  },
+  // ==================== BAGIAN 76-85: XIAOMI (36 - 42) ====================
+  {
+    id: 36,
+    brand: "Xiaomi",
+    cat: "Sinyal & WiFi",
+    title: "Hotspot Portabel HP Xiaomi Sering Putus atau Tidak Terdeteksi Laptop",
+    summary: "Mengubah pita AP ke 2.4 GHz dan mematikan auto-off.",
+    cause: "Pita frekuensi 5 GHz tidak terbaca oleh laptop lama atau hotspot mati otomatis.",
+    steps: [
+      "Buka Setelan > Hotspot portabel > Atur hotspot portabel.",
+      "Ubah 'Pilih pita AP' dari 5 GHz menjadi '2.4 GHz'.",
+      "Matikan opsi 'Matikan hotspot secara otomatis'."
+    ]
+  },
+  {
+    id: 37,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "HP Xiaomi / Poco Lag Saat Bermain Game Berat",
+    summary: "Mengaktifkan mode Performa di Game Turbo.",
+    cause: "Mode seimbang membatasi kecepatan CPU/GPU untuk menghemat daya.",
+    steps: [
+      "Buka aplikasi Keamanan > pilih 'Game Turbo' > tambahkan game Anda.",
+      "Saat di dalam game, usap pojok kiri atas layar untuk membuka bilah Game Turbo.",
+      "Ketuk ikon panah/performa berwarna oranye/merah untuk mengaktifkan mode Performa."
+    ]
+  },
+  {
+    id: 38,
+    brand: "Xiaomi",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Xiaomi Terlihat Kekuningan dan Kurang Cerah",
+    summary: "Mematikan Mode Baca (Reading Mode) di MIUI / HyperOS.",
+    cause: "Fitur Mode Baca aktif secara terjadwal.",
+    steps: [
+      "Tarik pusat kontrol dari atas layar > matikan ikon 'Mode baca'.",
+      "Buka Setelan > Tampilan > Skema warna > pilih 'Jelas' dan geser suhu warna ke tengah."
+    ]
+  },
+  {
+    id: 39,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Foto dan Video di Galeri Xiaomi Hilang Setelah Dihapus",
+    summary: "Memulihkan file dari album Item yang Dihapus.",
+    cause: "File terhapus tidak sengaja dan masuk ke tempat sampah galeri.",
+    steps: [
+      "Buka aplikasi Galeri > pindah ke tab 'Album' di bagian atas.",
+      "Gulir ke paling bawah dan ketuk 'Item yang dihapus' (Deleted items).",
+      "Pilih foto/video yang diinginkan lalu ketuk 'Pulihkan'."
+    ]
+  },
+  {
+    id: 40,
+    brand: "Xiaomi",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Xiaomi Redup Sendiri Meski Kecerahan Sudah Penuh",
+    summary: "Mematikan kecerahan otomatis saat suhu meningkat.",
+    cause: "Suhu perangkat naik atau sensor cahaya menyesuaikan layar.",
+    steps: [
+      "Tarik pusat kontrol > ketuk ikon 'A' (Kecerahan otomatis) di sebelah bar kecerahan hingga mati.",
+      "Diamkan HP di ruangan sejuk selama 10 menit jika bodi terasa hangat."
+    ]
+  },
+  {
+    id: 41,
+    brand: "Xiaomi",
+    cat: "Kamera & Audio",
+    title: "Video yang Direkam Kamera Xiaomi Terlihat Patah-Patah di Malam Hari",
+    summary: "Menyesuaikan frame rate perekaman video pada kondisi minim cahaya.",
+    cause: "Penyimpanan internal hampir penuh atau perekaman 60fps di ruangan gelap.",
+    steps: [
+      "Pastikan sisa memori internal minimal 3 GB sebelum merekam video.",
+      "Buka Kamera > Video > ubah resolusi dari 60fps menjadi 1080p 30fps saat malam hari."
+    ]
+  },
+  {
+    id: 42,
+    brand: "Xiaomi",
+    cat: "Sinyal & WiFi",
+    title: "HP Xiaomi Tidak Terbaca di Laptop / PC Lewat Kabel USB",
+    summary: "Mengaktifkan mode Transfer File MTP di MIUI / HyperOS.",
+    cause: "Mode USB default diatur hanya untuk mengisi daya.",
+    steps: [
+      "Hubungkan HP ke laptop dengan kabel data asli Xiaomi.",
+      "Tarik panel notifikasi ke bawah > ketuk 'Mengisi daya perangkat ini melalui USB'.",
+      "Pilih opsi 'Transfer file / Android Auto'."
+    ]
+  },
+  // ==================== BAGIAN 86-95: XIAOMI (43 - 50) ====================
+  {
+    id: 43,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Lupa Pola / Sandi Kunci Aplikasi di HP Xiaomi",
+    summary: "Mereset kata sandi kunci aplikasi melalui Akun Mi.",
+    cause: "Lupa pola privasi yang dibuat pada menu Kunci Aplikasi.",
+    steps: [
+      "Buka aplikasi yang terkunci, lalu ketuk tulisan 'Lupa sandi' di bagian bawah layar.",
+      "Masuk menggunakan Akun Mi yang tertaut di HP tersebut untuk membuat pola/sandi baru."
+    ]
+  },
+  {
+    id: 44,
+    brand: "Xiaomi",
+    cat: "Layar & Sentuh",
+    title: "Layar HP Xiaomi Tidak Menyala Saat Ada Panggilan Masuk",
+    summary: "Mengaktifkan izin notifikasi layar kunci dan mengambang.",
+    cause: "Izin tampilan layar penuh aplikasi Telepon atau WhatsApp dimatikan.",
+    steps: [
+      "Buka Info Aplikasi Telepon / WhatsApp > pilih 'Notifikasi'.",
+      "Aktifkan opsi 'Notifikasi mengambang' dan 'Notifikasi layar kunci'."
+    ]
+  },
+  {
+    id: 45,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Play Store di HP Xiaomi Stuck di 'Menunggu Download'",
+    summary: "Membersihkan cache Google Play Store dan aplikasi Unduhan.",
+    cause: "Antrean unduhan macet akibat cache korup.",
+    steps: [
+      "Buka Info Aplikasi Google Play Store > Penyimpanan > Hapus Cache & Hapus Data.",
+      "Buka Info Aplikasi 'Unduhan' (Downloads) > Hapus Data, lalu buka ulang Play Store."
+    ]
+  },
+  {
+    id: 46,
+    brand: "Xiaomi",
+    cat: "Baterai & Cas",
+    title: "HP Xiaomi Berhenti Mengecas di 80% / Lama Terisi Penuh",
+    summary: "Menyesuaikan fitur Pengisian Daya Dioptimalkan di HyperOS.",
+    cause: "Fitur perlindungan baterai menahan pengisian di 80% untuk menjaga umur baterai.",
+    steps: [
+      "Buka Setelan > Baterai > Perlindungan baterai.",
+      "Ubah dari 'Pengisian daya dioptimalkan' menjadi 'Pengisian daya reguler' jika ingin penuh 100% langsung."
+    ]
+  },
+  {
+    id: 47,
+    brand: "Xiaomi",
+    cat: "Sinyal & WiFi",
+    title: "Jaringan 5G Tidak Muncul di HP Xiaomi / Poco 5G",
+    summary: "Mengaktifkan mode Prioritaskan 5G di pengaturan SIM.",
+    cause: "Jenis jaringan masih terkunci di LTE/3G/2G atau kartu SIM lama.",
+    steps: [
+      "Buka Setelan > Kartu SIM & jaringan seluler > pilih kartu SIM > Tipe jaringan prioritas.",
+      "Pilih 'Prioritaskan 5G' dan pastikan berada di area jangkauan 5G."
+    ]
+  },
+  {
+    id: 48,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "HP Xiaomi Restart Sendiri Berulang Kali (Auto Reboot)",
+    summary: "Memeriksa tombol Power macet dan jadwal daya otomatis.",
+    cause: "Tombol Power terjepit debu/casing atau fitur jadwal mati otomatis aktif.",
+    steps: [
+      "Tekan tombol Power berkali-kali dengan cepat untuk melepas debu yang menempel di dalam tombol.",
+      "Buka aplikasi Keamanan > Baterai > Jadwalkan daya hidup/mati > pastikan dalam keadaan mati."
+    ]
+  },
+  {
+    id: 49,
+    brand: "Xiaomi",
+    cat: "Kamera & Audio",
+    title: "Suara Telepon di Speaker Telinga (Earpiece) Xiaomi Sangat Pelan",
+    summary: "Membersihkan jaring speaker atas pada layar Xiaomi.",
+    cause: "Lubang saringan speaker atas tertutup debu halus.",
+    steps: [
+      "Sikat kisi-kisi speaker bagian atas layar memakai sikat gigi kering berbulu halus.",
+      "Tekan tombol Volume Atas saat panggilan berlangsung hingga penuh."
+    ]
+  },
+  {
+    id: 50,
+    brand: "Xiaomi",
+    cat: "Sistem & Lemot",
+    title: "Muncul Tulisan 'Jangan Tutupi Area Earphone' di Layar Xiaomi",
+    summary: "Mematikan Mode Saku (Pocket Mode) yang terlalu sensitif.",
+    cause: "Sensor proximity atas terhalang anti gores tebal atau tangan.",
+    steps: [
+      "Tekan tombol Volume Atas untuk langsung menutup layar peringatan tersebut.",
+      "Buka Setelan > Layar kunci > matikan sakelar 'Mode saku' (Pocket mode)."
+    ]
+  }
+];
+// ==================== BAGIAN 96-100: MESIN & PENUTUP ====================
+const uniqueSolutions = Array.from(new Map(solutionsData.map(item => [item.id, item])).values());
+
+// Palet warna lembut & elegan untuk variasi 50 judul masalah
+const titleColors = [
+  "#c2410c", // Oranye Tua
+  "#6d28d9", // Ungu Indigo
+  "#047857", // Hijau Zamrud
+  "#1d4ed8", // Biru Royal
+  "#be123c", // Merah Mawar
+  "#0369a1", // Biru Laut
+  "#b45309", // Kuning Emas Gelap
+  "#0f766e"  // Toska Gelap
+];
+
+// Warna lencana kategori serasi dengan tombol kategori di atas
+function getCategoryBadgeStyle(cat) {
+  switch (cat) {
+    case "Sistem & Lemot":
+      return "background:#f3e8ff;color:#6b21a8;border:1px solid #e9d5ff;";
+    case "Baterai & Cas":
+      return "background:#fef3c7;color:#92400e;border:1px solid #fde68a;";
+    case "Layar & Sentuh":
+      return "background:#dcfce7;color:#166534;border:1px solid #bbf7d0;";
+    case "Sinyal & WiFi":
+      return "background:#e0f2fe;color:#075985;border:1px solid #bae6fd;";
+    case "Kamera & Audio":
+      return "background:#ffe4e6;color:#9f1239;border:1px solid #fecdd3;";
+    default:
+      return "background:#ffedd5;color:#9a3412;border:1px solid #fed7aa;";
+  }
+}
+
+let currentCat = "Semua";
+let currentTab = "all";
+let searchQuery = "";
+let visibleLimit = 15;
+let savedIds = JSON.parse(localStorage.getItem("saved_xiaomi_solutions") || "[]");
+let activeSolution = null;
+
+const listEl = document.getElementById("problemList");
+const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+function getFilteredData() {
+  return uniqueSolutions.filter(item => {
+    const matchCat = currentCat === "Semua" || item.cat === currentCat;
+    const matchTab = currentTab === "all" || savedIds.includes(item.id);
+    const q = searchQuery.toLowerCase();
+    const matchSearch = item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q);
+    return matchCat && matchTab && matchSearch;
+  });
+}
+
+function resetSearch() {
+  searchQuery = "";
+  const inputEl = document.getElementById("searchInput");
+  const clearBtn = document.getElementById("clearSearchBtn");
+  if (inputEl) inputEl.value = "";
+  if (clearBtn) clearBtn.style.display = "none";
+  visibleLimit = 15;
+  renderList();
+}
+
+function renderList() {
+  const filtered = getFilteredData();
+  document.getElementById("totalBadge").textContent = uniqueSolutions.length + " Solusi";
+  document.getElementById("countAll").textContent = filtered.length;
+  document.getElementById("countSaved").textContent = savedIds.length;
+
+  const toShow = filtered.slice(0, visibleLimit);
+  loadMoreBtn.style.display = filtered.length > visibleLimit ? "block" : "none";
+
+  if (toShow.length === 0) {
+    const emptyMsg = currentTab === "saved" && !searchQuery
+      ? "⭐ Belum ada solusi yang Anda simpan."
+      : `🔍 Tidak ada solusi ditemukan untuk kata kunci "<strong>${searchQuery}</strong>".`;
+
+    const resetBtnHtml = searchQuery
+      ? `<br><button class="btn-reset-empty" onclick="resetSearch()">🔄 Tampilkan Semua Solusi</button>`
+      : "";
+
+    listEl.innerHTML = `<div style="text-align:center;padding:40px 20px;color:#64748b;font-size:0.88rem;line-height:1.5;">${emptyMsg}${resetBtnHtml}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = toShow.map(item => {
+    const titleColor = titleColors[(item.id - 1) % titleColors.length];
+    const badgeStyle = getCategoryBadgeStyle(item.cat);
+    return `
+      <div class="card" style="border-left-color: ${titleColor};" onclick="openModal(${item.id})">
+        <div class="card-header">
+          <span class="badge-brand" style="${badgeStyle}">XIAOMI • ${item.cat}</span>
+          <span>${savedIds.includes(item.id) ? "⭐" : ""}</span>
+        </div>
+        <h3 style="color: ${titleColor};">${item.title}</h3>
+        <p>${item.summary}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+function loadMore() {
+  visibleLimit += 15;
+  renderList();
+}
+
+document.querySelectorAll("#catFilter .cat-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#catFilter .cat-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentCat = btn.dataset.cat;
+    if (getFilteredData().length === 0 && searchQuery !== "") {
+      resetSearch();
+      return;
+    }
+    visibleLimit = 15;
+    renderList();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  const clearBtn = document.getElementById("clearSearchBtn");
+  if (clearBtn) clearBtn.style.display = searchQuery.length > 0 ? "flex" : "none";
+  visibleLimit = 15;
+  renderList();
+});
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById("tabAll").classList.toggle("active", tab === "all");
+  document.getElementById("tabSaved").classList.toggle("active", tab === "saved");
+  document.getElementById("tabDev").classList.toggle("active", tab === "dev");
+
+  const isDev = tab === "dev";
+  document.getElementById("catFilter").style.display = isDev ? "none" : "flex";
+  document.getElementById("problemList").style.display = isDev ? "none" : "flex";
+  document.getElementById("devSection").style.display = isDev ? "flex" : "none";
+
+  if (isDev) {
+    loadMoreBtn.style.display = "none";
+  } else {
+    if (getFilteredData().length === 0 && searchQuery !== "") {
+      resetSearch();
+      return;
+    }
+    renderList();
+  }
+}
+
+function openModal(id) {
+  activeSolution = uniqueSolutions.find(s => s.id === id);
+  if (!activeSolution) return;
+  const badge = document.getElementById("modalBrand");
+  badge.textContent = "XIAOMI • " + activeSolution.cat;
+  badge.style = getCategoryBadgeStyle(activeSolution.cat);
+
+  document.getElementById("modalTitle").textContent = activeSolution.title;
+  document.getElementById("modalCause").innerHTML = `<strong>Penyebab:</strong> ${activeSolution.cause}`;
+  document.getElementById("modalSteps").innerHTML = activeSolution.steps.map((s, i) => `
+    <li class="step-item"><span class="step-num">${i + 1}</span><span>${s}</span></li>
+  `).join("");
+  updateBookmarkBtn();
+  document.getElementById("detailModal").classList.add("open");
+}
+
+function hideModal() {
+  document.getElementById("detailModal").classList.remove("open");
+}
+
+function closeModal(e) {
+  if (e.target.id === "detailModal") hideModal();
+}
+
+function updateBookmarkBtn() {
+  const btn = document.getElementById("btnBookmark");
+  const isSaved = savedIds.includes(activeSolution.id);
+  btn.textContent = isSaved ? "⭐ Tersimpan" : "☆ Simpan";
+  btn.classList.toggle("saved", isSaved);
+}
+
+function toggleBookmark() {
+  if (!activeSolution) return;
+  savedIds = savedIds.includes(activeSolution.id)
+    ? savedIds.filter(id => id !== activeSolution.id)
+    : [...savedIds, activeSolution.id];
+  localStorage.setItem("saved_xiaomi_solutions", JSON.stringify(savedIds));
+  updateBookmarkBtn();
+  renderList();
+}
+
+function shareWhatsApp() {
+  if (!activeSolution) return;
+  const stepsText = activeSolution.steps.map((s, i) => `${i + 1}. ${s}`).join("\n");
+  const text = `*SOLUSI HP XIAOMI*\n*${activeSolution.title}*\n\n*Penyebab:* ${activeSolution.cause}\n\n*Cara Mengatasi:*\n${stepsText}`;
+  window.open(`https://wa.me{encodeURIComponent(text)}`, "_blank");
+}
+
+renderList();
+</script>
+</body>
+</html>
